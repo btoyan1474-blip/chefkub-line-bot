@@ -1,0 +1,845 @@
+import { messagingApi } from '@line/bot-sdk';
+import { AffiliateItem, EQUIPMENT_OPTIONS, EquipmentKey } from '../types/recipe';
+
+export function buildOnboardingCarousel(): messagingApi.FlexMessage {
+  const carousel: messagingApi.FlexCarousel = {
+    type: 'carousel',
+    contents: [
+      {
+        type: 'bubble',
+        size: 'kilo',
+        styles: {
+          header: { backgroundColor: '#F59E0B' },
+          body: { backgroundColor: '#F59E0B' },
+          footer: { backgroundColor: '#F59E0B' },
+        },
+        header: {
+          type: 'box',
+          layout: 'vertical',
+          paddingBottom: '8px',
+          contents: [
+            {
+              type: 'text',
+              text: 'ถ่ายรูปของที่มี',
+              weight: 'bold',
+              size: 'xl',
+              color: '#78350F',
+              align: 'center',
+            },
+            {
+              type: 'text',
+              text: 'เดี๋ยวจัดสูตรให้เลย!',
+              weight: 'bold',
+              size: 'lg',
+              color: '#FFFFFF',
+              align: 'center',
+            },
+          ],
+        },
+        body: {
+          type: 'box',
+          layout: 'vertical',
+          backgroundColor: '#FFFFFF',
+          cornerRadius: '18px',
+          borderWidth: '2px',
+          borderColor: '#1E293B',
+          paddingAll: '14px',
+          spacing: 'sm',
+          contents: [
+            {
+              type: 'text',
+              text: 'เชฟครับ • ChefKub',
+              size: 'xs',
+              weight: 'bold',
+              color: '#B45309',
+            },
+            { type: 'separator', color: '#F1F5F9' },
+            {
+              type: 'box',
+              layout: 'vertical',
+              backgroundColor: '#FEF3C7',
+              borderColor: '#F59E0B',
+              borderWidth: '1px',
+              cornerRadius: '10px',
+              paddingAll: '10px',
+              contents: [
+                {
+                  type: 'text',
+                  text: '📸 รูปของในตู้เย็น',
+                  size: 'xs',
+                  weight: 'bold',
+                  color: '#92400E',
+                },
+                {
+                  type: 'text',
+                  text: '(ส่งรูปหรือพิมพ์วัตถุดิบมาได้เลย)',
+                  size: 'xxs',
+                  color: '#64748B',
+                  margin: 'xs',
+                },
+              ],
+            },
+            {
+              type: 'text',
+              text: 'บอทส่องเจอ: กุ้งสด • วุ้นเส้น • ผักกาด',
+              size: 'xxs',
+              weight: 'bold',
+              color: '#065F46',
+              wrap: true,
+            },
+            {
+              type: 'box',
+              layout: 'vertical',
+              backgroundColor: '#F8FAFC',
+              borderColor: '#E2E8F0',
+              borderWidth: '1px',
+              cornerRadius: '10px',
+              paddingAll: '10px',
+              contents: [
+                {
+                  type: 'text',
+                  text: 'ได้เมนูแนะนำ:',
+                  size: 'xxs',
+                  weight: 'bold',
+                  color: '#DF5200',
+                },
+                {
+                  type: 'text',
+                  text: 'สุกี้แห้งกุ้งทำง่าย',
+                  size: 'sm',
+                  weight: 'bold',
+                  color: '#0F172A',
+                },
+                {
+                  type: 'text',
+                  text: '12 นาที • สูตรจริง YouTube',
+                  size: 'xxs',
+                  color: '#64748B',
+                },
+              ],
+            },
+          ],
+        },
+        footer: {
+          type: 'box',
+          layout: 'vertical',
+          paddingTop: '10px',
+          contents: [
+            {
+              type: 'button',
+              style: 'secondary',
+              color: '#FFFFFF',
+              height: 'sm',
+              action: {
+                type: 'message',
+                label: 'ลองพิมพ์วัตถุดิบ',
+                text: 'มีหมู ไข่ กระเทียม',
+              },
+            },
+          ],
+        },
+      },
+      {
+        type: 'bubble',
+        size: 'kilo',
+        styles: {
+          header: { backgroundColor: '#F59E0B' },
+          body: { backgroundColor: '#F59E0B' },
+          footer: { backgroundColor: '#F59E0B' },
+        },
+        header: {
+          type: 'box',
+          layout: 'vertical',
+          paddingBottom: '8px',
+          contents: [
+            {
+              type: 'text',
+              text: 'ไม่ง้อตาชั่ง!',
+              weight: 'bold',
+              size: 'xl',
+              color: '#78350F',
+              align: 'center',
+            },
+            {
+              type: 'text',
+              text: 'ตวงง่ายด้วยช้อน & มือ',
+              weight: 'bold',
+              size: 'lg',
+              color: '#FFFFFF',
+              align: 'center',
+            },
+          ],
+        },
+        body: {
+          type: 'box',
+          layout: 'vertical',
+          backgroundColor: '#FFFFFF',
+          cornerRadius: '18px',
+          borderWidth: '2px',
+          borderColor: '#1E293B',
+          paddingAll: '14px',
+          spacing: 'sm',
+          contents: [
+            {
+              type: 'text',
+              text: '4 มาตรวัดคู่ใจเด็กหอ',
+              size: 'sm',
+              weight: 'bold',
+              color: '#B45309',
+              align: 'center',
+            },
+            {
+              type: 'text',
+              text: '✋ ฝ่ามือ — เนื้อหมู/ไก่หั่นชิ้น',
+              size: 'xs',
+              color: '#0F172A',
+              wrap: true,
+            },
+            {
+              type: 'text',
+              text: '✊ กำมือ — ผักใบ / กะเพรา',
+              size: 'xs',
+              color: '#0F172A',
+              wrap: true,
+            },
+            {
+              type: 'text',
+              text: '🥄 ช้อนกินข้าว — ครึ่ง / เต็ม / 1/3 ช้อน',
+              size: 'xs',
+              color: '#0F172A',
+              wrap: true,
+            },
+            {
+              type: 'text',
+              text: '🥄 ช้อนพูน — หมูสับ / กระเทียมสับ',
+              size: 'xs',
+              color: '#0F172A',
+              wrap: true,
+            },
+            { type: 'separator', color: '#F1F5F9' },
+            {
+              type: 'text',
+              text: '+ มีเทียบ (~กรัม) ในวงเล็บทุกเมนู',
+              size: 'xxs',
+              weight: 'bold',
+              color: '#059669',
+              align: 'center',
+            },
+          ],
+        },
+        footer: {
+          type: 'box',
+          layout: 'vertical',
+          paddingTop: '10px',
+          contents: [
+            {
+              type: 'button',
+              style: 'secondary',
+              color: '#FFFFFF',
+              height: 'sm',
+              action: {
+                type: 'postback',
+                label: 'ดูวิธีตวงช้อน & ฝ่ามือ',
+                data: 'action=spoon_guide',
+                displayText: 'ดูวิธีตวงช้อน & ฝ่ามือ',
+              },
+            },
+          ],
+        },
+      },
+      {
+        type: 'bubble',
+        size: 'kilo',
+        styles: {
+          header: { backgroundColor: '#F59E0B' },
+          body: { backgroundColor: '#F59E0B' },
+          footer: { backgroundColor: '#F59E0B' },
+        },
+        header: {
+          type: 'box',
+          layout: 'vertical',
+          paddingBottom: '8px',
+          contents: [
+            {
+              type: 'text',
+              text: 'ตั้งค่าอุปกรณ์ที่มี',
+              weight: 'bold',
+              size: 'xl',
+              color: '#78350F',
+              align: 'center',
+            },
+            {
+              type: 'text',
+              text: 'ระบบจำให้ ส่งเมนูตรงเตา!',
+              weight: 'bold',
+              size: 'lg',
+              color: '#FFFFFF',
+              align: 'center',
+            },
+          ],
+        },
+        body: {
+          type: 'box',
+          layout: 'vertical',
+          backgroundColor: '#FFFFFF',
+          cornerRadius: '18px',
+          borderWidth: '2px',
+          borderColor: '#1E293B',
+          paddingAll: '14px',
+          spacing: 'sm',
+          contents: [
+            {
+              type: 'text',
+              text: 'ในห้องคุณมีเครื่องครัวอะไรบ้าง?',
+              size: 'xs',
+              weight: 'bold',
+              color: '#B45309',
+              align: 'center',
+            },
+            {
+              type: 'text',
+              text: 'เลือกครั้งเดียว บอทคัดสูตรให้เข้ากับเตา',
+              size: 'xxs',
+              color: '#64748B',
+              align: 'center',
+            },
+            {
+              type: 'text',
+              text: '• กระทะไฟฟ้า / เตาแก๊ส\n• หม้อหุงข้าว\n• ไมโครเวฟ\n• หม้อทอดไร้น้ำมัน',
+              size: 'xs',
+              color: '#334155',
+              wrap: true,
+            },
+            {
+              type: 'box',
+              layout: 'vertical',
+              backgroundColor: '#F0FDF4',
+              cornerRadius: '8px',
+              paddingAll: '6px',
+              contents: [
+                {
+                  type: 'text',
+                  text: 'ถ้ามีครบทุกอย่าง กดข้ามได้เลยครับ',
+                  size: 'xxs',
+                  weight: 'bold',
+                  color: '#065F46',
+                  align: 'center',
+                },
+              ],
+            },
+          ],
+        },
+        footer: {
+          type: 'box',
+          layout: 'vertical',
+          paddingTop: '10px',
+          contents: [
+            {
+              type: 'button',
+              style: 'secondary',
+              color: '#FFFFFF',
+              height: 'sm',
+              action: {
+                type: 'postback',
+                label: 'เลือกอุปกรณ์ที่มี (หรือข้าม)',
+                data: 'action=open_equipment',
+                displayText: 'ตั้งค่าเตาและอุปกรณ์ที่มี',
+              },
+            },
+          ],
+        },
+      },
+    ],
+  };
+
+  return {
+    type: 'flex',
+    altText: 'ยินดีต้อนรับสู่ เชฟครับ • ChefKub! ถ่ายรูปของที่มี หรือพิมพ์ชื่อเมนูได้เลยครับ',
+    contents: carousel,
+  };
+}
+
+export function buildEquipmentSettingsCard(
+  selected: EquipmentKey[]
+): messagingApi.FlexMessage {
+  const selectedSet = new Set(selected);
+
+  const buttons: messagingApi.FlexComponent[] = EQUIPMENT_OPTIONS.map((option) => {
+    const isSelected = selectedSet.has(option.key);
+    return {
+      type: 'button',
+      style: isSelected ? 'primary' : 'secondary',
+      color: isSelected ? '#059669' : '#F1F5F9',
+      height: 'sm',
+      action: {
+        type: 'postback',
+        label: isSelected ? `✅ ${option.label}` : option.label,
+        data: `toggle_equip=${option.key}`,
+      },
+    };
+  });
+
+  const statusText =
+    selected.length > 0
+      ? `เลือกแล้ว ${selected.length} อย่าง — กดซ้ำเพื่อยกเลิก หรือกด "บันทึก"`
+      : 'แตะเลือกอุปกรณ์ที่มีในห้อง (เลือกได้หลายอย่าง)';
+
+  const bubble: messagingApi.FlexBubble = {
+    type: 'bubble',
+    size: 'kilo',
+    header: {
+      type: 'box',
+      layout: 'vertical',
+      backgroundColor: '#F59E0B',
+      paddingAll: '14px',
+      contents: [
+        {
+          type: 'text',
+          text: '⚙️ ตั้งค่าเครื่องครัวที่มี',
+          size: 'md',
+          weight: 'bold',
+          color: '#FFFFFF',
+          align: 'center',
+        },
+        {
+          type: 'text',
+          text: 'ระบบจำให้และส่งเมนูที่ตรงกับเตาของคุณ',
+          size: 'xxs',
+          color: '#78350F',
+          align: 'center',
+          margin: 'xs',
+          wrap: true,
+        },
+      ],
+    },
+    body: {
+      type: 'box',
+      layout: 'vertical',
+      spacing: 'sm',
+      paddingAll: '14px',
+      contents: [
+        {
+          type: 'text',
+          text: statusText,
+          size: 'xxs',
+          color: '#64748B',
+          align: 'center',
+          wrap: true,
+        },
+        ...buttons,
+      ],
+    },
+    footer: {
+      type: 'box',
+      layout: 'horizontal',
+      spacing: 'sm',
+      contents: [
+        {
+          type: 'button',
+          style: 'primary',
+          color: '#DF5200',
+          height: 'sm',
+          action: {
+            type: 'postback',
+            label: 'บันทึก',
+            data: 'save_equipment',
+            displayText: 'บันทึกการตั้งค่าเตา',
+          },
+        },
+        {
+          type: 'button',
+          style: 'secondary',
+          height: 'sm',
+          action: {
+            type: 'postback',
+            label: 'มีครบ (ข้าม)',
+            data: 'skip_equipment',
+            displayText: 'มีอุปกรณ์ครบทุกอย่าง',
+          },
+        },
+      ],
+    },
+  };
+
+  return {
+    type: 'flex',
+    altText: '⚙️ ตั้งค่าเครื่องครัวที่มี — เลือกอุปกรณ์ที่มีในห้องได้เลยครับ',
+    contents: bubble,
+  };
+}
+
+export function buildHelpGuideCard(): messagingApi.FlexMessage {
+  const bubble: messagingApi.FlexBubble = {
+    type: 'bubble',
+    size: 'kilo',
+    header: {
+      type: 'box',
+      layout: 'vertical',
+      backgroundColor: '#059669',
+      paddingAll: '14px',
+      contents: [
+        {
+          type: 'text',
+          text: '📖 วิธีใช้งาน เชฟครับ • ChefKub',
+          size: 'md',
+          weight: 'bold',
+          color: '#FFFFFF',
+          wrap: true,
+        },
+      ],
+    },
+    body: {
+      type: 'box',
+      layout: 'vertical',
+      spacing: 'md',
+      paddingAll: '14px',
+      contents: [
+        {
+          type: 'text',
+          text: '1. คิดเมนูจากของที่มี: พิมพ์ชื่อวัตถุดิบในแชท หรือส่งรูปของในตู้เย็นมาให้บอทส่องได้เลย',
+          size: 'xs',
+          wrap: true,
+          color: '#1E293B',
+        },
+        {
+          type: 'text',
+          text: '2. กินอะไรดี? (สุ่มเมนู): คิดไม่ออกกดสุ่มเมนูชาเลนจ์บนเมนูด้านล่าง บอทจะสุ่มสูตรทำง่ายให้ทันที',
+          size: 'xs',
+          wrap: true,
+          color: '#1E293B',
+        },
+        {
+          type: 'text',
+          text: '3. อ่านหน่วยตวงไม่ง้อตาชั่ง: เนื้อชิ้นดูเป็น ฝ่ามือ • ผักดูเป็น กำมือ • เครื่องปรุง/หมูสับดูเป็น ช้อนกินข้าว (มีเทียบ ~กรัม ในวงเล็บ)',
+          size: 'xs',
+          wrap: true,
+          color: '#1E293B',
+        },
+        {
+          type: 'text',
+          text: '4. ตั้งค่าเตาที่มี: กด ตั้งค่าเตา เพื่อเลือกเครื่องครัวในห้อง ระบบจะจำไว้และส่งแต่เมนูที่ทำได้จริง',
+          size: 'xs',
+          wrap: true,
+          color: '#1E293B',
+        },
+      ],
+    },
+    footer: {
+      type: 'box',
+      layout: 'vertical',
+      spacing: 'xs',
+      paddingAll: '12px',
+      contents: [
+        {
+          type: 'button',
+          style: 'primary',
+          color: '#DF5200',
+          height: 'sm',
+          action: {
+            type: 'postback',
+            label: '🎲 ลองสุ่มเมนูเลย',
+            data: 'action=random_challenge',
+            displayText: 'สุ่มเมนูให้หน่อย',
+          },
+        },
+      ],
+    },
+  };
+
+  return {
+    type: 'flex',
+    altText: '📖 วิธีใช้งาน เชฟครับ • ChefKub',
+    contents: bubble,
+  };
+}
+
+export function buildSpoonGuideCard(): messagingApi.FlexMessage {
+  const bubble: messagingApi.FlexBubble = {
+    type: 'bubble',
+    size: 'kilo',
+    header: {
+      type: 'box',
+      layout: 'vertical',
+      backgroundColor: '#DF5200',
+      paddingAll: '14px',
+      contents: [
+        {
+          type: 'text',
+          text: '🥄 วิธีตวงไม่ง้อตาชั่ง',
+          size: 'md',
+          weight: 'bold',
+          color: '#FFFFFF',
+          align: 'center',
+        },
+        {
+          type: 'text',
+          text: 'ใช้ช้อนกินข้าวสแตนเลส + มือ ตวงได้ทุกเมนู!',
+          size: 'xxs',
+          color: '#FFEDD5',
+          align: 'center',
+          margin: 'xs',
+          wrap: true,
+        },
+      ],
+    },
+    body: {
+      type: 'box',
+      layout: 'vertical',
+      spacing: 'md',
+      paddingAll: '14px',
+      contents: [
+        {
+          type: 'box',
+          layout: 'vertical',
+          backgroundColor: '#FFF7ED',
+          cornerRadius: '10px',
+          paddingAll: '10px',
+          spacing: 'xs',
+          contents: [
+            {
+              type: 'text',
+              text: '✋ 1 ฝ่ามือ ≈ 100–150 กรัม',
+              size: 'sm',
+              weight: 'bold',
+              color: '#9A3412',
+            },
+            {
+              type: 'text',
+              text: 'ใช้กะเนื้อสัตว์หั่นชิ้น เช่น หมูชิ้น อกไก่ (ขนาดประมาณกลางฝ่ามือ หนา 1 ซม.)',
+              size: 'xs',
+              color: '#475569',
+              wrap: true,
+            },
+          ],
+        },
+        {
+          type: 'box',
+          layout: 'vertical',
+          backgroundColor: '#F0FDF4',
+          cornerRadius: '10px',
+          paddingAll: '10px',
+          spacing: 'xs',
+          contents: [
+            {
+              type: 'text',
+              text: '✊ 1 กำมือ ≈ 30–50 กรัม',
+              size: 'sm',
+              weight: 'bold',
+              color: '#065F46',
+            },
+            {
+              type: 'text',
+              text: 'ใช้กะผักใบ ใบกะเพรา กระเทียมไทย หรือวุ้นเส้นแช่น้ำ',
+              size: 'xs',
+              color: '#475569',
+              wrap: true,
+            },
+          ],
+        },
+        {
+          type: 'box',
+          layout: 'vertical',
+          backgroundColor: '#FEFCE8',
+          cornerRadius: '10px',
+          paddingAll: '10px',
+          spacing: 'xs',
+          contents: [
+            {
+              type: 'text',
+              text: '🥄 ช้อนกินข้าว (ช้อนสั้น/ช้อนยาวปกติ)',
+              size: 'sm',
+              weight: 'bold',
+              color: '#854D0E',
+            },
+            {
+              type: 'text',
+              text: '• 1/3 ช้อน (ปลายช้อน) ≈ 5 กรัม (น้ำตาล/ซีอิ๊วดำ)\n• ครึ่งช้อน ≈ 7–8 กรัม (น้ำปลา/ซอส)\n• 1 ช้อนเต็ม (ปาดเรียบ) ≈ 15 กรัม (น้ำมันหอย/ซอสผัด)\n• 1 ช้อนพูน ≈ 20–25 กรัม (กระเทียมสับ/หมูสับ)',
+              size: 'xs',
+              color: '#475569',
+              wrap: true,
+            },
+          ],
+        },
+      ],
+    },
+    footer: {
+      type: 'box',
+      layout: 'vertical',
+      paddingAll: '12px',
+      contents: [
+        {
+          type: 'button',
+          style: 'primary',
+          color: '#DF5200',
+          height: 'sm',
+          action: {
+            type: 'message',
+            label: 'ลองดูสูตร หมูกระเทียมไข่ขยี้',
+            text: 'หมูกระเทียมไข่ขยี้',
+          },
+        },
+      ],
+    },
+  };
+
+  return {
+    type: 'flex',
+    altText: '🥄 วิธีตวงไม่ง้อตาชั่งด้วยช้อนกินข้าวและฝ่ามือ',
+    contents: bubble,
+  };
+}
+
+export function buildDormGearCard(
+  affiliateItems: AffiliateItem[] = []
+): messagingApi.FlexMessage {
+  const gearRows: messagingApi.FlexComponent[] = [
+    {
+      type: 'text',
+      text: '🍳 กระทะไฟฟ้า / กระทะเทฟลอน 24-28 ซม.\nทำได้ทั้งผัด ทอด ต้ม ใบเดียวจบในหอ',
+      size: 'xs',
+      color: '#1E293B',
+      wrap: true,
+    },
+    {
+      type: 'text',
+      text: '🍚 หม้อหุงข้าวมินิ 0.8-1 ลิตร\nหุงข้าว + อุ่นแกง + ทำข้าวต้ม/ไข่ตุ๋นได้',
+      size: 'xs',
+      color: '#1E293B',
+      wrap: true,
+    },
+    {
+      type: 'text',
+      text: '💨 หม้อทอดไร้น้ำมัน 3.5-4.5 ลิตร\nไร้ควัน ไม่เหม็นห้อง ทำไก่ทอด/หมูกรอบง่ายมาก',
+      size: 'xs',
+      color: '#1E293B',
+      wrap: true,
+    },
+  ];
+
+  if (affiliateItems.length > 0) {
+    gearRows.push({ type: 'separator', margin: 'md' });
+    for (const item of affiliateItems.slice(0, 2)) {
+      if (item.affiliate_url.startsWith('http')) {
+        gearRows.push({
+          type: 'button',
+          style: 'primary',
+          color: item.platform.toLowerCase() === 'shopee' ? '#EE4D2D' : '#0F146D',
+          height: 'sm',
+          action: {
+            type: 'uri',
+            label: item.title.slice(0, 36),
+            uri: item.affiliate_url,
+          },
+        });
+      }
+    }
+  }
+
+  const bubble: messagingApi.FlexBubble = {
+    type: 'bubble',
+    size: 'kilo',
+    header: {
+      type: 'box',
+      layout: 'vertical',
+      backgroundColor: '#1E293B',
+      paddingAll: '14px',
+      contents: [
+        {
+          type: 'text',
+          text: '🏠 อุปกรณ์เด็กหอคู่ใจ',
+          size: 'md',
+          weight: 'bold',
+          color: '#FFFFFF',
+          align: 'center',
+        },
+        {
+          type: 'text',
+          text: 'เลือกตั้งค่าเตาที่มี เพื่อให้เชฟคัดสูตรที่ทำได้จริง',
+          size: 'xxs',
+          color: '#CBD5E1',
+          align: 'center',
+          margin: 'xs',
+          wrap: true,
+        },
+      ],
+    },
+    body: {
+      type: 'box',
+      layout: 'vertical',
+      spacing: 'md',
+      paddingAll: '14px',
+      contents: gearRows,
+    },
+    footer: {
+      type: 'box',
+      layout: 'vertical',
+      paddingAll: '12px',
+      contents: [
+        {
+          type: 'button',
+          style: 'primary',
+          color: '#F59E0B',
+          height: 'sm',
+          action: {
+            type: 'postback',
+            label: '⚙️ ตั้งค่าเตาที่มีในห้อง',
+            data: 'action=open_equipment',
+            displayText: 'ตั้งค่าเตา',
+          },
+        },
+      ],
+    },
+  };
+
+  return {
+    type: 'flex',
+    altText: '🏠 แนะนำอุปกรณ์เด็กหอคู่ใจ และตั้งค่าเตาที่มีในห้อง',
+    contents: bubble,
+  };
+}
+
+export function buildFridgePromptMessage(): messagingApi.TextMessage {
+  return {
+    type: 'text',
+    text: 'ส่งรูปวัตถุดิบในตู้เย็นมาได้เลย 📸 หรือพิมพ์ของที่มี (เช่น "มีหมู ไข่ กระเทียม") เดี๋ยวเชฟช่วยคิดสูตรอร่อยๆ ให้ครับ!',
+    quickReply: {
+      items: [
+        {
+          type: 'action',
+          action: {
+            type: 'message',
+            label: 'ลองพิมพ์: มีหมู ไข่ กระเทียม',
+            text: 'มีหมู ไข่ กระเทียม',
+          },
+        },
+        {
+          type: 'action',
+          action: {
+            type: 'postback',
+            label: '🎲 สุ่มเมนูเลย',
+            data: 'action=random_challenge',
+            displayText: 'สุ่มเมนูให้หน่อย',
+          },
+        },
+        {
+          type: 'action',
+          action: {
+            type: 'postback',
+            label: '⏱ เมนู 10 นาที',
+            data: 'action=quick_10min',
+            displayText: 'ขอเมนู 10 นาที',
+          },
+        },
+        {
+          type: 'action',
+          action: {
+            type: 'postback',
+            label: '⚙️ ตั้งค่าเตา',
+            data: 'action=open_equipment',
+            displayText: 'ตั้งค่าเตา',
+          },
+        },
+      ],
+    },
+  };
+}

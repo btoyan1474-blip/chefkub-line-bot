@@ -1,0 +1,480 @@
+import { createClient } from '@supabase/supabase-js';
+import { env } from '../config/env';
+import {
+  EQUIPMENT_OPTIONS,
+  EquipmentKey,
+  GeneratedRecipe,
+  Ingredient,
+  RecipeRecord,
+  SearchLogInput,
+} from '../types/recipe';
+
+export const supabase = createClient(env.SUPABASE_URL, env.SUPABASE_ANON_KEY);
+
+const FILLER_PATTERNS = [
+  /ขอสูตรทำ/g,
+  /ขอสูตร/g,
+  /สูตรทำ/g,
+  /สูตรอาหาร/g,
+  /สูตร/g,
+  /วิธีทำ/g,
+  /ทำยังไง/g,
+  /ทำอย่างไร/g,
+  /เมนู/g,
+  /ครับ/g,
+  /ค่ะ/g,
+  /คะ/g,
+  /หน่อย/g,
+  /จ้า/g,
+  /นะ/g,
+];
+
+const THAI_SPELLING_NORMALIZATIONS: Array<[RegExp, string]> = [
+  [/กระเพรา/g, 'กะเพรา'],
+  [/กะเทียม/g, 'กระเทียม'],
+  [/ซีอิ้ว/g, 'ซีอิ๊ว'],
+  [/พริกไท(?!ย)/g, 'พริกไทย'],
+  [/สุกี(?!้)/g, 'สุกี้'],
+  [/เยี่ยวมา(?!้)/g, 'เยี่ยวม้า'],
+];
+
+const thaiSegmenter = new Intl.Segmenter('th', { granularity: 'word' });
+
+export function normalizeTitle(input: string): string {
+  let result = input.trim().toLowerCase();
+  for (const [pattern, replacement] of THAI_SPELLING_NORMALIZATIONS) {
+    result = result.replace(pattern, replacement);
+  }
+  for (const pattern of FILLER_PATTERNS) {
+    result = result.replace(pattern, '');
+  }
+  return result.replace(/[\s,.\-!?'"()]+/g, '');
+}
+
+function segmentThaiKeywords(input: string): string[] {
+  let cleaned = input.trim().toLowerCase();
+  for (const [pattern, replacement] of THAI_SPELLING_NORMALIZATIONS) {
+    cleaned = cleaned.replace(pattern, replacement);
+  }
+  for (const pattern of FILLER_PATTERNS) {
+    cleaned = cleaned.replace(pattern, ' ');
+  }
+
+  const tokens: string[] = [];
+  for (const segment of thaiSegmenter.segment(cleaned)) {
+    if (!segment.isWordLike) continue;
+    const word = segment.segment.trim();
+    if (word.length >= 2) {
+      tokens.push(word);
+    }
+  }
+  return Array.from(new Set(tokens));
+}
+
+export interface RecipeSearchResult {
+  exactMatch: RecipeRecord | null;
+  matches: RecipeRecord[];
+}
+
+export async function searchCachedRecipes(
+  query: string,
+  limit = 5
+): Promise<RecipeSearchResult> {
+  const normalizedQuery = normalizeTitle(query);
+  if (!normalizedQuery) {
+    return { exactMatch: null, matches: [] };
+  }
+
+  const { data, error } = await supabase
+    .from('recipes')
+    .select('*')
+    .order('search_count', { ascending: false })
+    .limit(500);
+
+  if (error || !data) {
+    console.error('Error searching cached recipes:', error);
+    return { exactMatch: null, matches: [] };
+  }
+
+  const allRecipes = data as RecipeRecord[];
+  const queryTokens = segmentThaiKeywords(query);
+
+  let exactMatch: RecipeRecord | null = null;
+  const scored: Array<{ recipe: RecipeRecord; score: number }> = [];
+
+  for (const recipe of allRecipes) {
+    const normTitle = normalizeTitle(recipe.normalized_title || recipe.title);
+    const normFullTitle = normalizeTitle(recipe.title);
+
+    if (normTitle === normalizedQuery || normFullTitle === normalizedQuery) {
+      exactMatch = recipe;
+      scored.push({ recipe, score: 100 });
+      continue;
+    }
+
+    // Direct substring match (e.g. "กะเพรา" inside "กะเพราหมูสับ", "หมูกระเทียม" inside "หมูกระเทียมไข่ขยี้")
+    if (
+      normalizedQuery.length >= 2 &&
+      (normTitle.includes(normalizedQuery) || normFullTitle.includes(normalizedQuery))
+    ) {
+      scored.push({ recipe, score: 80 });
+      continue;
+    }
+
+    // Multi-keyword match (e.g. "หมูกระเทียม" -> ["หมู", "กระเทียม"] matches "หมูนุ่มผัดกระเทียม")
+    if (queryTokens.length >= 2) {
+      const combinedTarget = `${normTitle} ${normFullTitle}`;
+      const allTokensMatched = queryTokens.every((token) =>
+        combinedTarget.includes(token)
+      );
+      if (allTokensMatched) {
+        scored.push({ recipe, score: 70 });
+      }
+    }
+  }
+
+  scored.sort((a, b) => {
+    if (b.score !== a.score) return b.score - a.score;
+    if (a.recipe.source_type !== b.recipe.source_type) {
+      return a.recipe.source_type === 'seed' ? -1 : 1;
+    }
+    return (b.recipe.search_count || 0) - (a.recipe.search_count || 0);
+  });
+
+  return {
+    exactMatch,
+    matches: scored.slice(0, limit).map((item) => item.recipe),
+  };
+}
+
+export function isIngredientListQuery(text: string): boolean {
+  const trimmed = text.trim();
+  if (/(ทำไรดี|ทำอะไรดี|มีวัตถุดิบ|ในตู้เย็นมี|เหลือ|มี\s+)/.test(trimmed)) {
+    return true;
+  }
+  if (/[,、\n]/.test(trimmed)) {
+    return true;
+  }
+  const spaceTokens = trimmed.split(/\s+/).filter(Boolean);
+  return spaceTokens.length >= 3;
+}
+
+export async function findCachedRecipe(query: string): Promise<RecipeRecord | null> {
+  const normalized = normalizeTitle(query);
+  if (!normalized) return null;
+
+  const { data, error } = await supabase
+    .from('recipes')
+    .select('*')
+    .eq('normalized_title', normalized)
+    .maybeSingle();
+
+  if (error) {
+    console.error('Error searching cached recipe:', error);
+    return null;
+  }
+
+  return (data as RecipeRecord | null) ?? null;
+}
+
+export async function getRecipeById(recipeId: string): Promise<RecipeRecord | null> {
+  const { data, error } = await supabase
+    .from('recipes')
+    .select('*')
+    .eq('id', recipeId)
+    .maybeSingle();
+
+  if (error) {
+    console.error('Error fetching recipe by id:', error);
+    return null;
+  }
+
+  return (data as RecipeRecord | null) ?? null;
+}
+
+export async function incrementSearchCount(
+  recipeId: string,
+  currentCount: number
+): Promise<void> {
+  const { error } = await supabase
+    .from('recipes')
+    .update({ search_count: (currentCount || 0) + 1 })
+    .eq('id', recipeId);
+
+  if (error) {
+    console.error('Error incrementing search_count:', error);
+  }
+}
+
+export async function saveCachedRecipe(
+  recipe: GeneratedRecipe
+): Promise<RecipeRecord> {
+  const normalized = normalizeTitle(recipe.title) || recipe.title.trim().toLowerCase();
+
+  // Check if a recipe with this normalized_title already exists
+  const existing = await findCachedRecipe(normalized);
+  if (existing) {
+    await incrementSearchCount(existing.id, existing.search_count);
+    return {
+      ...existing,
+      search_count: existing.search_count + 1,
+    };
+  }
+
+  const { data, error } = await supabase
+    .from('recipes')
+    .insert({
+      title: recipe.title,
+      normalized_title: normalized,
+      source_type: 'ai_cached',
+      prep_time_min: recipe.prep_time_min,
+      servings: recipe.servings,
+      ingredients: recipe.ingredients,
+      steps: recipe.steps,
+      tips: recipe.tips || null,
+      tags: recipe.tags,
+      search_count: 1,
+    })
+    .select('*')
+    .single();
+
+  if (error || !data) {
+    throw new Error(`Failed to save recipe to Supabase: ${error?.message ?? 'unknown error'}`);
+  }
+
+  return data as RecipeRecord;
+}
+
+export function roundReadableAmount(value: number): number {
+  if (!Number.isFinite(value) || value <= 0) return 0;
+  if (value >= 100) {
+    return Math.round(value / 5) * 5;
+  }
+  if (value >= 10) {
+    return Math.round(value);
+  }
+  // Keep common 1/3 and 2/3 culinary fractions clean (e.g., 0.33, 0.67)
+  const fractional = value % 1;
+  if (Math.abs(fractional - 1 / 3) < 0.04) {
+    return Number((Math.floor(value) + 0.33).toFixed(2));
+  }
+  if (Math.abs(fractional - 2 / 3) < 0.04) {
+    return Number((Math.floor(value) + 0.67).toFixed(2));
+  }
+  // Round to nearest 0.25 for other small culinary measurements (e.g. 0.25, 0.5, 0.75, 1, 1.5)
+  const quarterRounded = Math.round(value * 4) / 4;
+  return quarterRounded > 0 ? quarterRounded : Number(value.toFixed(2));
+}
+
+export function formatAmount(amount: number): string {
+  const rounded = roundReadableAmount(amount);
+  if (Number.isInteger(rounded)) {
+    return String(rounded);
+  }
+  return String(Number(rounded.toFixed(2)));
+}
+
+export function scaleRecipe(
+  recipe: RecipeRecord,
+  targetServings: number
+): RecipeRecord {
+  const safeBase = recipe.servings > 0 ? recipe.servings : 1;
+  const safeTarget = Math.max(1, Math.min(20, Math.round(targetServings)));
+  const ratio = safeTarget / safeBase;
+
+  const scaledIngredients: Ingredient[] = (recipe.ingredients || []).map((item) => ({
+    ...item,
+    amount: roundReadableAmount(item.amount * ratio),
+  }));
+
+  return {
+    ...recipe,
+    servings: safeTarget,
+    ingredients: scaledIngredients,
+  };
+}
+
+export async function getPendingIngredients(lineUserId: string): Promise<string[]> {
+  const { data, error } = await supabase
+    .from('users')
+    .select('pending_ingredients')
+    .eq('line_user_id', lineUserId)
+    .maybeSingle();
+
+  if (error) {
+    console.error('Error getting pending_ingredients:', error);
+    return [];
+  }
+
+  const raw = data?.pending_ingredients;
+  if (!Array.isArray(raw)) return [];
+  return raw.filter((item): item is string => typeof item === 'string' && item.trim().length > 0);
+}
+
+export async function setPendingIngredients(
+  lineUserId: string,
+  ingredients: string[]
+): Promise<void> {
+  const { error } = await supabase
+    .from('users')
+    .upsert(
+      {
+        line_user_id: lineUserId,
+        pending_ingredients: ingredients,
+      },
+      { onConflict: 'line_user_id' }
+    );
+
+  if (error) {
+    console.error('Error setting pending_ingredients:', error);
+  }
+}
+
+export async function clearPendingIngredients(lineUserId: string): Promise<void> {
+  await setPendingIngredients(lineUserId, []);
+}
+
+const VALID_EQUIPMENT_KEYS = new Set<string>(EQUIPMENT_OPTIONS.map((o) => o.key));
+
+const EQUIPMENT_TAG_ALIASES: Record<EquipmentKey, string[]> = {
+  electric_pan: ['กระทะ', 'กระทะไฟฟ้า', 'ผัด', 'ทอด'],
+  gas_stove: ['กระทะ', 'หม้อ', 'เตาแก๊ส', 'ผัด', 'ทอด', 'ต้ม', 'แกง'],
+  rice_cooker: ['หม้อหุงข้าว', 'หุง', 'ต้ม', 'นึ่ง'],
+  microwave: ['ไมโครเวฟ', 'เวฟ'],
+  air_fryer: ['หม้อทอด', 'หม้อทอดไร้น้ำมัน', 'อบ', 'airfryer'],
+};
+
+export function isEquipmentKey(value: string): value is EquipmentKey {
+  return VALID_EQUIPMENT_KEYS.has(value);
+}
+
+export function formatEquipmentNames(equipment: EquipmentKey[]): string[] {
+  const labelMap = new Map(EQUIPMENT_OPTIONS.map((o) => [o.key, o.thaiName]));
+  return equipment
+    .map((key) => labelMap.get(key))
+    .filter((name): name is string => Boolean(name));
+}
+
+export async function getUserEquipment(lineUserId: string): Promise<EquipmentKey[]> {
+  const { data, error } = await supabase
+    .from('users')
+    .select('equipment')
+    .eq('line_user_id', lineUserId)
+    .maybeSingle();
+
+  if (error) {
+    console.error('Error getting user equipment:', error);
+    return [];
+  }
+
+  const raw = data?.equipment;
+  if (!Array.isArray(raw)) return [];
+  return raw.filter((item): item is EquipmentKey => typeof item === 'string' && isEquipmentKey(item));
+}
+
+export async function setUserEquipment(
+  lineUserId: string,
+  equipment: EquipmentKey[]
+): Promise<void> {
+  const unique = Array.from(new Set(equipment));
+  const { error } = await supabase
+    .from('users')
+    .upsert(
+      {
+        line_user_id: lineUserId,
+        equipment: unique,
+      },
+      { onConflict: 'line_user_id' }
+    );
+
+  if (error) {
+    console.error('Error setting user equipment:', error);
+  }
+}
+
+export async function toggleUserEquipment(
+  lineUserId: string,
+  key: EquipmentKey
+): Promise<EquipmentKey[]> {
+  const current = await getUserEquipment(lineUserId);
+  const exists = current.includes(key);
+  const updated = exists
+    ? current.filter((item) => item !== key)
+    : [...current, key];
+  await setUserEquipment(lineUserId, updated);
+  return updated;
+}
+
+export function matchesUserEquipment(
+  recipe: RecipeRecord,
+  equipment: EquipmentKey[]
+): boolean {
+  if (equipment.length === 0) return true;
+
+  const recipeTags = [
+    ...(Array.isArray(recipe.equipment_tags) ? recipe.equipment_tags : []),
+    ...(Array.isArray(recipe.tags) ? recipe.tags : []),
+  ].map((t) => t.toLowerCase());
+
+  if (recipeTags.length === 0) return true;
+
+  const allowedAliases = equipment.flatMap((key) => EQUIPMENT_TAG_ALIASES[key] || []);
+  return recipeTags.some((tag) =>
+    allowedAliases.some((alias) => tag.includes(alias) || alias.includes(tag))
+  );
+}
+
+export async function getRandomRecipe(
+  equipment: EquipmentKey[] = []
+): Promise<RecipeRecord | null> {
+  const { data, error } = await supabase
+    .from('recipes')
+    .select('*')
+    .limit(200);
+
+  if (error || !data || data.length === 0) {
+    return null;
+  }
+
+  const all = data as RecipeRecord[];
+  const filtered = all.filter((r) => matchesUserEquipment(r, equipment));
+  const pool = filtered.length > 0 ? filtered : all;
+  const randomIndex = Math.floor(Math.random() * pool.length);
+  return pool[randomIndex] ?? null;
+}
+
+export async function getQuickRecipes(
+  maxMinutes = 15,
+  equipment: EquipmentKey[] = [],
+  limit = 5
+): Promise<RecipeRecord[]> {
+  const { data, error } = await supabase
+    .from('recipes')
+    .select('*')
+    .lte('prep_time_min', maxMinutes)
+    .order('prep_time_min', { ascending: true })
+    .limit(50);
+
+  if (error || !data) {
+    return [];
+  }
+
+  const all = data as RecipeRecord[];
+  const filtered = all.filter((r) => matchesUserEquipment(r, equipment));
+  const pool = filtered.length > 0 ? filtered : all;
+  return pool.slice(0, limit);
+}
+
+export async function logSearch(input: SearchLogInput): Promise<void> {
+  const { error } = await supabase.from('search_logs').insert({
+    line_user_id: input.lineUserId,
+    input_type: input.inputType,
+    query_text: input.queryText ?? null,
+    detected_ingredients: input.detectedIngredients ?? null,
+    matched_recipe_id: input.matchedRecipeId ?? null,
+  });
+
+  if (error) {
+    console.error('Error inserting search_logs:', error);
+  }
+}

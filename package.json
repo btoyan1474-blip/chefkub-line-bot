@@ -1,0 +1,30 @@
+{
+  "name": "line-recipe-bot",
+  "version": "1.0.0",
+  "description": "Phase 1 MVP: LINE Bot สูตรอาหารจากตู้เย็น + Affiliate",
+  "main": "dist/index.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "seed": "tsx src/scripts/seedRecipes.ts",
+    "richmenu": "tsx src/scripts/setupRichMenu.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@google/genai": "^1.0.0",
+    "@line/bot-sdk": "^9.0.0",
+    "@supabase/supabase-js": "^2.45.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}

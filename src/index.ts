@@ -1,0 +1,573 @@
+import express, { NextFunction, Request, Response } from 'express';
+import {
+  JSONParseError,
+  MessageEvent,
+  middleware,
+  PostbackEvent,
+  SignatureValidationFailed,
+  WebhookEvent,
+} from '@line/bot-sdk';
+import { env } from './config/env';
+import {
+  detectIngredientsFromImage,
+  generateRecipe,
+} from './services/ai.service';
+import { getAffiliateItemsByTags } from './services/affiliate.service';
+import {
+  downloadImageAsBase64,
+  lineMiddlewareConfig,
+  replyMessages,
+  replyText,
+} from './services/line.service';
+import {
+  clearPendingIngredients,
+  formatEquipmentNames,
+  getPendingIngredients,
+  getQuickRecipes,
+  getRandomRecipe,
+  getRecipeById,
+  getUserEquipment,
+  incrementSearchCount,
+  isEquipmentKey,
+  isIngredientListQuery,
+  logSearch,
+  saveCachedRecipe,
+  scaleRecipe,
+  searchCachedRecipes,
+  setPendingIngredients,
+  setUserEquipment,
+  toggleUserEquipment,
+} from './services/recipe.service';
+import {
+  buildConfirmIngredientsMessage,
+  buildRecipeCarousel,
+  buildRecipeChoiceMessage,
+} from './templates/flexRecipe';
+import {
+  buildDormGearCard,
+  buildEquipmentSettingsCard,
+  buildFridgePromptMessage,
+  buildHelpGuideCard,
+  buildOnboardingCarousel,
+  buildSpoonGuideCard,
+} from './templates/flexUiKit';
+
+const app = express();
+
+app.get('/health', (_req: Request, res: Response) => {
+  res.json({
+    status: 'ok',
+    service: 'line-recipe-bot',
+    timestamp: new Date().toISOString(),
+  });
+});
+
+async function handleRandomChallenge(
+  replyToken: string,
+  userId: string
+): Promise<void> {
+  const equipment = await getUserEquipment(userId);
+  let recipe = await getRandomRecipe(equipment);
+
+  if (!recipe) {
+    const equipmentNames = formatEquipmentNames(equipment);
+    const generated = await generateRecipe('สุ่มเมนูอาหารไทยจานเดียวทำง่าย 1 เมนู', {
+      fromIngredients: false,
+      equipmentNames,
+    });
+    recipe = await saveCachedRecipe(generated);
+  } else {
+    await incrementSearchCount(recipe.id, recipe.search_count);
+  }
+
+  const affiliateItems = await getAffiliateItemsByTags(recipe.tags, 2);
+  await logSearch({
+    lineUserId: userId,
+    inputType: 'postback',
+    queryText: 'action=random_challenge',
+    matchedRecipeId: recipe.id,
+  });
+
+  const flexMessage = buildRecipeCarousel(recipe, affiliateItems);
+  await replyMessages(replyToken, [flexMessage]);
+}
+
+async function handleQuick10Min(
+  replyToken: string,
+  userId: string
+): Promise<void> {
+  const equipment = await getUserEquipment(userId);
+  const quickRecipes = await getQuickRecipes(15, equipment, 5);
+
+  if (quickRecipes.length > 0) {
+    await logSearch({
+      lineUserId: userId,
+      inputType: 'postback',
+      queryText: 'action=quick_10min',
+    });
+    const choiceCard = buildRecipeChoiceMessage('เมนูทำไว 10-15 นาที', quickRecipes);
+    await replyMessages(replyToken, [choiceCard]);
+    return;
+  }
+
+  const equipmentNames = formatEquipmentNames(equipment);
+  const generated = await generateRecipe('เมนูอาหารไทยจานด่วนทำเสร็จภายใน 10 นาที', {
+    fromIngredients: false,
+    equipmentNames,
+  });
+  const saved = await saveCachedRecipe(generated);
+  const affiliateItems = await getAffiliateItemsByTags(saved.tags, 2);
+
+  await logSearch({
+    lineUserId: userId,
+    inputType: 'postback',
+    queryText: 'action=quick_10min',
+    matchedRecipeId: saved.id,
+  });
+
+  await replyMessages(replyToken, [buildRecipeCarousel(saved, affiliateItems)]);
+}
+
+async function handleBudget50(
+  replyToken: string,
+  userId: string
+): Promise<void> {
+  const equipment = await getUserEquipment(userId);
+  const equipmentNames = formatEquipmentNames(equipment);
+  const generated = await generateRecipe(
+    'เมนูอาหารไทยประหยัดงบไม่เกิน 50 บาท ทำง่าย อิ่มอร่อยสไตล์เด็กหอ',
+    {
+      fromIngredients: false,
+      equipmentNames,
+    }
+  );
+  const saved = await saveCachedRecipe(generated);
+  const affiliateItems = await getAffiliateItemsByTags(saved.tags, 2);
+
+  await logSearch({
+    lineUserId: userId,
+    inputType: 'postback',
+    queryText: 'action=budget_50',
+    matchedRecipeId: saved.id,
+  });
+
+  await replyMessages(replyToken, [buildRecipeCarousel(saved, affiliateItems)]);
+}
+
+async function handleTextMessage(event: MessageEvent): Promise<void> {
+  if (event.message.type !== 'text') return;
+
+  const userId = event.source.userId ?? 'anonymous';
+  const queryText = event.message.text.trim();
+
+  if (!queryText) {
+    await replyMessages(event.replyToken, [buildFridgePromptMessage()]);
+    return;
+  }
+
+  // คำสั่งลัดจาก Rich Menu และคำสั่งใช้งานทั่วไป
+  if (queryText === 'คิดเมนูจากของในตู้เย็น') {
+    await clearPendingIngredients(userId);
+    await replyMessages(event.replyToken, [buildFridgePromptMessage()]);
+    return;
+  }
+  if (queryText === 'วิธีใช้งาน' || queryText === 'ช่วยเหลือ') {
+    await replyMessages(event.replyToken, [buildHelpGuideCard()]);
+    return;
+  }
+  if (queryText === 'วิธีตวงช้อน' || queryText === 'วิธีตวง') {
+    await replyMessages(event.replyToken, [buildSpoonGuideCard()]);
+    return;
+  }
+  if (queryText === 'ตั้งค่าเตา' || queryText === 'ตั้งค่าอุปกรณ์') {
+    const equipment = await getUserEquipment(userId);
+    await replyMessages(event.replyToken, [buildEquipmentSettingsCard(equipment)]);
+    return;
+  }
+  if (queryText === 'อุปกรณ์เด็กหอ') {
+    const gearAffiliate = await getAffiliateItemsByTags(['กระทะ', 'หม้อทอด', 'general'], 2);
+    await replyMessages(event.replyToken, [buildDormGearCard(gearAffiliate)]);
+    return;
+  }
+  if (queryText === 'สุ่มเมนู' || queryText === 'กินอะไรดี' || queryText === 'กินอะไรดี?') {
+    await handleRandomChallenge(event.replyToken, userId);
+    return;
+  }
+  if (queryText === 'เมนู 10 นาที' || queryText === 'เมนู10นาที') {
+    await handleQuick10Min(event.replyToken, userId);
+    return;
+  }
+  if (queryText === 'เมนูประหยัด' || queryText === 'เมนูประหยัด 50฿' || queryText === 'เมนูประหยัด 50') {
+    await handleBudget50(event.replyToken, userId);
+    return;
+  }
+  if (queryText === 'ต้อนรับ' || queryText === 'เริ่มต้น') {
+    await replyMessages(event.replyToken, [buildOnboardingCarousel()]);
+    return;
+  }
+
+  const pendingIngredients = await getPendingIngredients(userId);
+  const userEquipment = await getUserEquipment(userId);
+  const equipmentNames = formatEquipmentNames(userEquipment);
+
+  // Flow A.1: ผู้ใช้อยู่ในโหมดรอยืนยันวัตถุดิบจากรูปตู้เย็น
+  if (pendingIngredients.length > 0) {
+    if (queryText === 'ยกเลิก') {
+      await clearPendingIngredients(userId);
+      await replyText(
+        event.replyToken,
+        'ยกเลิกรายการวัตถุดิบจากรูปแล้วครับ พิมพ์ชื่อเมนูหรือส่งรูปใหม่ได้เลย!'
+      );
+      return;
+    }
+
+    const isConfirm = queryText === 'ยืนยัน' || queryText === 'ยืนยันหาสูตร';
+    const combinedIngredients = isConfirm
+      ? pendingIngredients
+      : [...pendingIngredients, queryText];
+
+    await clearPendingIngredients(userId);
+
+    const generated = await generateRecipe(combinedIngredients.join(', '), {
+      fromIngredients: true,
+      equipmentNames,
+    });
+    const savedRecipe = await saveCachedRecipe(generated);
+    const affiliateItems = await getAffiliateItemsByTags(savedRecipe.tags, 2);
+
+    await logSearch({
+      lineUserId: userId,
+      inputType: 'text',
+      queryText,
+      detectedIngredients: combinedIngredients,
+      matchedRecipeId: savedRecipe.id,
+    });
+
+    const flexMessage = buildRecipeCarousel(savedRecipe, affiliateItems);
+    await replyMessages(event.replyToken, [flexMessage]);
+    return;
+  }
+
+  // Flow A.2: การค้นหาปกติ — ตรวจสอบ Cache ใน Supabase ก่อน (รองรับคำคล้าย/หลายสูตร)
+  const fromIngredients = isIngredientListQuery(queryText);
+
+  if (!fromIngredients) {
+    const { exactMatch, matches } = await searchCachedRecipes(queryText, 5);
+
+    if (matches.length > 1 || (matches.length === 1 && !exactMatch)) {
+      await logSearch({
+        lineUserId: userId,
+        inputType: 'text',
+        queryText,
+      });
+
+      const choiceMessage = buildRecipeChoiceMessage(queryText, matches);
+      await replyMessages(event.replyToken, [choiceMessage]);
+      return;
+    }
+
+    if (exactMatch) {
+      await incrementSearchCount(exactMatch.id, exactMatch.search_count);
+      const affiliateItems = await getAffiliateItemsByTags(exactMatch.tags, 2);
+
+      await logSearch({
+        lineUserId: userId,
+        inputType: 'text',
+        queryText,
+        matchedRecipeId: exactMatch.id,
+      });
+
+      const flexMessage = buildRecipeCarousel(exactMatch, affiliateItems);
+      await replyMessages(event.replyToken, [flexMessage]);
+      return;
+    }
+  }
+
+  // Cache Miss หรือเป็นการพิมพ์ลิสต์วัตถุดิบ -> เรียก Gemini AI สร้างสูตรและบันทึกลง Cache
+  const generated = await generateRecipe(queryText, {
+    fromIngredients,
+    equipmentNames,
+  });
+  const savedRecipe = await saveCachedRecipe(generated);
+  const affiliateItems = await getAffiliateItemsByTags(savedRecipe.tags, 2);
+
+  await logSearch({
+    lineUserId: userId,
+    inputType: 'text',
+    queryText,
+    matchedRecipeId: savedRecipe.id,
+  });
+
+  const flexMessage = buildRecipeCarousel(savedRecipe, affiliateItems);
+  await replyMessages(event.replyToken, [flexMessage]);
+}
+
+async function handleImageMessage(event: MessageEvent): Promise<void> {
+  if (event.message.type !== 'image') return;
+
+  const userId = event.source.userId ?? 'anonymous';
+  const { base64, mimeType } = await downloadImageAsBase64(event.message.id);
+  const ingredients = await detectIngredientsFromImage(base64, mimeType);
+
+  await logSearch({
+    lineUserId: userId,
+    inputType: 'image',
+    detectedIngredients: ingredients,
+  });
+
+  if (ingredients.length === 0) {
+    await clearPendingIngredients(userId);
+    await replyText(
+      event.replyToken,
+      'ยังไม่เห็นวัตถุดิบทำอาหารชัดเจนในรูปนี้ครับ ลองถ่ายให้เห็นวัตถุดิบชัดขึ้น หรือพิมพ์ชื่อวัตถุดิบที่มีส่งมาได้เลย!'
+    );
+    return;
+  }
+
+  await setPendingIngredients(userId, ingredients);
+  const confirmMessage = buildConfirmIngredientsMessage(ingredients);
+  await replyMessages(event.replyToken, [confirmMessage]);
+}
+
+async function handlePostback(event: PostbackEvent): Promise<void> {
+  const userId = event.source.userId ?? 'anonymous';
+  const rawData = event.postback.data.trim();
+
+  // Equipment direct postbacks from UI Kit (toggle_equip=..., save_equipment, skip_equipment)
+  if (rawData.startsWith('toggle_equip=')) {
+    const key = rawData.replace('toggle_equip=', '').trim();
+    if (isEquipmentKey(key)) {
+      const updated = await toggleUserEquipment(userId, key);
+      await replyMessages(event.replyToken, [buildEquipmentSettingsCard(updated)]);
+    }
+    return;
+  }
+
+  if (rawData === 'save_equipment') {
+    const saved = await getUserEquipment(userId);
+    const names = formatEquipmentNames(saved);
+    const summary =
+      names.length > 0
+        ? `บันทึกเครื่องครัวเรียบร้อยครับ! ✅\nอุปกรณ์ของคุณ: ${names.join(', ')}\n\nต่อไปเชฟจะคัดสูตรที่ทำได้จริงด้วยอุปกรณ์เหล่านี้ให้นะครับ 🍳`
+        : 'บันทึกเรียบร้อยครับ! (ไม่ได้จำกัดอุปกรณ์ — เชฟจะแนะนำสูตรให้ครบทุกเตาเลยครับ 🍳)';
+    await replyText(event.replyToken, summary);
+    return;
+  }
+
+  if (rawData === 'skip_equipment') {
+    await setUserEquipment(userId, []);
+    await replyText(
+      event.replyToken,
+      'รับทราบครับ! มีครบทุกอุปกรณ์แบบนี้ทำได้ทุกเมนูเลย 🍳 ลองพิมพ์ชื่อเมนู หรือส่งรูปตู้เย็นมาได้เลยครับ!'
+    );
+    return;
+  }
+
+  const params = new URLSearchParams(rawData);
+  const action = params.get('action');
+
+  // Rich Menu actions (UI Kit)
+  if (action === 'random_challenge') {
+    await handleRandomChallenge(event.replyToken, userId);
+    return;
+  }
+
+  if (action === 'quick_10min') {
+    await handleQuick10Min(event.replyToken, userId);
+    return;
+  }
+
+  if (action === 'spoon_guide') {
+    await replyMessages(event.replyToken, [buildSpoonGuideCard()]);
+    return;
+  }
+
+  if (action === 'dorm_gear') {
+    const gearAffiliate = await getAffiliateItemsByTags(['กระทะ', 'หม้อทอด', 'general'], 2);
+    await replyMessages(event.replyToken, [buildDormGearCard(gearAffiliate)]);
+    return;
+  }
+
+  if (action === 'budget_50') {
+    await handleBudget50(event.replyToken, userId);
+    return;
+  }
+
+  if (action === 'open_equipment') {
+    const equipment = await getUserEquipment(userId);
+    await replyMessages(event.replyToken, [buildEquipmentSettingsCard(equipment)]);
+    return;
+  }
+
+  if (action === 'help_guide') {
+    await replyMessages(event.replyToken, [buildHelpGuideCard()]);
+    return;
+  }
+
+  // กดเลือกสูตรจากการ์ดตัวเลือก (0 AI cost)
+  if (action === 'select') {
+    const recipeId = params.get('recipeId');
+    if (!recipeId) return;
+
+    const recipe = await getRecipeById(recipeId);
+    if (!recipe) {
+      await replyText(
+        event.replyToken,
+        'ไม่พบสูตรอาหารนี้ในระบบแล้วครับ ลองพิมพ์ชื่อเมนูใหม่อีกครั้งนะ'
+      );
+      return;
+    }
+
+    await incrementSearchCount(recipe.id, recipe.search_count);
+    const affiliateItems = await getAffiliateItemsByTags(recipe.tags, 2);
+
+    await logSearch({
+      lineUserId: userId,
+      inputType: 'postback',
+      queryText: rawData,
+      matchedRecipeId: recipe.id,
+    });
+
+    const flexMessage = buildRecipeCarousel(recipe, affiliateItems);
+    await replyMessages(event.replyToken, [flexMessage]);
+    return;
+  }
+
+  // กดปุ่มให้ AI คิดสูตรใหม่แทนสูตรในคลัง
+  if (action === 'ai_generate') {
+    const query = params.get('q')?.trim();
+    if (!query) return;
+
+    const userEquipment = await getUserEquipment(userId);
+    const equipmentNames = formatEquipmentNames(userEquipment);
+    const generated = await generateRecipe(query, {
+      fromIngredients: false,
+      equipmentNames,
+    });
+    const savedRecipe = await saveCachedRecipe(generated);
+    const affiliateItems = await getAffiliateItemsByTags(savedRecipe.tags, 2);
+
+    await logSearch({
+      lineUserId: userId,
+      inputType: 'postback',
+      queryText: query,
+      matchedRecipeId: savedRecipe.id,
+    });
+
+    const flexMessage = buildRecipeCarousel(savedRecipe, affiliateItems);
+    await replyMessages(event.replyToken, [flexMessage]);
+    return;
+  }
+
+  // Flow C: ปรับจำนวนคนกิน (0 AI cost)
+  if (action === 'scale') {
+    const recipeId = params.get('recipeId');
+    const servings = Number(params.get('servings'));
+
+    if (!recipeId || !Number.isFinite(servings) || servings <= 0) {
+      await replyText(
+        event.replyToken,
+        'ข้อมูลสำหรับปรับจำนวนคนกินไม่ถูกต้องครับ ลองค้นหาเมนูใหม่อีกครั้งนะ'
+      );
+      return;
+    }
+
+    const recipe = await getRecipeById(recipeId);
+    if (!recipe) {
+      await replyText(
+        event.replyToken,
+        'ไม่พบสูตรอาหารนี้ในระบบแล้วครับ ลองพิมพ์ชื่อเมนูใหม่อีกครั้งนะ'
+      );
+      return;
+    }
+
+    const scaledRecipe = scaleRecipe(recipe, servings);
+    const affiliateItems = await getAffiliateItemsByTags(recipe.tags, 2);
+
+    await logSearch({
+      lineUserId: userId,
+      inputType: 'postback',
+      queryText: rawData,
+      matchedRecipeId: recipe.id,
+    });
+
+    const flexMessage = buildRecipeCarousel(scaledRecipe, affiliateItems);
+    await replyMessages(event.replyToken, [flexMessage]);
+  }
+}
+
+async function handleEvent(event: WebhookEvent): Promise<void> {
+  try {
+    if (event.type === 'follow') {
+      await replyMessages(event.replyToken, [buildOnboardingCarousel()]);
+      return;
+    }
+
+    if (event.type === 'message') {
+      if (event.message.type === 'text') {
+        await handleTextMessage(event);
+        return;
+      }
+      if (event.message.type === 'image') {
+        await handleImageMessage(event);
+        return;
+      }
+      await replyText(
+        event.replyToken,
+        'ตอนนี้รองรับข้อความและรูปภาพวัตถุดิบครับ ลองพิมพ์ชื่อเมนูหรือส่งรูปตู้เย็นมาได้เลย!'
+      );
+      return;
+    }
+
+    if (event.type === 'postback') {
+      await handlePostback(event);
+    }
+  } catch (error) {
+    console.error('Error handling LINE webhook event:', error);
+    if ('replyToken' in event && event.replyToken) {
+      try {
+        await replyText(
+          event.replyToken,
+          'ขออภัยครับ ระบบขัดข้องชั่วคราว ลองส่งใหม่อีกครั้งในอีกสักครู่นะครับ 🙏'
+        );
+      } catch (replyError) {
+        console.error('Failed to send fallback error reply:', replyError);
+      }
+    }
+  }
+}
+
+// LINE Webhook endpoint: ใช้ LINE middleware ตรวจสอบ X-Line-Signature โดยตรง
+// ห้ามใส่ express.json() ไว้ก่อนหน้า route นี้ เพื่อให้ middleware อ่าน raw body ได้ถูกต้อง
+app.post(
+  '/webhook',
+  middleware(lineMiddlewareConfig),
+  async (req: Request, res: Response) => {
+    const events: WebhookEvent[] = Array.isArray(req.body?.events)
+      ? req.body.events
+      : [];
+
+    await Promise.all(events.map((event) => handleEvent(event)));
+    res.status(200).json({ status: 'ok' });
+  }
+);
+
+// Error handler สำหรับ LINE Signature / JSON Parse Error
+app.use(
+  (err: unknown, _req: Request, res: Response, next: NextFunction): void => {
+    if (err instanceof SignatureValidationFailed) {
+      res.status(401).json({ error: 'Invalid LINE signature' });
+      return;
+    }
+    if (err instanceof JSONParseError) {
+      res.status(400).json({ error: 'Invalid JSON payload' });
+      return;
+    }
+    next(err);
+  }
+);
+
+app.listen(env.PORT, () => {
+  console.log(`LINE Recipe Bot server is running on http://localhost:${env.PORT}`);
+  console.log(`Webhook endpoint: POST http://localhost:${env.PORT}/webhook`);
+});
