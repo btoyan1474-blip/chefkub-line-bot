@@ -9,7 +9,7 @@
     "estimated_calories_per_serving": 480,
     "equipment_tags": ["กระทะ"],
     "ingredients": [
-      { "name": "หมูสันใน (หั่นบาง)", "amount": 500, "unit": "กรัม (แบ่งผัด ~2 จาน)", "spoon_key": null },
+      { "name": "หมูสันใน (หั่นบาง)", "amount": 500, "unit": "กรัม", "spoon_key": "hand_palm" },
       { "name": "สามเกลอ (รากผักชี กระเทียม พริกไทย)", "amount": 1, "unit": "ช้อนกินข้าว", "spoon_key": "1_full" },
       { "name": "น้ำมันหอย", "amount": 2, "unit": "ช้อนกินข้าว", "spoon_key": "1_full" },
       { "name": "ซอสฝาเขียว", "amount": 1, "unit": "ช้อนกินข้าว", "spoon_key": "1_full" },
@@ -41,8 +41,8 @@
     "estimated_calories_per_serving": 420,
     "equipment_tags": ["กระทะ"],
     "ingredients": [
-      { "name": "หมูสันคอ", "amount": 500, "unit": "กรัม", "spoon_key": null },
-      { "name": "กระเทียมไทยตำ", "amount": 1, "unit": "กำมือ (~50 กรัม)", "spoon_key": null },
+      { "name": "หมูสันคอ", "amount": 500, "unit": "กรัม", "spoon_key": "hand_palm" },
+      { "name": "กระเทียมไทยตำ", "amount": 1, "unit": "กำมือ (~50 กรัม)", "spoon_key": "hand_fist" },
       { "name": "ซีอิ๊วขาว (หมัก)", "amount": 1, "unit": "ช้อนกินข้าว", "spoon_key": "1_full" },
       { "name": "น้ำมันหอย (หมัก)", "amount": 1, "unit": "ช้อนกินข้าว", "spoon_key": "1_full" },
       { "name": "น้ำตาลทราย (หมัก)", "amount": 0.67, "unit": "ค่อนช้อนกินข้าว (~2/3 ช้อน)", "spoon_key": "1_2" },
@@ -72,13 +72,13 @@
     "estimated_calories_per_serving": 350,
     "equipment_tags": ["กระทะ"],
     "ingredients": [
-      { "name": "หมูสับ", "amount": 300, "unit": "กรัม", "spoon_key": null },
+      { "name": "หมูสับ", "amount": 300, "unit": "กรัม", "spoon_key": "hand_palm" },
       { "name": "พริกแห้ง + พริกสด + กระเทียมโขลก", "amount": 2, "unit": "ช้อนกินข้าว (ปรับเผ็ดตามชอบ)", "spoon_key": "1_full" },
       { "name": "ซอสหอยนางรม", "amount": 1, "unit": "ช้อนกินข้าว (ในคลิปไม่ได้พูดสัดส่วน ระบุไว้ในภาพ)", "spoon_key": "1_full" },
       { "name": "น้ำปลา", "amount": 0.5, "unit": "ช้อนกินข้าว", "spoon_key": "1_2" },
       { "name": "น้ำตาลทราย", "amount": 0.33, "unit": "1/3 ช้อนกินข้าว (ตัดรส)", "spoon_key": "1_3" },
       { "name": "ซีอิ๊วดำ", "amount": 0.33, "unit": "1/3 ช้อนกินข้าว (แต่งสี)", "spoon_key": "1_3" },
-      { "name": "ใบกะเพรา", "amount": 1, "unit": "กำมือ", "spoon_key": null }
+      { "name": "ใบกะเพรา", "amount": 1, "unit": "กำมือ", "spoon_key": "hand_fist" }
     ],
     "steps": [
       "1. ตั้งกระทะโดยไม่ต้องใส่น้ำมัน นำหมูสับลงไปรวนจนเริ่มสุกและมีน้ำจากหมูออกมาเล็กน้อย",
@@ -102,7 +102,7 @@
       { "name": "กุ้งสด", "amount": 5, "unit": "ตัว (ตามชอบ)", "spoon_key": null },
       { "name": "ไข่ไก่", "amount": 1, "unit": "ฟอง", "spoon_key": null },
       { "name": "วุ้นเส้นแช่น้ำ", "amount": 1, "unit": "ห่อเล็ก", "spoon_key": null },
-      { "name": "ผักรวม (ผักบุ้ง ผักกาดขาว เห็ดเข็มทอง ตั้งโอ๋)", "amount": 1, "unit": "ชาม", "spoon_key": null },
+      { "name": "ผักรวม (ผักบุ้ง ผักกาดขาว เห็ดเข็มทอง ตั้งโอ๋)", "amount": 1, "unit": "กำมือใหญ่ (~1 ชาม)", "spoon_key": "hand_fist" },
       { "name": "กระเทียมสับ", "amount": 1, "unit": "ช้อนกินข้าว", "spoon_key": "1_full" },
       { "name": "น้ำจิ้มสุกี้", "amount": 3, "unit": "ช้อนกินข้าว (ตามชอบ)", "spoon_key": "1_full" },
       { "name": "ซีอิ๊วขาว + น้ำมันหอย", "amount": 0.5, "unit": "อย่างละครึ่งช้อนกินข้าว", "spoon_key": "1_2" },

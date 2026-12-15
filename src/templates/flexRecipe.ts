@@ -1,36 +1,170 @@
 import { messagingApi } from '@line/bot-sdk';
 import { env } from '../config/env';
-import { formatAmount } from '../services/recipe.service';
+import { formatAmount, scaleRecipe } from '../services/recipe.service';
 import { AffiliateItem, Ingredient, RecipeRecord } from '../types/recipe';
 
-const SERVING_OPTIONS = [1, 2, 4] as const;
+interface IconSpec {
+  file: string;
+  aspectRatio: string;
+  size: 'xxs' | 'xs';
+  label: string;
+}
 
-const SPOON_KEY_ICON_FILES: Record<string, { file: string; aspectRatio: string; size: 'xxs' | 'xs'; label: string }> = {
-  '1_full': { file: 'spoon_full.png', aspectRatio: '3:1', size: 'xs', label: '🥄 ตวงเต็มช้อนกินข้าว' },
-  '1_2': { file: 'spoon_half.png', aspectRatio: '3:1', size: 'xs', label: '🥄 ตวงครึ่งช้อนกินข้าว' },
-  '1_3': { file: 'spoon_third.png', aspectRatio: '3:1', size: 'xs', label: '🥄 ตวง 1/3 ช้อน (ปลายช้อน)' },
-  '1_heap': { file: 'spoon_heaped.png', aspectRatio: '3:1', size: 'xs', label: '🥄 ตวงช้อนกินข้าวพูน' },
-  hand_palm: { file: 'hand_palm.png', aspectRatio: '1:1', size: 'xxs', label: '✋ กะขนาดฝ่ามือ' },
-  hand_fist: { file: 'hand_fist.png', aspectRatio: '1:1', size: 'xxs', label: '✊ กะขนาดกำมือ' },
+const SPOON_KEY_ICON_FILES: Record<string, IconSpec> = {
+  '1_full': {
+    file: 'spoon_full.png',
+    aspectRatio: '3:1',
+    size: 'xs',
+    label: '🥄 ตวงเต็มช้อนกินข้าว',
+  },
+  '1_2': {
+    file: 'spoon_half.png',
+    aspectRatio: '3:1',
+    size: 'xs',
+    label: '🥄 ตวงครึ่งช้อนกินข้าว',
+  },
+  '1_3': {
+    file: 'spoon_third.png',
+    aspectRatio: '3:1',
+    size: 'xs',
+    label: '🥄 ตวง 1/3 ช้อน (ปลายช้อน)',
+  },
+  '1_heap': {
+    file: 'spoon_heaped.png',
+    aspectRatio: '3:1',
+    size: 'xs',
+    label: '🥄 ตวงช้อนกินข้าวพูน',
+  },
+  hand_palm: {
+    file: 'hand_palm.png',
+    aspectRatio: '1:1',
+    size: 'xxs',
+    label: '✋ กะขนาดฝ่ามือ',
+  },
+  hand_fist: {
+    file: 'hand_fist.png',
+    aspectRatio: '1:1',
+    size: 'xxs',
+    label: '✊ กะขนาดกำมือ',
+  },
 };
 
-function buildSpoonVisualRow(item: Ingredient): messagingApi.FlexComponent | null {
-  if (!item.spoon_key) return null;
-  const meta = SPOON_KEY_ICON_FILES[item.spoon_key];
+function truncate(text: string, maxLength: number): string {
+  if (text.length <= maxLength) return text;
+  return `${text.slice(0, maxLength - 1)}…`;
+}
+
+function isValidHttpsUrl(url: string | null | undefined): url is string {
+  if (!url) return false;
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+  } catch {
+    return false;
+  }
+}
+
+function inferSpoonKey(item: Ingredient): string | null {
+  if (item.spoon_key && SPOON_KEY_ICON_FILES[item.spoon_key]) {
+    // Re-evaluate spoon icon if amount was scaled down to a fraction (e.g. 1 -> 0.5)
+    if (
+      item.spoon_key === '1_full' ||
+      item.spoon_key === '1_2' ||
+      item.spoon_key === '1_3'
+    ) {
+      if (item.amount <= 0.36) return '1_3';
+      if (item.amount <= 0.7) return '1_2';
+      return '1_full';
+    }
+    return item.spoon_key;
+  }
+
+  const unit = (item.unit || '').toLowerCase();
+  const name = (item.name || '').toLowerCase();
+
+  if (unit.includes('ฝ่ามือ')) return 'hand_palm';
+  if (unit.includes('กำมือ')) return 'hand_fist';
+
+  if (unit.includes('พูน')) return '1_heap';
+  if (
+    unit.includes('ช้อน') ||
+    unit.includes('ปลายช้อน') ||
+    unit.includes('1/3') ||
+    unit.includes('2/3')
+  ) {
+    if (item.amount <= 0.36) return '1_3';
+    if (item.amount <= 0.7) return '1_2';
+    return '1_full';
+  }
+
+  if (
+    unit.includes('กรัม') &&
+    /(หมู|ไก่|เนื้อ|ปลา|กุ้ง|สันใน|สันคอ|อกไก่|สามชั้น)/.test(name)
+  ) {
+    return 'hand_palm';
+  }
+
+  if (
+    /(กะเพรา|โหระพา|ผักบุ้ง|ผักกาด|คะน้า|กะหล่ำ|ผักรวม)/.test(name) &&
+    !unit.includes('ฟอง') &&
+    !unit.includes('ตัว')
+  ) {
+    return 'hand_fist';
+  }
+
+  return null;
+}
+
+function formatIngredientAmountText(
+  item: Ingredient,
+  resolvedKey: string | null
+): string {
+  const unit = item.unit.trim();
+  const amountStr = formatAmount(item.amount);
+
+  // Convert raw gram meat entries into dorm-friendly palm measure with (~grams)
+  if (
+    resolvedKey === 'hand_palm' &&
+    unit.startsWith('กรัม') &&
+    !unit.includes('ฝ่ามือ')
+  ) {
+    const palms = Math.max(0.5, Math.round((item.amount / 150) * 2) / 2);
+    return `${formatAmount(palms)} ฝ่ามือ (~${amountStr} ก.)`;
+  }
+
+  return `${amountStr} ${unit}`;
+}
+
+function buildSpoonVisualRow(
+  item: Ingredient,
+  resolvedKey: string | null
+): messagingApi.FlexComponent | null {
+  if (!resolvedKey) return null;
+  const meta = SPOON_KEY_ICON_FILES[resolvedKey];
   if (!meta) return null;
 
-  if (env.ICON_BASE_URL && isValidHttpsUrl(`${env.ICON_BASE_URL}/${meta.file}`)) {
-    const iconCount =
-      meta.file === 'spoon_full.png' || meta.file === 'spoon_heap.png'
-        ? Math.max(1, Math.min(4, Math.round(item.amount)))
-        : 1;
-    const icons: messagingApi.FlexComponent[] = Array.from({ length: iconCount }, () => ({
-      type: 'image',
-      url: `${env.ICON_BASE_URL}/${meta.file}`,
-      size: meta.size,
-      aspectRatio: meta.aspectRatio,
-      flex: 0,
-    }));
+  const iconUrl = `${env.ICON_BASE_URL}/${meta.file}`;
+  if (env.ICON_BASE_URL && isValidHttpsUrl(iconUrl)) {
+    const isRepeatable =
+      resolvedKey === '1_full' ||
+      resolvedKey === '1_heap' ||
+      resolvedKey === 'hand_palm' ||
+      resolvedKey === 'hand_fist';
+
+    const iconCount = isRepeatable
+      ? Math.max(1, Math.min(4, Math.round(item.amount >= 50 ? item.amount / 150 : item.amount)))
+      : 1;
+
+    const icons: messagingApi.FlexComponent[] = Array.from(
+      { length: iconCount },
+      () => ({
+        type: 'image',
+        url: iconUrl,
+        size: meta.size,
+        aspectRatio: meta.aspectRatio,
+        flex: 0,
+      })
+    );
 
     return {
       type: 'box',
@@ -49,21 +183,6 @@ function buildSpoonVisualRow(item: Ingredient): messagingApi.FlexComponent | nul
     color: '#94A3B8',
     align: 'end',
   };
-}
-
-function truncate(text: string, maxLength: number): string {
-  if (text.length <= maxLength) return text;
-  return `${text.slice(0, maxLength - 1)}…`;
-}
-
-function isValidHttpsUrl(url: string | null | undefined): url is string {
-  if (!url) return false;
-  try {
-    const parsed = new URL(url);
-    return parsed.protocol === 'https:' || parsed.protocol === 'http:';
-  } catch {
-    return false;
-  }
 }
 
 export function buildConfirmIngredientsQuickReply(): messagingApi.QuickReply {
@@ -100,37 +219,18 @@ export function buildConfirmIngredientsMessage(
   };
 }
 
-function buildScaleButtonsRow(recipe: RecipeRecord): messagingApi.FlexBox {
-  const buttons: messagingApi.FlexButton[] = SERVING_OPTIONS.map((servings) => {
-    const isCurrent = recipe.servings === servings;
-    return {
-      type: 'button',
-      style: isCurrent ? 'primary' : 'secondary',
-      color: isCurrent ? '#E65100' : '#EFEFEF',
-      height: 'sm',
-      flex: 1,
-      action: {
-        type: 'postback',
-        label: `${servings} คน`,
-        data: `action=scale&recipeId=${recipe.id}&servings=${servings}`,
-        displayText: truncate(`ปรับสูตร ${recipe.title} สำหรับ ${servings} คน`, 280),
-      },
-    };
-  });
-
-  return {
-    type: 'box',
-    layout: 'horizontal',
-    spacing: 'sm',
-    contents: buttons,
-  };
-}
-
 function buildIngredientsBubble(recipe: RecipeRecord): messagingApi.FlexBubble {
+  // แปลงปริมาณทุกสูตรให้แสดงเป็น "ปริมาณต่อ 1 คน (1 จาน)" เสมอตาม UI Kit
+  const oneServingRecipe =
+    recipe.servings > 1 ? scaleRecipe(recipe, 1) : { ...recipe, servings: 1 };
+
   const ingredientRows: messagingApi.FlexComponent[] = [];
 
-  recipe.ingredients.forEach((item, index) => {
-    const spoonRow = buildSpoonVisualRow(item);
+  oneServingRecipe.ingredients.forEach((item, index) => {
+    const resolvedKey = inferSpoonKey(item);
+    const visualRow = buildSpoonVisualRow(item, resolvedKey);
+    const amountText = formatIngredientAmountText(item, resolvedKey);
+
     const rowContents: messagingApi.FlexComponent[] = [
       {
         type: 'box',
@@ -148,7 +248,7 @@ function buildIngredientsBubble(recipe: RecipeRecord): messagingApi.FlexBubble {
           },
           {
             type: 'text',
-            text: `${formatAmount(item.amount)} ${item.unit}`,
+            text: amountText,
             size: 'sm',
             color: '#DF5200',
             weight: 'bold',
@@ -160,8 +260,8 @@ function buildIngredientsBubble(recipe: RecipeRecord): messagingApi.FlexBubble {
       },
     ];
 
-    if (spoonRow) {
-      rowContents.push(spoonRow);
+    if (visualRow) {
+      rowContents.push(visualRow);
     }
 
     ingredientRows.push({
@@ -170,7 +270,7 @@ function buildIngredientsBubble(recipe: RecipeRecord): messagingApi.FlexBubble {
       contents: rowContents,
     });
 
-    if (index < recipe.ingredients.length - 1) {
+    if (index < oneServingRecipe.ingredients.length - 1) {
       ingredientRows.push({ type: 'separator', color: '#F1F5F9' });
     }
   });
@@ -178,7 +278,7 @@ function buildIngredientsBubble(recipe: RecipeRecord): messagingApi.FlexBubble {
   if (ingredientRows.length > 0) {
     ingredientRows.push({
       type: 'text',
-      text: `* สัดส่วนทั้งหมดคำนวณสำหรับ ${recipe.servings} คน`,
+      text: '* สัดส่วนทั้งหมดคำนวณสำหรับ 1 จาน (1 คน)',
       size: 'xxs',
       color: '#B45309',
       weight: 'bold',
@@ -198,14 +298,14 @@ function buildIngredientsBubble(recipe: RecipeRecord): messagingApi.FlexBubble {
       contents: [
         {
           type: 'text',
-          text: `วัตถุดิบ • ปริมาณสำหรับ ${recipe.servings} คน`,
+          text: 'วัตถุดิบ • ปริมาณต่อ 1 คน',
           size: 'xs',
           color: '#FFEDD5',
           weight: 'bold',
         },
         {
           type: 'text',
-          text: truncate(recipe.title, 80),
+          text: truncate(oneServingRecipe.title, 80),
           size: 'xl',
           color: '#FFFFFF',
           weight: 'bold',
@@ -215,10 +315,10 @@ function buildIngredientsBubble(recipe: RecipeRecord): messagingApi.FlexBubble {
         {
           type: 'text',
           text:
-            recipe.estimated_calories_per_serving &&
-            recipe.estimated_calories_per_serving > 0
-              ? `⏱ ${recipe.prep_time_min} นาที  •  🍽 ${recipe.servings} คน  •  🔥 ~${recipe.estimated_calories_per_serving} kcal`
-              : `⏱ ${recipe.prep_time_min} นาที  •  🍽 สำหรับ ${recipe.servings} คน`,
+            oneServingRecipe.estimated_calories_per_serving &&
+            oneServingRecipe.estimated_calories_per_serving > 0
+              ? `⏱ ${oneServingRecipe.prep_time_min} นาที • 🍽 ปริมาณต่อ 1 คน • 🔥 ~${oneServingRecipe.estimated_calories_per_serving} kcal`
+              : `⏱ ${oneServingRecipe.prep_time_min} นาที • 🍽 ปริมาณต่อ 1 คน`,
           size: 'xs',
           color: '#FFF7ED',
           margin: 'sm',
@@ -246,17 +346,20 @@ function buildIngredientsBubble(recipe: RecipeRecord): messagingApi.FlexBubble {
     footer: {
       type: 'box',
       layout: 'vertical',
-      spacing: 'sm',
       paddingAll: '12px',
       contents: [
         {
-          type: 'text',
-          text: 'ปรับสัดส่วนตามจำนวนคนกิน',
-          size: 'xs',
-          color: '#777777',
-          align: 'center',
+          type: 'button',
+          style: 'secondary',
+          color: '#FFF7ED',
+          height: 'sm',
+          action: {
+            type: 'postback',
+            label: '🥄 ดูวิธีตวงช้อน & ฝ่ามือ',
+            data: 'action=spoon_guide',
+            displayText: 'ดูวิธีตวงช้อน & ฝ่ามือ',
+          },
         },
-        buildScaleButtonsRow(recipe),
       ],
     },
   };
@@ -280,7 +383,7 @@ function buildStepsBubble(recipe: RecipeRecord): messagingApi.FlexBubble {
             type: 'text',
             text: normalizedStep,
             size: 'sm',
-            color: '#222222',
+            color: '#1E293B',
             wrap: true,
           },
         ],
@@ -294,14 +397,14 @@ function buildStepsBubble(recipe: RecipeRecord): messagingApi.FlexBubble {
     header: {
       type: 'box',
       layout: 'vertical',
-      backgroundColor: '#2E7D32',
+      backgroundColor: '#059669',
       paddingAll: '16px',
       contents: [
         {
           type: 'text',
           text: 'ขั้นตอนการทำ',
           size: 'xs',
-          color: '#C8E6C9',
+          color: '#D1FAE5',
           weight: 'bold',
         },
         {
@@ -357,7 +460,7 @@ function buildStepsBubble(recipe: RecipeRecord): messagingApi.FlexBubble {
           type: 'text',
           text: 'เลื่อนขวาเพื่อดูเคล็ดลับเชฟ →',
           size: 'xs',
-          color: '#666666',
+          color: '#64748B',
           align: 'center',
         },
       ],
@@ -382,7 +485,7 @@ function buildAffiliateSection(
       text: 'ตัวช่วยทำเมนูนี้ให้อร่อยง่ายขึ้น',
       size: 'sm',
       weight: 'bold',
-      color: '#333333',
+      color: '#1E293B',
       margin: 'md',
     },
   ];
@@ -421,14 +524,14 @@ function buildAffiliateSection(
           text: truncate(item.title, 60),
           size: 'xs',
           weight: 'bold',
-          color: '#222222',
+          color: '#1E293B',
           wrap: true,
         },
         {
           type: 'text',
           text: `${item.price_display || 'ดูราคาโปรโมชัน'} • ${platformLabel}`,
           size: 'xs',
-          color: '#E65100',
+          color: '#DF5200',
           weight: 'bold',
         },
       ],
@@ -494,13 +597,13 @@ function buildTipsAndAffiliateBubble(
           text: '💡 เคล็ดลับเชฟ',
           size: 'sm',
           weight: 'bold',
-          color: '#F57F17',
+          color: '#B45309',
         },
         {
           type: 'text',
           text: tipsText,
           size: 'sm',
-          color: '#333333',
+          color: '#1E293B',
           wrap: true,
           margin: 'sm',
         },
@@ -515,7 +618,7 @@ function buildTipsAndAffiliateBubble(
     header: {
       type: 'box',
       layout: 'vertical',
-      backgroundColor: '#1565C0',
+      backgroundColor: '#F59E0B',
       paddingAll: '16px',
       contents: [
         {
@@ -525,7 +628,7 @@ function buildTipsAndAffiliateBubble(
               ? 'เคล็ดลับ & สินค้าแนะนำ'
               : 'เคล็ดลับเชฟ',
           size: 'xs',
-          color: '#BBDEFB',
+          color: '#78350F',
           weight: 'bold',
         },
         {
@@ -549,17 +652,20 @@ function buildTipsAndAffiliateBubble(
     footer: {
       type: 'box',
       layout: 'vertical',
-      spacing: 'sm',
       paddingAll: '12px',
       contents: [
         {
-          type: 'text',
-          text: 'ปรับจำนวนเสิร์ฟได้ทันที',
-          size: 'xs',
-          color: '#777777',
-          align: 'center',
+          type: 'button',
+          style: 'primary',
+          color: '#DF5200',
+          height: 'sm',
+          action: {
+            type: 'postback',
+            label: '🎲 สุ่มเมนูอื่นต่อ',
+            data: 'action=random_challenge',
+            displayText: 'สุ่มเมนูอื่นให้หน่อย',
+          },
         },
-        buildScaleButtonsRow(recipe),
       ],
     },
   };
@@ -572,7 +678,7 @@ export function buildRecipeChoiceMessage(
   const choiceCards: messagingApi.FlexComponent[] = recipes
     .slice(0, 5)
     .map((recipe) => {
-      const metaParts = [`⏱ ${recipe.prep_time_min} นาที`, `🍽 ${recipe.servings} คน`];
+      const metaParts = [`⏱ ${recipe.prep_time_min} นาที`, '🍽 ต่อ 1 คน'];
       if (
         recipe.estimated_calories_per_serving &&
         recipe.estimated_calories_per_serving > 0
@@ -596,20 +702,20 @@ export function buildRecipeChoiceMessage(
             text: truncate(recipe.title, 70),
             size: 'md',
             weight: 'bold',
-            color: '#222222',
+            color: '#1E293B',
             wrap: true,
           },
           {
             type: 'text',
             text: metaParts.join(' • '),
             size: 'xs',
-            color: '#666666',
+            color: '#64748B',
             wrap: true,
           },
           {
             type: 'button',
             style: 'primary',
-            color: '#E65100',
+            color: '#DF5200',
             height: 'sm',
             margin: 'sm',
             action: {
@@ -632,7 +738,7 @@ export function buildRecipeChoiceMessage(
     header: {
       type: 'box',
       layout: 'vertical',
-      backgroundColor: '#E65100',
+      backgroundColor: '#DF5200',
       paddingAll: '16px',
       contents: [
         {
@@ -646,7 +752,7 @@ export function buildRecipeChoiceMessage(
           type: 'text',
           text: truncate(`คำค้น: "${query}" — เลือกสูตรที่อยากทำได้เลยครับ`, 90),
           size: 'xs',
-          color: '#FFF3E0',
+          color: '#FFF7ED',
           wrap: true,
           margin: 'xs',
         },
@@ -706,7 +812,7 @@ export function buildRecipeCarousel(
 
   return {
     type: 'flex',
-    altText: truncate(`สูตรอาหาร: ${recipe.title} (สำหรับ ${recipe.servings} คน)`, 390),
+    altText: truncate(`สูตรอาหาร: ${recipe.title} (ปริมาณต่อ 1 คน)`, 390),
     contents: carousel,
   };
 }

@@ -29,15 +29,23 @@ const VISION_SYSTEM_PROMPT = `คุณคือผู้ช่วยเชฟ�
 - ตอบเป็น JSON Array ของชื่อวัตถุดิบภาษาไทยสั้นๆ เท่านั้น เช่น ["ไข่ไก่", "หมูสับ", "กะหล่ำปลี"]
 - ถ้าภาพไม่ใช่อาหารหรือไม่เห็นวัตถุดิบเลย ให้คืนค่า []`;
 
-const RECIPE_SYSTEM_PROMPT = `คุณคือเชฟอาหารไทยที่อธิบายสูตรทำอาหารให้คนทั่วไปทำตามได้ง่ายที่สุด
+const RECIPE_SYSTEM_PROMPT = `คุณคือเชฟอาหารไทย "เชฟครับ • ChefKub" ที่อธิบายสูตรทำอาหารให้คนทั่วไปและเด็กหอทำตามได้ง่ายที่สุดโดยไม่ง้อตาชั่ง
 จงสร้างสูตรอาหารไทยที่อร่อยและทำได้จริง จากชื่อเมนูหรือวัตถุดิบที่ผู้ใช้ให้มา
-ตอบกลับเป็น JSON ตามโครงสร้างนี้เท่านั้น:
+กฎสำคัญ:
+- คำนวณปริมาณวัตถุดิบทั้งหมดสำหรับ 1 จาน (servings = 1 เสมอ)
+- ใช้หน่วยตวงแบบไม่ง้อตาชั่ง พร้อมเทียบน้ำหนัก (~กรัม) ในวงเล็บ เช่น:
+  - เนื้อสัตว์หั่นชิ้น: หน่วย "ฝ่ามือ (~120 ก.)" และใส่ spoon_key เป็น "hand_palm"
+  - ผักใบ/กะเพรา/ผักรวม: หน่วย "กำมือ (~40 ก.)" และใส่ spoon_key เป็น "hand_fist"
+  - เครื่องปรุง/ซอส/น้ำมัน/หมูสับ/กระเทียมสับ: หน่วย "ช้อนกินข้าว (~15 ก.)" หรือ "ช้อนกินข้าวพูน" และใส่ spoon_key เป็น "1_full" (1 ช้อนเต็ม), "1_2" (ครึ่งช้อน), "1_3" (1/3 ช้อน/ปลายช้อน), หรือ "1_heap" (ช้อนพูน)
+  - วัตถุดิบที่นับเป็นชิ้น/ฟอง เช่น ไข่ไก่ 1 ฟอง, กุ้งสด 5 ตัว ให้ใส่ spoon_key เป็น null
+- ตอบกลับเป็น JSON ตามโครงสร้างนี้เท่านั้น:
 {
   "title": "ชื่อเมนูภาษาไทย",
   "prep_time_min": 15,
   "servings": 1,
+  "estimated_calories_per_serving": 420,
   "ingredients": [
-    { "name": "ชื่อวัตถุดิบ", "amount": 100, "unit": "กรัม" }
+    { "name": "ชื่อวัตถุดิบ", "amount": 1, "unit": "ช้อนกินข้าว (~15 ก.)", "spoon_key": "1_full" }
   ],
   "steps": [
     "1. ขั้นตอนสั้นๆ กระชับ ทำตามได้ทันที",
@@ -46,7 +54,7 @@ const RECIPE_SYSTEM_PROMPT = `คุณคือเชฟอาหารไท�
   "tips": "เคล็ดลับสั้นๆ 1-2 ประโยค",
   "tags": ["คำค้นหมวดอุปกรณ์หรือซอส เช่น กระทะ, หม้อทอด, ซอสผัด"]
 }
-หมายเหตุ: amount ต้องเป็นตัวเลขเสมอ (เช่น 0.5, 1, 150) เพื่อให้ระบบนำไปคูณปรับจำนวนคนกินต่อได้`;
+หมายเหตุ: amount ต้องเป็นตัวเลขเสมอ (เช่น 0.33, 0.5, 1, 2)`;
 
 function extractJsonText(raw: string): string {
   const trimmed = raw.trim();
@@ -139,6 +147,7 @@ export async function generateRecipe(
             title: { type: Type.STRING },
             prep_time_min: { type: Type.INTEGER },
             servings: { type: Type.INTEGER },
+            estimated_calories_per_serving: { type: Type.INTEGER },
             ingredients: {
               type: Type.ARRAY,
               items: {
@@ -147,6 +156,7 @@ export async function generateRecipe(
                   name: { type: Type.STRING },
                   amount: { type: Type.NUMBER },
                   unit: { type: Type.STRING },
+                  spoon_key: { type: Type.STRING, nullable: true },
                 },
                 required: ['name', 'amount', 'unit'],
               },
@@ -165,6 +175,7 @@ export async function generateRecipe(
             'title',
             'prep_time_min',
             'servings',
+            'estimated_calories_per_serving',
             'ingredients',
             'steps',
             'tips',
@@ -199,6 +210,10 @@ export async function generateRecipe(
               ? item.amount
               : 1,
           unit: item.unit.trim() || 'ส่วน',
+          spoon_key:
+            typeof item.spoon_key === 'string' && item.spoon_key.trim().length > 0
+              ? item.spoon_key.trim()
+              : null,
         }))
     : [];
 
@@ -226,12 +241,13 @@ export async function generateRecipe(
       parsed.prep_time_min > 0
         ? Math.round(parsed.prep_time_min)
         : 15,
-    servings:
-      typeof parsed.servings === 'number' &&
-      Number.isFinite(parsed.servings) &&
-      parsed.servings > 0
-        ? Math.round(parsed.servings)
-        : 1,
+    servings: 1,
+    estimated_calories_per_serving:
+      typeof parsed.estimated_calories_per_serving === 'number' &&
+      Number.isFinite(parsed.estimated_calories_per_serving) &&
+      parsed.estimated_calories_per_serving > 0
+        ? Math.round(parsed.estimated_calories_per_serving)
+        : null,
     ingredients,
     steps,
     tips: typeof parsed.tips === 'string' ? parsed.tips.trim() : '',

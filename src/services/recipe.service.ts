@@ -229,6 +229,7 @@ export async function saveCachedRecipe(
       source_type: 'ai_cached',
       prep_time_min: recipe.prep_time_min,
       servings: recipe.servings,
+      estimated_calories_per_serving: recipe.estimated_calories_per_serving ?? null,
       ingredients: recipe.ingredients,
       steps: recipe.steps,
       tips: recipe.tips || null,
