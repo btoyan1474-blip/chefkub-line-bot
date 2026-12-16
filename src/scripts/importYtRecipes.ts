@@ -95,7 +95,121 @@ const PROTEIN_CATEGORIES: CategorySpec[] = [
   },
 ];
 
-// คำที่มักบ่งบอกเมนูวัตถุดิบเยอะ/ขั้นตอนซับซ้อน ใช้กรองออกในโหมด simple protein
+// โหมด basic: 6 กลุ่มเมนูจานเดียวพื้นฐาน/อาหารตามสั่ง x 5 เมนู = 30 เมนู
+const BASIC_ONE_PLATE_CATEGORIES: CategorySpec[] = [
+  {
+    id: 'noodle_classic',
+    label: 'เส้นจานเดียวพื้นฐาน',
+    keywords: [
+      'ผัดซีอิ๊ว',
+      'ผัดซีอิ้ว',
+      'ราดหน้า',
+      'ผัดไทย',
+      'ก๋วยเตี๋ยวคั่ว',
+      'คั่วไก่',
+      'ผัดมาม่า',
+      'มาม่าผัด',
+      'ผัดวุ้นเส้น',
+      'ผัดขี้เมา',
+      'สุกี้',
+      'โกยซีหมี่',
+      'บะหมี่แห้ง',
+    ],
+    excludeKeywords: ['ขนมจีน', 'พาสต้า', 'สปาเก็ตตี้'],
+  },
+  {
+    id: 'rice_classic',
+    label: 'ข้าวผัด/ข้าวต้ม/ข้าวหน้า',
+    keywords: [
+      'ข้าวผัด',
+      'ข้าวต้ม',
+      'โจ๊ก',
+      'ข้าวคลุก',
+      'ข้าวหมู',
+      'ข้าวไก่',
+      'ข้าวหน้า',
+      'ข้าวอบ',
+      'ข้าวไข่',
+    ],
+    excludeKeywords: ['ข้าวซอย', 'ข้าวเหนียวมะม่วง', 'ข้าวต้มมัด', 'ข้าวหลาม'],
+  },
+  {
+    id: 'soup_veggie_classic',
+    label: 'ต้มจืด/ผัดผักพื้นฐาน',
+    keywords: [
+      'ต้มจืด',
+      'แกงจืด',
+      'ผัดผักบุ้ง',
+      'ผัดคะน้า',
+      'ผัดกะหล่ำ',
+      'ผัดถั่วงอก',
+      'ผัดบวบ',
+      'ผัดแตงกวา',
+      'ผัดฟักทอง',
+      'ผัดดอกกะหล่ำ',
+      'ผัดผักรวม',
+      'กะหล่ำปลีทอดน้ำปลา',
+      'คะน้าหมูกรอบ',
+    ],
+  },
+  {
+    id: 'egg_classic',
+    label: 'เมนูไข่พื้นฐาน',
+    keywords: [
+      'ไข่เจียว',
+      'ไข่ดาว',
+      'ไข่ข้น',
+      'ไข่ลูกเขย',
+      'ไข่พะโล้',
+      'ไข่ตุ๋น',
+      'ไข่ยัดไส้',
+      'ไข่ขยี้',
+      'ไข่คั่ว',
+      'ไข่ระเบิด',
+      'ไข่กระทะ',
+      'ไข่ม้วน',
+    ],
+    excludeKeywords: ['ไข่มุก', 'ไข่ปลา', 'พวงไข่', 'ไข่เยี่ยวม้า', 'ไข่เค็ม', 'ไข่อ่อน'],
+  },
+  {
+    id: 'fried_classic',
+    label: 'ไก่ทอด/หมูทอดพื้นฐาน',
+    keywords: [
+      'ไก่ทอด',
+      'หมูทอด',
+      'ปีกไก่ทอด',
+      'น่องไก่ทอด',
+      'อกไก่ทอด',
+      'หมูสามชั้นทอด',
+      'ทอดกระเทียม',
+      'หมูกระเทียม',
+      'ไก่กระเทียม',
+      'ปลาทอด',
+    ],
+    excludeKeywords: ['ยำ', 'น้ำพริก', 'หอยทอด'],
+  },
+  {
+    id: 'stirfry_classic',
+    label: 'กะเพรา/ผัดจานเดียวพื้นฐาน',
+    keywords: [
+      'กะเพรา',
+      'กระเพรา',
+      'ผัดพริกแกง',
+      'ผัดพริกหยวก',
+      'ผัดพริกเผา',
+      'ผัดน้ำมันหอย',
+      'ผัดผงกะหรี่',
+      'ผัดขิง',
+      'ผัดเปรี้ยวหวาน',
+      'คั่วพริกเกลือ',
+      'หมูผัด',
+      'ไก่ผัด',
+    ],
+    excludeKeywords: ['พวงไข่', 'ไข่อ่อน'],
+  },
+];
+
+// คำที่มักบ่งบอกเมนูวัตถุดิบเยอะ/ขั้นตอนซับซ้อน ใช้กรองออกในโหมด simple protein / basic
 const COMPLEX_DISH_PATTERNS = [
   /แกงส้ม/,
   /แกงเขียวหวาน/,
@@ -869,7 +983,7 @@ function parseArgs(argv: string[]) {
   let outputPath = DEFAULT_OUTPUT_PATH;
   let shouldUpsert = false;
   let upsertOnly = false;
-  let mode: 'style' | 'protein' = 'style';
+  let mode: 'style' | 'protein' | 'basic' = 'style';
   let perCategory = PER_CATEGORY_TARGET;
   let flatLimit = FLAT_PLAYLIST_LIMIT;
   const excludeFiles: string[] = [];
@@ -886,7 +1000,7 @@ function parseArgs(argv: string[]) {
       upsertOnly = true;
     } else if (arg === '--mode' && argv[i + 1]) {
       const m = argv[++i];
-      if (m === 'protein' || m === 'style') mode = m;
+      if (m === 'protein' || m === 'style' || m === 'basic') mode = m;
     } else if (arg === '--per-category' && argv[i + 1]) {
       perCategory = Math.max(1, Number(argv[++i]) || PER_CATEGORY_TARGET);
     } else if (arg === '--flat-limit' && argv[i + 1]) {
@@ -929,7 +1043,13 @@ async function main(): Promise<void> {
     return;
   }
 
-  const categories = mode === 'protein' ? PROTEIN_CATEGORIES : STYLE_CATEGORIES;
+  const categories =
+    mode === 'protein'
+      ? PROTEIN_CATEGORIES
+      : mode === 'basic'
+        ? BASIC_ONE_PLATE_CATEGORIES
+        : STYLE_CATEGORIES;
+  const isSimpleMode = mode === 'protein' || mode === 'basic';
   const { excludedVideoIds, excludedDishKeys } = loadExistingExclusions(excludeFiles);
 
   const ytDlpBin = resolveYtDlpBinary();
@@ -949,7 +1069,7 @@ async function main(): Promise<void> {
 
   // Step 2: Select diverse videos
   const selected = selectDiverseVideos(flatEntries, categories, perCategory, {
-    simpleOnly: mode === 'protein',
+    simpleOnly: isSimpleMode,
     excludedVideoIds,
     excludedDishKeys,
   });
@@ -976,7 +1096,7 @@ async function main(): Promise<void> {
 
     try {
       const recipe = await convertVideoToRecipe(video, {
-        simpleMode: mode === 'protein',
+        simpleMode: isSimpleMode,
       });
       if (usedNormTitles.has(recipe.normalized_title)) {
         recipe.normalized_title = `${recipe.normalized_title}_${video.id.slice(0, 4).toLowerCase()}`;

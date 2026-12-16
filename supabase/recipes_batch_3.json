@@ -1,0 +1,2766 @@
+[
+  {
+    "title": "ราดหน้าหมี่กรอบต้มยำทะเล",
+    "normalized_title": "ราดหน้าหมี่กรอบต้มยำทะเล",
+    "source_type": "seed",
+    "category": "เส้นจานเดียวพื้นฐาน",
+    "prep_time_min": 15,
+    "servings": 1,
+    "estimated_calories_per_serving": 420,
+    "estimated_budget_thb": 60,
+    "equipment_tags": [
+      "หม้อ",
+      "เตาแก๊ส"
+    ],
+    "ingredients": [
+      {
+        "name": "เส้นหมี่ซั่วหรือหมี่ขาวทอดกรอบ",
+        "amount": 1,
+        "unit": "กำมือ (~30 ก.)",
+        "icon_key": "hand_fist",
+        "icon_count": 1
+      },
+      {
+        "name": "กุ้งและปลาหมึกหั่นชิ้น",
+        "amount": 1,
+        "unit": "ฝ่ามือ (~100 ก.)",
+        "icon_key": "hand_palm",
+        "icon_count": 1
+      },
+      {
+        "name": "ยอดคะน้าหั่นท่อน",
+        "amount": 1,
+        "unit": "กำมือ (~40 ก.)",
+        "icon_key": "hand_fist",
+        "icon_count": 1
+      },
+      {
+        "name": "น้ำพริกเผา",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~15 ก.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      },
+      {
+        "name": "น้ำปลา",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~15 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      },
+      {
+        "name": "น้ำมะนาว",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~15 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      },
+      {
+        "name": "แป้งข้าวโพดละลายน้ำ",
+        "amount": 1,
+        "unit": "ช้อนกินข้าวพูน (~20 ก.)",
+        "icon_key": "spoon_heaped",
+        "icon_count": 1
+      }
+    ],
+    "steps": [
+      "1. ตั้งหม้อใส่น้ำเปล่าพอประมาณ ใส่ข่า ตะไคร้ และน้ำพริกเผา คนให้ละลายรอจนเดือด",
+      "2. ใส่กุ้งและปลาหมึกสดลงลวกจนสุก ตามด้วยยอดคะน้า",
+      "3. ปรุงรสด้วยน้ำปลา ชิมรสชาติตามชอบ",
+      "4. เทแป้งข้าวโพดละลายน้ำลงไป คนให้เร็วและต่อเนื่องจนน้ำราดหน้ามีความข้นเหนียว",
+      "5. ปิดไฟ บีบน้ำมะนาวและใส่ใบมะกรูดฉีก คนให้เข้ากัน ตักราดบนเส้นหมี่กรอบพร้อมเสิร์ฟ"
+    ],
+    "tips": "ควรใส่ing น้ำมะนาวเป็นขั้นตอนสุดท้ายหลังปิดไฟ เพื่อไม่ให้ความเปรี้ยวหายไปและน้ำซุปไม่ขม",
+    "tags": [
+      "เส้นจานเดียวพื้นฐาน",
+      "หม้อ",
+      "เตาแก๊ส",
+      "เส้นจานเดียว",
+      "อาหารจานเดียว",
+      "เมนูต้มยำ",
+      "เด็กหอ"
+    ],
+    "youtube_url": "https://www.youtube.com/watch?v=3SNh7uTgPL8",
+    "source_url": "https://www.youtube.com/watch?v=3SNh7uTgPL8",
+    "thumbnail_url": "https://i.ytimg.com/vi/3SNh7uTgPL8/hqdefault.jpg",
+    "source_video_title": "[แจกสูตร] ราดหน้าหมี่กรอบต้มยำทะเล - ชีวิตติดครัว",
+    "video_duration_sec": 70
+  },
+  {
+    "title": "ผัดไทยกุ้งสด",
+    "normalized_title": "ผัดไทยกุ้งสด",
+    "source_type": "seed",
+    "category": "เส้นจานเดียวพื้นฐาน",
+    "prep_time_min": 15,
+    "servings": 1,
+    "estimated_calories_per_serving": 450,
+    "estimated_budget_thb": 60,
+    "equipment_tags": [
+      "กระทะ",
+      "เตาแก๊ส"
+    ],
+    "ingredients": [
+      {
+        "name": "เส้นจันท์",
+        "amount": 1,
+        "unit": "กำมือ (~60 ก.)",
+        "icon_key": "hand_fist",
+        "icon_count": 1
+      },
+      {
+        "name": "กุ้งสด",
+        "amount": 3,
+        "unit": "ตัว (~60 ก.)",
+        "icon_key": null,
+        "icon_count": 0
+      },
+      {
+        "name": "ไข่ไก่",
+        "amount": 1,
+        "unit": "ฟอง (~50 ก.)",
+        "icon_key": null,
+        "icon_count": 0
+      },
+      {
+        "name": "น้ำมันพืช",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~15 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      },
+      {
+        "name": "น้ำมะขามเปียก",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~15 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      },
+      {
+        "name": "น้ำตาลปี๊บ",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~15 ก.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      },
+      {
+        "name": "น้ำปลา",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~15 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      },
+      {
+        "name": "ถั่วงอกและกุยช่าย",
+        "amount": 1,
+        "unit": "กำมือ (~40 ก.)",
+        "icon_key": "hand_fist",
+        "icon_count": 1
+      }
+    ],
+    "steps": [
+      "1. ผสมน้ำมะขามเปียก น้ำตาลปี๊บ และน้ำปลาเข้าด้วยกัน คนให้ละลายเตรียมไว้เป็นน้ำซอสผัดไทย",
+      "2. ตั้งกระทะใส่น้ำมัน ใส่กุ้งสดลงไปผัดพอสุกตักขึ้นมาพักไว้",
+      "3. ใส่เส้นจันท์และน้ำซอสผัดไทยลงในกระทะ เติมน้ำเปล่าเล็กน้อย ผัดจนเส้นนิ่มและซอสงวดเข้าเนื้อ",
+      "4. ดันเส้นไว้ข้างกระทะ ตอกไข่ไก่ใส่ลงไปยีให้พอสุก แล้วนำเส้นมาผัดคลุกเคล้ากับไข่",
+      "5. ใส่กุ้งที่พักไว้ ถั่วงอก และกุยช่าย ผัดให้เข้ากันอย่างรวดเร็ว พร้อมตักเสิร์ฟ"
+    ],
+    "tips": "ควรแช่เส้นจันท์ในน้ำธรรมดาก่อนนำมาผัด จะช่วยให้เส้นนุ่มไวและไม่เละขณะผัด",
+    "tags": [
+      "เส้นจานเดียวพื้นฐาน",
+      "กระทะ",
+      "เตาแก๊ส",
+      "เส้นจานเดียว",
+      "ผัดไทย",
+      "เมนูกุ้ง",
+      "อาหารไทย"
+    ],
+    "youtube_url": "https://www.youtube.com/watch?v=yw0rb6s1qaA",
+    "source_url": "https://www.youtube.com/watch?v=yw0rb6s1qaA",
+    "thumbnail_url": "https://i.ytimg.com/vi/yw0rb6s1qaA/hqdefault.jpg",
+    "source_video_title": "[แจกสูตร] ผัดไทยกุ้งสด - ชีวิตติดครัว",
+    "video_duration_sec": 191
+  },
+  {
+    "title": "ผัดวุ้นเส้นหมูสับ",
+    "normalized_title": "ผัดวุ้นเส้นหมูสับ",
+    "source_type": "seed",
+    "category": "เส้นจานเดียวพื้นฐาน",
+    "prep_time_min": 10,
+    "servings": 1,
+    "estimated_calories_per_serving": 420,
+    "estimated_budget_thb": 45,
+    "equipment_tags": [
+      "กระทะ",
+      "เตาแก๊ส"
+    ],
+    "ingredients": [
+      {
+        "name": "วุ้นเส้นแช่น้ำ",
+        "amount": 1,
+        "unit": "กำมือ (~40 ก.)",
+        "icon_key": "hand_fist",
+        "icon_count": 1
+      },
+      {
+        "name": "หมูสับ",
+        "amount": 1,
+        "unit": "ฝ่ามือ (~120 ก.)",
+        "icon_key": "hand_palm",
+        "icon_count": 1
+      },
+      {
+        "name": "ไข่ไก่",
+        "amount": 1,
+        "unit": "ฟอง",
+        "icon_key": null,
+        "icon_count": 0
+      },
+      {
+        "name": "กระเทียมสับ",
+        "amount": 1,
+        "unit": "ครึ่งช้อนกินข้าว (~7 มล.)",
+        "icon_key": "spoon_half",
+        "icon_count": 1
+      },
+      {
+        "name": "กะหล่ำปลีหั่น",
+        "amount": 1,
+        "unit": "กำมือ (~40 ก.)",
+        "icon_key": "hand_fist",
+        "icon_count": 1
+      },
+      {
+        "name": "น้ำมันหอย",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~15 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      },
+      {
+        "name": "น้ำปลา",
+        "amount": 1,
+        "unit": "ครึ่งช้อนกินข้าว (~7 มล.)",
+        "icon_key": "spoon_half",
+        "icon_count": 1
+      },
+      {
+        "name": "น้ำตาลทราย",
+        "amount": 0.33,
+        "unit": "1/3 ช้อนกินข้าว (~5 ก.)",
+        "icon_key": "spoon_third",
+        "icon_count": 1
+      },
+      {
+        "name": "น้ำมันพืช",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~15 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      }
+    ],
+    "steps": [
+      "1. ตั้งกระทะใส่น้ำมันพืช เปิดไฟกลาง ใส่กระเทียมสับและหมูสับลงไปผัดจนหมูสุกเกือบ 100%",
+      "2. เกลี่ยหมูไว้ข้างกระทะ ตอกไข่ไก่ใส่ลงไปยีให้พอสุก แล้วผัดคลุกเคล้าให้เข้ากับหมู",
+      "3. ใส่กะหล่ำปลีหั่นและวุ้นเส้นแช่น้ำลงไปในกระทะ เติมน้ำเปล่าเล็กน้อยเพื่อให้เส้นนุ่ม",
+      "4. ปรุงรสด้วยน้ำมันหอย น้ำปลา และน้ำตาลทราย ผัดคลุกเคล้าให้ส่วนผสมทุกอย่างเข้ากันและวุ้นเส้นสุกใส",
+      "5. ชิมรสตามชอบ ปิดไฟ พร้อมตักใส่จานเสิร์ฟ"
+    ],
+    "tips": "ควรแช่วุ้นเส้นในน้ำธรรมดาจนนิ่มก่อนนำมาผัด และเติมน้ำทีละน้อยขณะผัดเพื่อไม่ให้วุ้นเส้นอืดหรือเละจนเกินไป",
+    "tags": [
+      "เส้นจานเดียวพื้นฐาน",
+      "กระทะ",
+      "เตาแก๊ส",
+      "ผัดวุ้นเส้น",
+      "อาหารจานเดียว",
+      "เมนูง่ายๆ",
+      "เด็กหอ"
+    ],
+    "youtube_url": "https://www.youtube.com/watch?v=BTDZsfi8OH0",
+    "source_url": "https://www.youtube.com/watch?v=BTDZsfi8OH0",
+    "thumbnail_url": "https://i.ytimg.com/vi/BTDZsfi8OH0/hqdefault.jpg",
+    "source_video_title": "[แจกสูตร] ผัดวุ้นเส้น - ชีวิตติดครัว",
+    "video_duration_sec": 198
+  },
+  {
+    "title": "ผัดซีอิ๊วเส้นใหญ่หมู",
+    "normalized_title": "ผัดซีอิ๊วเส้นใหญ่หมู",
+    "source_type": "seed",
+    "category": "เส้นจานเดียวพื้นฐาน",
+    "prep_time_min": 15,
+    "servings": 1,
+    "estimated_calories_per_serving": 550,
+    "estimated_budget_thb": 50,
+    "equipment_tags": [
+      "กระทะ",
+      "เตาแก๊ส"
+    ],
+    "ingredients": [
+      {
+        "name": "เส้นใหญ่",
+        "amount": 1,
+        "unit": "กำมือ (~100 ก.)",
+        "icon_key": "hand_fist",
+        "icon_count": 1
+      },
+      {
+        "name": "เนื้อหมูหั่นชิ้น",
+        "amount": 1,
+        "unit": "ฝ่ามือ (~100 ก.)",
+        "icon_key": "hand_palm",
+        "icon_count": 1
+      },
+      {
+        "name": "ไข่ไก่",
+        "amount": 1,
+        "unit": "ฟอง",
+        "icon_key": null,
+        "icon_count": 0
+      },
+      {
+        "name": "คะน้า",
+        "amount": 1,
+        "unit": "กำมือ (~40 ก.)",
+        "icon_key": "hand_fist",
+        "icon_count": 1
+      },
+      {
+        "name": "กระเทียมสับ",
+        "amount": 1,
+        "unit": "ครึ่งช้อนกินข้าว (~7 มล.)",
+        "icon_key": "spoon_half",
+        "icon_count": 1
+      },
+      {
+        "name": "น้ำมันพืช",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~15 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      },
+      {
+        "name": "ซีอิ๊วดำ",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~15 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      },
+      {
+        "name": "ซอสหอยนางรม",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~15 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      },
+      {
+        "name": "น้ำตาลทราย",
+        "amount": 1,
+        "unit": "ครึ่งช้อนกินข้าว (~7 ก.)",
+        "icon_key": "spoon_half",
+        "icon_count": 1
+      }
+    ],
+    "steps": [
+      "1. ตั้งกระทะใส่น้ำมันและกระเทียมสับ เจียวให้พอหอมแล้วใส่เนื้อหมูลงไปผัดจนเกือบสุก",
+      "2. ตอกไข่ไก่ใส่ลงในกระทะยีให้แตกพอสุก แล้วผัดคลุกเคล้ากับเนื้อหมู",
+      "3. ใส่เส้นใหญ่ลงในกระทะ ปรุงรสด้วยซีอิ๊วดำ ซอสหอยนางรม และน้ำตาลทราย ผัดให้เส้นเข้ากันและมีสีสวย",
+      "4. ใส่ยอดคะน้าหั่นท่อนลงไปผัดต่ออีกสักครู่จนผักสุกกรอบ ปิดไฟ",
+      "5. ตักใส่จาน พร้อมเสิร์ฟความอร่อย"
+    ],
+    "tips": "การผัดเส้นใหญ่ให้หอมอร่อย ควรใช้ไฟแรงและปล่อยให้เส้นโดนความร้อนในกระทะสักครู่เพื่อให้มีกลิ่นไหม้กระทะนิดๆ",
+    "tags": [
+      "เส้นจานเดียวพื้นฐาน",
+      "กระทะ",
+      "เตาแก๊ส",
+      "ผัดซีอิ๊ว",
+      "อาหารจานเดียว",
+      "เมนูเส้น",
+      "เด็กหอ"
+    ],
+    "youtube_url": "https://www.youtube.com/watch?v=DeG_k7DFaEw",
+    "source_url": "https://www.youtube.com/watch?v=DeG_k7DFaEw",
+    "thumbnail_url": "https://i.ytimg.com/vi/DeG_k7DFaEw/hqdefault.jpg",
+    "source_video_title": "ผัดซีอิ๊วเส้นใหญ่หมู - ชีวิตติดครัว",
+    "video_duration_sec": 221
+  },
+  {
+    "title": "สุกี้แห้งไก่",
+    "normalized_title": "สุกี้แห้งไก่",
+    "source_type": "seed",
+    "category": "เส้นจานเดียวพื้นฐาน",
+    "prep_time_min": 15,
+    "servings": 1,
+    "estimated_calories_per_serving": 350,
+    "estimated_budget_thb": 45,
+    "equipment_tags": [
+      "กระทะ",
+      "เตาแก๊ส"
+    ],
+    "ingredients": [
+      {
+        "name": "วุ้นเส้นแช่น้ำ",
+        "amount": 1,
+        "unit": "กำมือ (~40 ก.)",
+        "icon_key": "hand_fist",
+        "icon_count": 1
+      },
+      {
+        "name": "อกไก่หั่นชิ้น",
+        "amount": 1,
+        "unit": "ฝ่ามือ (~120 ก.)",
+        "icon_key": "hand_palm",
+        "icon_count": 1
+      },
+      {
+        "name": "ผักกาดขาวและผักบุ้งหั่น",
+        "amount": 1,
+        "unit": "กำมือ (~40 ก.)",
+        "icon_key": "hand_fist",
+        "icon_count": 1
+      },
+      {
+        "name": "ไข่ไก่",
+        "amount": 1,
+        "unit": "ฟอง",
+        "icon_key": null,
+        "icon_count": 0
+      },
+      {
+        "name": "กระเทียมสับ",
+        "amount": 1,
+        "unit": "ครึ่งช้อนกินข้าว (~7 มล.)",
+        "icon_key": "spoon_half",
+        "icon_count": 1
+      },
+      {
+        "name": "น้ำมันพืช",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~15 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      },
+      {
+        "name": "น้ำมันหอย",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~15 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      },
+      {
+        "name": "ซอสปรุงรส",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~15 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      },
+      {
+        "name": "น้ำตาลทราย",
+        "amount": 0.33,
+        "unit": "1/3 ช้อนกินข้าว (~5 ก.)",
+        "icon_key": "spoon_third",
+        "icon_count": 1
+      },
+      {
+        "name": "น้ำจิ้มสุกี้",
+        "amount": 2,
+        "unit": "ช้อนกินข้าว (~30 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 2
+      }
+    ],
+    "steps": [
+      "1. ตั้งกระทะใส่น้ำมันพืชเปิดไฟกลาง ใส่กระเทียมสับลงไปผัดให้หอม จากนั้นใส่ออกไก่ลงไปผัดจนสุก",
+      "2. ตอกไข่ไก่ใส่ลงในกระทะ ยีให้แตกเล็กน้อยพอสุก",
+      "3. ใส่ผักกาดขาวและผักบุ้งลงไปผัดให้พอสลด",
+      "4. ใส่วุ้นเส้นที่แช่น้ำแล้วลงไป ตามด้วยน้ำมันหอย ซอสปรุงรส และน้ำตาลทราย",
+      "5. ใช้น้ำเปล่าพรมเล็กน้อย ผัดคลุกเคล้าให้เข้ากันจนวุ้นเส้นนุ่มและแห้งดี ปิดไฟ ตักใส่จานเสิร์ฟคู่กับน้ำจิ้มสุกี้"
+    ],
+    "tips": "ควรแช่วุ้นเส้นในน้ำให้อ่อนนุ่มก่อนนำมาผัด เพื่อไม่ให้วุ้นเส้นสุกยากและไม่ต้องใช้น้ำเยอะเกินไป",
+    "tags": [
+      "เส้นจานเดียวพื้นฐาน",
+      "กระทะ",
+      "เตาแก๊ส",
+      "สุกี้แห้งไก่",
+      "อาหารคลีน",
+      "เมนูเส้น",
+      "ทำง่ายเด็กหอ"
+    ],
+    "youtube_url": "https://www.youtube.com/watch?v=7VzSw_xHoZY",
+    "source_url": "https://www.youtube.com/watch?v=7VzSw_xHoZY",
+    "thumbnail_url": "https://i.ytimg.com/vi/7VzSw_xHoZY/hqdefault.jpg",
+    "source_video_title": "[แจกสูตร] สุกี้แก้งไก่ - ชีวิตติดครัว",
+    "video_duration_sec": 182
+  },
+  {
+    "title": "ข้าวคลุกกะปิ",
+    "normalized_title": "ข้าวคลุกกะปิ",
+    "source_type": "seed",
+    "category": "ข้าวผัด/ข้าวต้ม/ข้าวหน้า",
+    "prep_time_min": 15,
+    "servings": 1,
+    "estimated_calories_per_serving": 550,
+    "estimated_budget_thb": 50,
+    "equipment_tags": [
+      "กระทะ",
+      "เตาแก๊ส"
+    ],
+    "ingredients": [
+      {
+        "name": "ข้าวสวย",
+        "amount": 1,
+        "unit": "ทัพพี (~150 ก.)",
+        "icon_key": "spoon_heaped",
+        "icon_count": 1
+      },
+      {
+        "name": "กะปิ",
+        "amount": 1,
+        "unit": "ครึ่งช้อนกินข้าว (~7 มล.)",
+        "icon_key": "spoon_half",
+        "icon_count": 1
+      },
+      {
+        "name": "หมูสามชั้นหั่นชิ้น",
+        "amount": 1,
+        "unit": "ฝ่ามือ (~100 ก.)",
+        "icon_key": "hand_palm",
+        "icon_count": 1
+      },
+      {
+        "name": "น้ำมันพืช",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~15 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      },
+      {
+        "name": "น้ำตาลมะพร้าว",
+        "amount": 1,
+        "unit": "ครึ่งช้อนกินข้าว (~7 ก.)",
+        "icon_key": "spoon_half",
+        "icon_count": 1
+      },
+      {
+        "name": "น้ำปลา",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~15 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      },
+      {
+        "name": "ไข่ไก่",
+        "amount": 1,
+        "unit": "ฟอง",
+        "icon_key": null,
+        "icon_count": 0
+      },
+      {
+        "name": "มะม่วงเปรี้ยวสับ",
+        "amount": 1,
+        "unit": "กำมือ (~30 ก.)",
+        "icon_key": "hand_fist",
+        "icon_count": 1
+      },
+      {
+        "name": "หอมแดงซอยและพริกซอย",
+        "amount": 1,
+        "unit": "1/3 ช้อนกินข้าว (~5 ก.)",
+        "icon_key": "spoon_third",
+        "icon_count": 1
+      }
+    ],
+    "steps": [
+      "1. ตั้งกระทะใส่น้ำมันเล็กน้อย เจียวหอมแดงและใส่หมูสามชั้นลงไปผัดจนสุก ปรุงรสด้วยน้ำปลาและน้ำตาลมะพร้าว เคี่ยวต่อเล็กน้อยจนเป็นหมูหวาน ตักขึ้นพักไว้",
+      "2. ใช้กระทะใบเดิม ใส่กะปิลงไปผัดกับข้าวสวยด้วยไฟอ่อนจนหอมและเม็ดข้าวเคลือบกะปิทั่วกัน ตักใส่จาน",
+      "3. ตอกไข่ไก่ตีให้เข้ากัน ทอดในกระทะบางๆ แล้วนำมาหั่นเป็นฝอย",
+      "4. จัดเสิร์ฟข้าวคลุกกะปิเคียงด้วยหมูหวาน ไข่เจียวฝอย มะม่วงเปรี้ยวสับ หอมแดง และพริกซอย"
+    ],
+    "tips": "การผัดข้าวกับกะปิควรใช้ไฟอ่อนและยีข้าวให้ไม่เกาะกันเป็นก้อน เพื่อให้กะปิเคลือบเมล็ดข้าวสวยทั่วถึง",
+    "tags": [
+      "ข้าวผัด/ข้าวต้ม/ข้าวหน้า",
+      "กระทะ",
+      "เตาแก๊ส",
+      "ข้าวคลุกกะปิ",
+      "อาหารไทย",
+      "เมนูจานเดียว",
+      "เด็กหอ"
+    ],
+    "youtube_url": "https://www.youtube.com/watch?v=VvP_tcSXmFQ",
+    "source_url": "https://www.youtube.com/watch?v=VvP_tcSXmFQ",
+    "thumbnail_url": "https://i.ytimg.com/vi/VvP_tcSXmFQ/hqdefault.jpg",
+    "source_video_title": "[แจกสูตร] ข้าวคลุกกะปิ - ชีวิตติดครัว",
+    "video_duration_sec": 80
+  },
+  {
+    "title": "ข้าวหมูอบ",
+    "normalized_title": "ข้าวหมูอบ",
+    "source_type": "seed",
+    "category": "ข้าวผัด/ข้าวต้ม/ข้าวหน้า",
+    "prep_time_min": 25,
+    "servings": 1,
+    "estimated_calories_per_serving": 520,
+    "estimated_budget_thb": 55,
+    "equipment_tags": [
+      "กระทะ",
+      "เตาแก๊ส",
+      "ครก"
+    ],
+    "ingredients": [
+      {
+        "name": "หมูสันนอก",
+        "amount": 1,
+        "unit": "ฝ่ามือ (~120 ก.)",
+        "icon_key": "hand_palm",
+        "icon_count": 1
+      },
+      {
+        "name": "รากผักชีและกระเทียมโขลก",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~15 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      },
+      {
+        "name": "น้ำมันหอย",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~15 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      },
+      {
+        "name": "ซีอิ๊วขาว",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~15 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      },
+      {
+        "name": "น้ำตาลทราย",
+        "amount": 0.33,
+        "unit": "1/3 ช้อนกินข้าว (~5 ก.)",
+        "icon_key": "spoon_third",
+        "icon_count": 1
+      },
+      {
+        "name": "น้ำซุป",
+        "amount": 1,
+        "unit": "ถ้วยตวง (~200 มล.)",
+        "icon_key": null,
+        "icon_count": 0
+      },
+      {
+        "name": "ข้าวสวย",
+        "amount": 1,
+        "unit": "จาน (~150 ก.)",
+        "icon_key": null,
+        "icon_count": 0
+      }
+    ],
+    "steps": [
+      "1. โขลกรากผักชีและกระเทียมให้ละเอียด จากนั้นนำไปคลุกเคล้ากับหมูสันนอก ปรุงรสด้วยน้ำมันหอย ซีอิ๊วขาว และน้ำตาลทราย หมักทิ้งไว้ 10 นาที",
+      "2. ตั้งกระทะใส่เนื้อหมูที่หมักไว้ลงไป พร้อมราดน้ำซุปให้ท่วมชิ้นหมู",
+      "3. ปิดฝาอบด้วยไฟอ่อนประมาณ 20 นาที จนน้ำซุปงวดและเนื้อหมูนุ่มได้ที่",
+      "4. ตักหมูอบขึ้นมาหั่นเป็นชิ้นพอดีคำ จัดเสิร์ฟราดบนข้าวสวยร้อนๆ พร้อมน้ำราดหมูอบเข้มข้น"
+    ],
+    "tips": "การใช้ไฟอ่อนในการอบจะทำให้เนื้อหมูซึมซับน้ำซุปและมีความนุ่มฉ่ำไม่แห้งกระด้าง",
+    "tags": [
+      "ข้าวผัด/ข้าวต้ม/ข้าวหน้า",
+      "กระทะ",
+      "เตาแก๊ส",
+      "ครก",
+      "ข้าวหมูอบ",
+      "อาหารจานเดียว",
+      "เมนูทำง่าย"
+    ],
+    "youtube_url": "https://www.youtube.com/watch?v=L0SkwMDIl60",
+    "source_url": "https://www.youtube.com/watch?v=L0SkwMDIl60",
+    "thumbnail_url": "https://i.ytimg.com/vi/L0SkwMDIl60/hqdefault.jpg",
+    "source_video_title": "[แจกสูตร] ข้าวหมูอบ - ชีวิตติดครัว",
+    "video_duration_sec": 190
+  },
+  {
+    "title": "ข้าวผัดมันกุ้ง",
+    "normalized_title": "ข้าวผัดมันกุ้ง",
+    "source_type": "seed",
+    "category": "ข้าวผัด/ข้าวต้ม/ข้าวหน้า",
+    "prep_time_min": 15,
+    "servings": 1,
+    "estimated_calories_per_serving": 550,
+    "estimated_budget_thb": 60,
+    "equipment_tags": [
+      "กระทะ",
+      "เตาแก๊ส"
+    ],
+    "ingredients": [
+      {
+        "name": "ข้าวสวย",
+        "amount": 1,
+        "unit": "ทัพพีพูน (~150 ก.)",
+        "icon_key": "spoon_heaped",
+        "icon_count": 1
+      },
+      {
+        "name": "กุ้งสด",
+        "amount": 5,
+        "unit": "ตัว (~100 ก.)",
+        "icon_key": null,
+        "icon_count": 0
+      },
+      {
+        "name": "ไข่ไก่",
+        "amount": 1,
+        "unit": "ฟอง",
+        "icon_key": null,
+        "icon_count": 0
+      },
+      {
+        "name": "มันกุ้ง",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~15 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      },
+      {
+        "name": "กระเทียมสับ",
+        "amount": 0.5,
+        "unit": "ครึ่งช้อนกินข้าว (~7 มล.)",
+        "icon_key": "spoon_half",
+        "icon_count": 1
+      },
+      {
+        "name": "น้ำมันพืช",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~15 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      },
+      {
+        "name": "ซีอิ๊วขาว",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~15 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      },
+      {
+        "name": "น้ำมันหอย",
+        "amount": 0.5,
+        "unit": "ครึ่งช้อนกินข้าว (~7 มล.)",
+        "icon_key": "spoon_half",
+        "icon_count": 1
+      },
+      {
+        "name": "ต้นหอมซอย",
+        "amount": 1,
+        "unit": "หยิบมือ (~10 ก.)",
+        "icon_key": "hand_fist",
+        "icon_count": 1
+      }
+    ],
+    "steps": [
+      "1. ตั้งกระทะใส่น้ำมันพืชเปิดไฟกลาง ใส่กระเทียมสับลงไปผัดให้หอมเหลือง",
+      "2. ใส่กุ้งสดลงไปผัดจนเริ่มเปลี่ยนเป็นสีส้มเกือบสุก",
+      "3. เกลี่ยกุ้งไว้ข้างกระทะ ตอกไข่ไก่ใส่ลงไป ขยี้ให้ไข่สุกพอประมาณ",
+      "4. ใส่มันกุ้งและข้าวสวยลงไป ตามด้วยซีอิ๊วขาวและน้ำมันหอย",
+      "5. เร่งไฟแรงขึ้นเล็กน้อย ผัดคลุกเคล้าให้เข้ากันจนข้าวแห้งและเมล็ดร่วนสวย",
+      "6. ปิดไฟ โรยต้นหอมซอย ตักใส่จานพร้อมเสิร์ฟ"
+    ],
+    "tips": "ควรใช้ข้าวสวยแช่เย็นจัดเพื่อไม่ให้ข้าวเละเวลาผัด และมันกุ้งจะช่วยเพิ่มความหอมมันเข้มข้นให้ข้าวผัดอร่อยยิ่งขึ้น",
+    "tags": [
+      "ข้าวผัด/ข้าวต้ม/ข้าวหน้า",
+      "กระทะ",
+      "เตาแก๊ส",
+      "ข้าวผัด",
+      "อาหารจานเดียว",
+      "เมนูกุ้ง",
+      "ทำง่ายเด็กหอ"
+    ],
+    "youtube_url": "https://www.youtube.com/watch?v=hSKQNplqO0A",
+    "source_url": "https://www.youtube.com/watch?v=hSKQNplqO0A",
+    "thumbnail_url": "https://i.ytimg.com/vi/hSKQNplqO0A/hqdefault.jpg",
+    "source_video_title": "[แจกสูตร] ข้าวผัดมันกุ้ง - ชีวิตติดครัว",
+    "video_duration_sec": 185
+  },
+  {
+    "title": "ข้าวอบกุนเชียง",
+    "normalized_title": "ข้าวอบกุนเชียง",
+    "source_type": "seed",
+    "category": "ข้าวผัด/ข้าวต้ม/ข้าวหน้า",
+    "prep_time_min": 10,
+    "servings": 1,
+    "estimated_calories_per_serving": 450,
+    "estimated_budget_thb": 35,
+    "equipment_tags": [
+      "กระทะ",
+      "หม้อหุงข้าว",
+      "เตาแก๊ส"
+    ],
+    "ingredients": [
+      {
+        "name": "ข้าวสาร",
+        "amount": 0.5,
+        "unit": "ถ้วยตวง (~80 ก.)",
+        "icon_key": null,
+        "icon_count": 0
+      },
+      {
+        "name": "กุนเชียงหั่นแว่น",
+        "amount": 1,
+        "unit": "ฝ่ามือ (~50 ก.)",
+        "icon_key": "hand_palm",
+        "icon_count": 1
+      },
+      {
+        "name": "กระเทียมสับ",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~10 ก.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      },
+      {
+        "name": "น้ำมันพืช",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~15 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      },
+      {
+        "name": "ซอสปรุงรส",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~15 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      },
+      {
+        "name": "น้ำมันหอย",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~15 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      },
+      {
+        "name": "น้ำเปล่าหรือน้ำซุป",
+        "amount": 1,
+        "unit": "ถ้วยตวง (~180 มล.)",
+        "icon_key": null,
+        "icon_count": 0
+      }
+    ],
+    "steps": [
+      "1. ตั้งกระทะใส่น้ำมัน นำกระเทียมสับลงไปเจียวพอหอม ตามด้วยกุนเชียงหั่นแว่นลงไปผัดให้พอสุก",
+      "2. ใส่ข้าวสารดิบที่ซาวน้ำแล้วลงไปผัดคลุกเคล้ากับกุนเชียงและกระเทียม",
+      "3. ปรุงรสด้วยซอสปรุงรสและน้ำมันหอย ผัดให้เข้ากันดีแล้วปิดไฟ",
+      "4. เทส่วนผสมทั้งหมดลงในหม้อหุงข้าว เติมน้ำเปล่าหรือน้ำซุปสำหรับหุงข้าว",
+      "5. กดหุงข้าวตามปกติจนสุก พร้อมตักเสิร์ฟความอร่อยร้อนๆ"
+    ],
+    "tips": "หากชอบทานข้าวอบที่ก้นหม้อมีความเกรียมกรอบนิดๆ สามารถกดหุงซ้ำอีกครั้งหลังจากหม้อตัดการทำงานครั้งแรกได้",
+    "tags": [
+      "ข้าวผัด/ข้าวต้ม/ข้าวหน้า",
+      "กระทะ",
+      "หม้อหุงข้าว",
+      "เตาแก๊ส",
+      "ข้าวผัด",
+      "ข้าวอบกุนเชียง",
+      "อาหารจานเดียว",
+      "เมนูง่ายๆ"
+    ],
+    "youtube_url": "https://www.youtube.com/watch?v=L6dp67RSUgg",
+    "source_url": "https://www.youtube.com/watch?v=L6dp67RSUgg",
+    "thumbnail_url": "https://i.ytimg.com/vi/L6dp67RSUgg/hqdefault.jpg",
+    "source_video_title": "[แจกสูตร] ข้าวอบกุนเชียง - ชีวิตติดครัว",
+    "video_duration_sec": 192
+  },
+  {
+    "title": "ข้าวต้มกระดูกหมู",
+    "normalized_title": "ข้าวต้มกระดูกหมู",
+    "source_type": "seed",
+    "category": "ข้าวผัด/ข้าวต้ม/ข้าวหน้า",
+    "prep_time_min": 25,
+    "servings": 1,
+    "estimated_calories_per_serving": 420,
+    "estimated_budget_thb": 45,
+    "equipment_tags": [
+      "หม้อ",
+      "เตาแก๊ส"
+    ],
+    "ingredients": [
+      {
+        "name": "ข้าวสวย",
+        "amount": 1,
+        "unit": "ทัพพี (~100 ก.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      },
+      {
+        "name": "กระดูกหมู",
+        "amount": 1,
+        "unit": "ฝ่ามือ (~120 ก.)",
+        "icon_key": "hand_palm",
+        "icon_count": 1
+      },
+      {
+        "name": "น้ำเปล่า",
+        "amount": 2,
+        "unit": "แก้ว (~500 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 2
+      },
+      {
+        "name": "เกลือ",
+        "amount": 0.33,
+        "unit": "1/3 ช้อนกินข้าว (~5 ก.)",
+        "icon_key": "spoon_third",
+        "icon_count": 1
+      },
+      {
+        "name": "กระเทียมเจียว",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~15 ก.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      },
+      {
+        "name": "ขึ้นฉ่ายซอย",
+        "amount": 1,
+        "unit": "กำมือ (~20 ก.)",
+        "icon_key": "hand_fist",
+        "icon_count": 1
+      },
+      {
+        "name": "พริกไทยป่น",
+        "amount": 0.33,
+        "unit": "1/3 ช้อนกินข้าว (~5 ก.)",
+        "icon_key": "spoon_third",
+        "icon_count": 1
+      }
+    ],
+    "steps": [
+      "1. ตั้งหม้อใส่น้ำเปล่าเปิดไฟกลาง ใส่กระดูกหมูลงไปต้มจนเดือดและหมั่นช้อนฟองออกเพื่อให้น้ำซุปใส",
+      "2. ลดไฟอ่อน ปรุงรสด้วยเกลือ เคี่ยวต่อประมาณ 15-20 นาทีจนกระดูกหมูนุ่มเปื่อย",
+      "3. ตักข้าวสวยใส่ชามเตรียมไว้",
+      "4. ตักน้ำซุปและกระดูกหมูราดลงบนข้าวสวย",
+      "5. โรยกระเทียมเจียว ขึ้นฉ่ายซอย และพริกไทยป่น พร้อมเสิร์ฟ"
+    ],
+    "tips": "หากชอบน้ำซุปหวานกลมกล่อม สามารถใส่รากผักชีทุบลงไปต้มพร้อมกับกระดูกหมูได้",
+    "tags": [
+      "ข้าวผัด/ข้าวต้ม/ข้าวหน้า",
+      "หม้อ",
+      "เตาแก๊ส",
+      "ข้าวต้ม",
+      "กระดูกหมู",
+      "เมนูง่ายๆ",
+      "อาหารเช้า",
+      "เด็กหอ"
+    ],
+    "youtube_url": "https://www.youtube.com/watch?v=N37NW8jjNDs",
+    "source_url": "https://www.youtube.com/watch?v=N37NW8jjNDs",
+    "thumbnail_url": "https://i.ytimg.com/vi/N37NW8jjNDs/hqdefault.jpg",
+    "source_video_title": "[แจกสูตร] ข้าวต้มกระดูกหมู -ชีวิตติดครัว",
+    "video_duration_sec": 187
+  },
+  {
+    "title": "แกงจืดไข่น้ำ",
+    "normalized_title": "แกงจืดไข่น้ำ",
+    "source_type": "seed",
+    "category": "ต้มจืด/ผัดผักพื้นฐาน",
+    "prep_time_min": 15,
+    "servings": 1,
+    "estimated_calories_per_serving": 280,
+    "estimated_budget_thb": 35,
+    "equipment_tags": [
+      "หม้อ",
+      "กระทะ",
+      "เตาแก๊ส"
+    ],
+    "ingredients": [
+      {
+        "name": "ไข่ไก่",
+        "amount": 2,
+        "unit": "ฟอง",
+        "icon_key": null,
+        "icon_count": 0
+      },
+      {
+        "name": "หมูสับ",
+        "amount": 1,
+        "unit": "ฝ่ามือ (~60 ก.)",
+        "icon_key": "hand_palm",
+        "icon_count": 1
+      },
+      {
+        "name": "ผักกาดขาว",
+        "amount": 1,
+        "unit": "กำมือ (~40 ก.)",
+        "icon_key": "hand_fist",
+        "icon_count": 1
+      },
+      {
+        "name": "ซีอิ๊วขาว",
+        "amount": 0.5,
+        "unit": "ครึ่งช้อนกินข้าว (~7 มล.)",
+        "icon_key": "spoon_half",
+        "icon_count": 1
+      },
+      {
+        "name": "ผงปรุงรส",
+        "amount": 0.33,
+        "unit": "1/3 ช้อนกินข้าว (~5 ก.)",
+        "icon_key": "spoon_third",
+        "icon_count": 1
+      },
+      {
+        "name": "น้ำเปล่า",
+        "amount": 1.5,
+        "unit": "ชามแก้ว (~350 มล.)",
+        "icon_key": null,
+        "icon_count": 0
+      }
+    ],
+    "steps": [
+      "1. หมักหมูสับด้วยซีอิ๊วขาวเล็กน้อย ปั้นเป็นก้อนพอดีคำพักไว้",
+      "2. ตีไข่ไก่แล้วนำไปทอดในกระทะด้วยน้ำมันน้อยให้สุกเป็นแผ่น ตักขึ้นมาตัดเป็นชิ้นพอคำ",
+      "3. ตั้งหม้อใส่น้ำเปล่าและผงปรุงรส รอจนน้ำเดือดจัด",
+      "4. ใส่หมูสับปั้นก้อนลงไปต้มจนสุก ตามด้วยผักกาดขาว",
+      "5. เมื่อผักเริ่มนิ่ม ใส่ไข่เจียวที่หั่นไว้ คนให้เข้ากันแล้วปิดไฟ ตักเสิร์ฟ"
+    ],
+    "tips": "การทอดไข่เจียวก่อนนำมาต้มในแกงจืดจะทำให้ไข่ออมน้ำซุปและหอมอร่อยยิ่งขึ้น",
+    "tags": [
+      "ต้มจืด/ผัดผักพื้นฐาน",
+      "หม้อ",
+      "กระทะ",
+      "เตาแก๊ส",
+      "ต้มจืด",
+      "เมนูง่ายๆ",
+      "เด็กหอ",
+      "อาหารไทย"
+    ],
+    "youtube_url": "https://www.youtube.com/watch?v=EUyhzp0DJAc",
+    "source_url": "https://www.youtube.com/watch?v=EUyhzp0DJAc",
+    "thumbnail_url": "https://i.ytimg.com/vi/EUyhzp0DJAc/hqdefault.jpg",
+    "source_video_title": "แกงจืดไข่น้ำ - ชีวิตติดครัว",
+    "video_duration_sec": 188
+  },
+  {
+    "title": "ต้มจืดมะระยัดไส้",
+    "normalized_title": "ต้มจืดมะระยัดไส้",
+    "source_type": "seed",
+    "category": "ต้มจืด/ผัดผักพื้นฐาน",
+    "prep_time_min": 15,
+    "servings": 1,
+    "estimated_calories_per_serving": 250,
+    "estimated_budget_thb": 45,
+    "equipment_tags": [
+      "หม้อ",
+      "เตาแก๊ส"
+    ],
+    "ingredients": [
+      {
+        "name": "มะระหั่นชิ้น",
+        "amount": 1,
+        "unit": "ฝ่ามือ (~100 ก.)",
+        "icon_key": "hand_palm",
+        "icon_count": 1
+      },
+      {
+        "name": "หมูสับ",
+        "amount": 1,
+        "unit": "ฝ่ามือ (~100 ก.)",
+        "icon_key": "hand_palm",
+        "icon_count": 1
+      },
+      {
+        "name": "วุ้นเส้นแช่น้ำ",
+        "amount": 1,
+        "unit": "กำมือ (~40 ก.)",
+        "icon_key": "hand_fist",
+        "icon_count": 1
+      },
+      {
+        "name": "ซีอิ๊วขาว",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~15 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      },
+      {
+        "name": "พริกไทยป่น",
+        "amount": 0.33,
+        "unit": "1/3 ช้อนกินข้าว (~5 ก.)",
+        "icon_key": "spoon_third",
+        "icon_count": 1
+      },
+      {
+        "name": "รากผักชีกระเทียมพริกไทยโขลก",
+        "amount": 0.5,
+        "unit": "ครึ่งช้อนกินข้าว (~7 ก.)",
+        "icon_key": "spoon_half",
+        "icon_count": 1
+      },
+      {
+        "name": "ผงปรุงรส",
+        "amount": 0.5,
+        "unit": "ครึ่งช้อนกินข้าว (~5 ก.)",
+        "icon_key": "spoon_half",
+        "icon_count": 1
+      },
+      {
+        "name": "น้ำเปล่า",
+        "amount": 2,
+        "unit": "ถ้วย (~500 มล.)",
+        "icon_key": null,
+        "icon_count": 0
+      }
+    ],
+    "steps": [
+      "1. ผสมหมูสับกับวุ้นเส้น พริกไทยป่น และซีอิ๊วขาวเล็กน้อย นวดให้เข้ากันแล้วพักไว้",
+      "2. นำชิ้นมะระไปคลุกเกลือและล้างน้ำให้สะอาด เพื่อลดความขม",
+      "3. นำหมูสับที่หมักไว้มายัดใส่ลงไปในรูกลางชิ้นมะระให้แน่น",
+      "4. ตั้งหม้อใส่น้ำเปล่า ใส่สามเกลอ (รากผักชีกระเทียมพริกไทย) และผงปรุงรส รอจนน้ำเดือด",
+      "5. ใส่มะระยัดไส้ลงไป ต้มด้วยไฟกลางค่อนอ่อนต่อจนมะระนุ่มและหมูสุกดี ตักเสิร์ฟ"
+    ],
+    "tips": "การนำมะระไปเคล้าเกลือและล้างน้ำก่อนต้ม จะช่วยลดความขมลงได้มาก ทำให้ทานง่ายขึ้น",
+    "tags": [
+      "ต้มจืด/ผัดผักพื้นฐาน",
+      "หม้อ",
+      "เตาแก๊ส",
+      "ต้มจืด",
+      "มะระยัดไส้",
+      "อาหารเพื่อสุขภาพ",
+      "เมนูง่ายๆ"
+    ],
+    "youtube_url": "https://www.youtube.com/watch?v=aGAcOj4zLcA",
+    "source_url": "https://www.youtube.com/watch?v=aGAcOj4zLcA",
+    "thumbnail_url": "https://i.ytimg.com/vi/aGAcOj4zLcA/hqdefault.jpg",
+    "source_video_title": "[แจกสูตร] ต้มจืดมะระยัดใส้ - ชีวิตติดครัว",
+    "video_duration_sec": 195
+  },
+  {
+    "title": "ผัดผักรวมมิตรกุ้ง",
+    "normalized_title": "ผัดผักรวมมิตรกุ้ง",
+    "source_type": "seed",
+    "category": "ต้มจืด/ผัดผักพื้นฐาน",
+    "prep_time_min": 15,
+    "servings": 1,
+    "estimated_calories_per_serving": 250,
+    "estimated_budget_thb": 65,
+    "equipment_tags": [
+      "กระทะ",
+      "เตาแก๊ส"
+    ],
+    "ingredients": [
+      {
+        "name": "กุ้งสด",
+        "amount": 5,
+        "unit": "ตัว (~80 ก.)",
+        "icon_key": null,
+        "icon_count": 0
+      },
+      {
+        "name": "บล็อกโคลี่และแครอทหั่นชิ้น",
+        "amount": 1,
+        "unit": "กำมือ (~60 ก.)",
+        "icon_key": "hand_fist",
+        "icon_count": 1
+      },
+      {
+        "name": "ข้าวโพดอ่อนและเห็ดฟาง",
+        "amount": 1,
+        "unit": "กำมือ (~50 ก.)",
+        "icon_key": "hand_fist",
+        "icon_count": 1
+      },
+      {
+        "name": "กระเทียมสับ",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~10 ก.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      },
+      {
+        "name": "น้ำมันพืช",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~15 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      },
+      {
+        "name": "น้ำมันหอย",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~15 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      },
+      {
+        "name": "ซีอิ๊วขาว",
+        "amount": 0.5,
+        "unit": "ครึ่งช้อนกินข้าว (~7 มล.)",
+        "icon_key": "spoon_half",
+        "icon_count": 1
+      },
+      {
+        "name": "น้ำตาลทราย",
+        "amount": 0.33,
+        "unit": "1/3 ช้อนกินข้าว (~5 ก.)",
+        "icon_key": "spoon_third",
+        "icon_count": 1
+      },
+      {
+        "name": "น้ำเปล่า",
+        "amount": 2,
+        "unit": "ช้อนกินข้าว (~30 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 2
+      }
+    ],
+    "steps": [
+      "1. ตั้งกระทะใส่น้ำมันพืชเปิดไฟกลาง ใส่กระเทียมสับลงไปผัดจนมีกลิ่นหอม",
+      "2. ใส่กุ้งสดลงไปผัดในกระทะจนเริ่มเปลี่ยนเป็นสีส้มและใกล้สุก",
+      "3. ใส่ผักรวมมิตร (บล็อกโคลี่ แครอท ข้าวโพดอ่อน เห็ดฟาง) ลงไปผัดให้เข้ากัน",
+      "4. เติมน้ำเปล่าลงไปเล็กน้อย ปรุงรสด้วยน้ำมันหอย ซีอิ๊วขาว และน้ำตาลทราย",
+      "5. เร่งไฟแรงขึ้นแล้วผัดคลุกเคล้าให้เข้ากันเร็วๆ จนผักสุกกรอบกำลังดี ปิดไฟและตักเสิร์ฟได้ทันที"
+    ],
+    "tips": "การลวกผักในน้ำเดือดจัดแป๊บเดียวก่อนนำมาผัด จะช่วยให้ผักสีสันสดใสและสุกสม่ำเสมอ",
+    "tags": [
+      "ต้มจืด/ผัดผักพื้นฐาน",
+      "กระทะ",
+      "เตาแก๊ส",
+      "ผัดผัก",
+      "อาหารกุ้ง",
+      "เมนูง่ายๆ",
+      "เด็กหอทำได้"
+    ],
+    "youtube_url": "https://www.youtube.com/watch?v=DxnM79ps8Yw",
+    "source_url": "https://www.youtube.com/watch?v=DxnM79ps8Yw",
+    "thumbnail_url": "https://i.ytimg.com/vi/DxnM79ps8Yw/hqdefault.jpg",
+    "source_video_title": "[แจกสูตร] ผัดผักรวมมิตรกุ้ง - ชีวิตติดครัว",
+    "video_duration_sec": 181
+  },
+  {
+    "title": "ต้มจืดฟักไก่มะนาวดอง",
+    "normalized_title": "ต้มจืดฟักไก่มะนาวดอง",
+    "source_type": "seed",
+    "category": "ต้มจืด/ผัดผักพื้นฐาน",
+    "prep_time_min": 20,
+    "servings": 1,
+    "estimated_calories_per_serving": 250,
+    "estimated_budget_thb": 45,
+    "equipment_tags": [
+      "หม้อ",
+      "เตาแก๊ส"
+    ],
+    "ingredients": [
+      {
+        "name": "ปีกไก่บน",
+        "amount": 3,
+        "unit": "ชิ้น (~120 ก.)",
+        "icon_key": null,
+        "icon_count": 0
+      },
+      {
+        "name": "ฟักเขียวหั่นชิ้น",
+        "amount": 1,
+        "unit": "กำมือ (~60 ก.)",
+        "icon_key": "hand_fist",
+        "icon_count": 1
+      },
+      {
+        "name": "มะนาวดอง",
+        "amount": 0.5,
+        "unit": "ลูก",
+        "icon_key": null,
+        "icon_count": 0
+      },
+      {
+        "name": "น้ำเปล่า",
+        "amount": 1.5,
+        "unit": "ถ้วยตวง (~350 มล.)",
+        "icon_key": null,
+        "icon_count": 0
+      },
+      {
+        "name": "ผงปรุงรส",
+        "amount": 0.33,
+        "unit": "1/3 ช้อนกินข้าว (~5 ก.)",
+        "icon_key": "spoon_third",
+        "icon_count": 1
+      },
+      {
+        "name": "ซีอิ๊วขาว",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~15 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      },
+      {
+        "name": "ผักชี",
+        "amount": 1,
+        "unit": "หยิบมือ (~5 ก.)",
+        "icon_key": null,
+        "icon_count": 0
+      }
+    ],
+    "steps": [
+      "1. ตั้งหม้อใส่น้ำเปล่า เปิดไฟกลางจนน้ำเดือด ใส่ผงปรุงรสและซีอิ๊วขาวลงไป",
+      "2. ใส่ปีกไก่บนลงไปต้มจนเริ่มสุกและเนื้อไก่เริ่มนุ่ม",
+      "3. ใส่ฟักเขียวและมะนาวดอง (พร้อมบี้เนื้อเลมอนเล็กน้อยเพิ่มความเปรี้ยวนัว) ลงในหม้อ",
+      "4. ลดเป็นไฟอ่อน เคี่ยวต่อประมาณ 10-15 นาทีจนฟักนุ่มใส",
+      "5. ตักใส่ชาม โรยหน้าด้วยผักชี พร้อมเสิร์ฟความร้อนซดคล่องคอ"
+    ],
+    "tips": "การบดเนื้อมะนาวดองลงไปในน้ำซุปเล็กน้อยจะช่วยให้น้ำซุปมีรสชาติกลมกล่อมและหอมสดชื่นยิ่งขึ้น",
+    "tags": [
+      "ต้มจืด/ผัดผักพื้นฐาน",
+      "หม้อ",
+      "เตาแก๊ส",
+      "ต้มจืด",
+      "อาหารไทย",
+      "เมนูง่ายๆ",
+      "เด็กหอ"
+    ],
+    "youtube_url": "https://www.youtube.com/watch?v=CuUmeGmTaxg",
+    "source_url": "https://www.youtube.com/watch?v=CuUmeGmTaxg",
+    "thumbnail_url": "https://i.ytimg.com/vi/CuUmeGmTaxg/hqdefault.jpg",
+    "source_video_title": "[แจกสูตร] ต้มจืดฟักไก่มะนาวดอง - ชีวิตติดครัว",
+    "video_duration_sec": 185
+  },
+  {
+    "title": "ต้มจืดตำลึงหมูเด้ง",
+    "normalized_title": "ต้มจืดตำลึงหมูเด้ง",
+    "source_type": "seed",
+    "category": "ต้มจืด/ผัดผักพื้นฐาน",
+    "prep_time_min": 10,
+    "servings": 1,
+    "estimated_calories_per_serving": 180,
+    "estimated_budget_thb": 35,
+    "equipment_tags": [
+      "หม้อ",
+      "เตาแก๊ส"
+    ],
+    "ingredients": [
+      {
+        "name": "น้ำเปล่า",
+        "amount": 2,
+        "unit": "ถ้วยตวง (~400 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 2
+      },
+      {
+        "name": "ผงปรุงรส",
+        "amount": 0.5,
+        "unit": "ครึ่งช้อนกินข้าว (~4 ก.)",
+        "icon_key": "spoon_half",
+        "icon_count": 1
+      },
+      {
+        "name": "หมูเด้ง",
+        "amount": 1,
+        "unit": "ฝ่ามือ (~60 ก.)",
+        "icon_key": "hand_palm",
+        "icon_count": 1
+      },
+      {
+        "name": "ใบตำลึง",
+        "amount": 1,
+        "unit": "กำมือ (~30 ก.)",
+        "icon_key": "hand_fist",
+        "icon_count": 1
+      },
+      {
+        "name": "เต้าหู้ไข่",
+        "amount": 0.5,
+        "unit": "ครึ่งหลอด (~50 ก.)",
+        "icon_key": null,
+        "icon_count": 0
+      },
+      {
+        "name": "ซีอิ๊วขาว",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~15 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      },
+      {
+        "name": "กระเทียมเจียว",
+        "amount": 1,
+        "unit": "ครึ่งช้อนกินข้าว (~5 ก.)",
+        "icon_key": "spoon_half",
+        "icon_count": 1
+      }
+    ],
+    "steps": [
+      "1. ตั้งหม้อใส่น้ำเปล่าเปิดไฟกลาง จนน้ำเริ่มเดือด จากนั้นใส่ผงปรุงรสและซีอิ๊วขาวลงไป",
+      "2. ปั้นหมูเด้งเป็นก้อนขนาดพอดีคำ ใส่ลงในหม้อ รอจนหมูสอยลอยขึ้นมา",
+      "3. ใส่เต้าหู้ไข่ที่หั่นเป็นชิ้นลงไปเบาๆ เพื่อไม่ให้เละ",
+      "4. ใส่ใบตำลึงลงไป กดให้จมน้ำซุป ปิดไฟทันทีเพื่อไม่ให้ตำลึงเละเกินไป",
+      "5. ตักใส่ชาม โรยด้วยกระเทียมเจียว พร้อมเสิร์ฟ"
+    ],
+    "tips": "การใส่ใบตำลึงเป็นขั้นตอนสุดท้ายและปิดไฟทันที จะช่วยให้ใบตำลึงมีสีเขียวสดและคงคุณค่าทางสารอาหารได้ดี",
+    "tags": [
+      "ต้มจืด/ผัดผักพื้นฐาน",
+      "หม้อ",
+      "เตาแก๊ส",
+      "ต้มจืด",
+      "เมนูง่ายๆ",
+      "อาหารเพื่อสุขภาพ",
+      "เด็กหอ"
+    ],
+    "youtube_url": "https://www.youtube.com/watch?v=1zThk31LdUk",
+    "source_url": "https://www.youtube.com/watch?v=1zThk31LdUk",
+    "thumbnail_url": "https://i.ytimg.com/vi/1zThk31LdUk/hqdefault.jpg",
+    "source_video_title": "[แจกสูตร] ต้มจืดตำลึง - ชีวิตติดครัว",
+    "video_duration_sec": 187
+  },
+  {
+    "title": "ไข่ดาวทรงเครื่อง",
+    "normalized_title": "ไข่ดาวทรงเครื่อง",
+    "source_type": "seed",
+    "category": "เมนูไข่พื้นฐาน",
+    "prep_time_min": 10,
+    "servings": 1,
+    "estimated_calories_per_serving": 350,
+    "estimated_budget_thb": 40,
+    "equipment_tags": [
+      "กระทะ",
+      "เตาแก๊ส"
+    ],
+    "ingredients": [
+      {
+        "name": "ไข่ไก่",
+        "amount": 2,
+        "unit": "ฟอง",
+        "icon_key": null,
+        "icon_count": 0
+      },
+      {
+        "name": "หมูสับ",
+        "amount": 1,
+        "unit": "ฝ่ามือ (~100 ก.)",
+        "icon_key": "hand_palm",
+        "icon_count": 1
+      },
+      {
+        "name": "แครอทหั่นเต๋า",
+        "amount": 1,
+        "unit": "กำมือ (~30 ก.)",
+        "icon_key": "hand_fist",
+        "icon_count": 1
+      },
+      {
+        "name": "ต้นหอมซอย",
+        "amount": 1,
+        "unit": "กำมือ (~10 ก.)",
+        "icon_key": "hand_fist",
+        "icon_count": 1
+      },
+      {
+        "name": "น้ำมันพืชสำหรับทอด",
+        "amount": 2,
+        "unit": "ช้อนกินข้าว (~30 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 2
+      },
+      {
+        "name": "ซอสหอยนางรม",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~15 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      },
+      {
+        "name": "ซอสปรุงรส",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~15 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      },
+      {
+        "name": "น้ำตาลทราย",
+        "amount": 0.5,
+        "unit": "ครึ่งช้อนกินข้าว (~7 ก.)",
+        "icon_key": "spoon_half",
+        "icon_count": 1
+      }
+    ],
+    "steps": [
+      "1. ตั้งกระทะใส่น้ำมันใช้ไฟกลาง ทอดไข่ไก่ 2 ฟองให้เป็นไข่ดาวสุกตามชอบ ตักขึ้นพักไว้",
+      "2. ใช้น้ำมันเดิมในกระทะเล็กน้อย นำหมูสับลงไปผัดให้สุกพอประมาณ",
+      "3. ใส่แครอทหั่นเต๋าลงไปผัดให้เข้ากัน เติมน้ำเปล่าเล็กน้อยเพื่อไม่ให้แห้งจนเกินไป",
+      "4. ปรุงรสด้วยซอสหอยนางรม ซอสปรุงรส และน้ำตาลทราย ผัดให้เข้ากันจนเครื่องงวดและสุกทั่ว",
+      "5. ปิดไฟ ใส่ต้นหอมซอย คนให้เข้ากัน ตักราดลงบนไข่ดาวที่เตรียมไว้ พร้อมเสิร์ฟ"
+    ],
+    "tips": "การทอดไข่ดาวให้กรอบนอกนุ่มในใช้น้ำมันค่อนข้างร้อนและไฟกลาง จะช่วยให้อร่อยยิ่งขึ้นเมื่อราดเครื่องทรงเครื่อง",
+    "tags": [
+      "เมนูไข่พื้นฐาน",
+      "กระทะ",
+      "เตาแก๊ส",
+      "เมนูไข่",
+      "เด็กหอ",
+      "อาหารจานเดียว",
+      "ทำง่าย"
+    ],
+    "youtube_url": "https://www.youtube.com/watch?v=BPU_v34KRXs",
+    "source_url": "https://www.youtube.com/watch?v=BPU_v34KRXs",
+    "thumbnail_url": "https://i.ytimg.com/vi/BPU_v34KRXs/hqdefault.jpg",
+    "source_video_title": "[แจกสูตร] ไข่ดาวทรงเครื่อง - ชีวิตติดครัว",
+    "video_duration_sec": 185
+  },
+  {
+    "title": "ไข่ข้นนมสดกุ้ง",
+    "normalized_title": "ไข่ข้นนมสดกุ้ง",
+    "source_type": "seed",
+    "category": "เมนูไข่พื้นฐาน",
+    "prep_time_min": 10,
+    "servings": 1,
+    "estimated_calories_per_serving": 320,
+    "estimated_budget_thb": 45,
+    "equipment_tags": [
+      "กระทะ",
+      "เตาแก๊ส"
+    ],
+    "ingredients": [
+      {
+        "name": "ไข่ไก่",
+        "amount": 2,
+        "unit": "ฟอง",
+        "icon_key": null,
+        "icon_count": 0
+      },
+      {
+        "name": "กุ้งสด",
+        "amount": 3,
+        "unit": "ตัว",
+        "icon_key": null,
+        "icon_count": 0
+      },
+      {
+        "name": "นมข้นจืด",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~15 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      },
+      {
+        "name": "ซีอิ๊วขาว",
+        "amount": 0.5,
+        "unit": "ครึ่งช้อนกินข้าว (~7 มล.)",
+        "icon_key": "spoon_half",
+        "icon_count": 1
+      },
+      {
+        "name": "พริกไทยป่น",
+        "amount": 0.33,
+        "unit": "1/3 ช้อนกินข้าว (~5 ก.)",
+        "icon_key": "spoon_third",
+        "icon_count": 1
+      },
+      {
+        "name": "น้ำมันพืช",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~15 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      },
+      {
+        "name": "ต้นหอมซอย",
+        "amount": 0.33,
+        "unit": "กำมือ (~20 ก.)",
+        "icon_key": "hand_fist",
+        "icon_count": 1
+      }
+    ],
+    "steps": [
+      "1. ตอกไข่ไก่ใส่ชาม ใส่นมข้นจืด ซีอิ๊วขาว และพริกไทยป่น ตีส่วนผสมให้เข้ากันดี",
+      "2. ตั้งกระทะใช้ไฟปานกลาง ใส่น้ำมันพืช พอน้ำมันร้อนให้นำกุ้งสดลงไปผัดพอสุกตักขึ้นหรือเกลี่ยไว้ข้างกระทะ",
+      "3. เทส่วนผสมไข่ลงในกระทะ รอให้ไข่เริ่มเซตตัวบริเวณขอบเล็กน้อย",
+      "4. ใช้พายยางตะล่อมไข่จากด้านนอกเข้าหาตรงกลางเบาๆ เพื่อให้ได้เนื้อไข่ข้นเนียนนุ่ม",
+      "5. ปิดไฟตอนที่ไข่ยังเยิ้มเล็กน้อย ตักราดบนข้าวสวยร้อนๆ โรยต้นหอมซอยพร้อมเสิร์ฟ"
+    ],
+    "tips": "การใช้นมข้นจืดจะช่วยให้เนื้อไข่มีความนุ่มละมุน และควรปิดไฟตอนที่ไข่ยังมีความเหลวเล็กน้อยเพราะไข่จะสุกต่อความร้อนจากกระทะและข้าว",
+    "tags": [
+      "เมนูไข่พื้นฐาน",
+      "กระทะ",
+      "เตาแก๊ส",
+      "เมนูไข่",
+      "ไข่ข้น",
+      "อาหารจานเดียว",
+      "เมนูกุ้ง",
+      "เด็กหอ"
+    ],
+    "youtube_url": "https://www.youtube.com/watch?v=3GYPqYiVMds",
+    "source_url": "https://www.youtube.com/watch?v=3GYPqYiVMds",
+    "thumbnail_url": "https://i.ytimg.com/vi/3GYPqYiVMds/hqdefault.jpg",
+    "source_video_title": "[แจกสูตร] ไข่ข้นนมสดกุ้ง - ชีวิตติดครัว",
+    "video_duration_sec": 199
+  },
+  {
+    "title": "ไข่เจียวกะเพราหมูสับ",
+    "normalized_title": "ไข่เจียวกะเพราหมูสับ",
+    "source_type": "seed",
+    "category": "เมนูไข่พื้นฐาน",
+    "prep_time_min": 10,
+    "servings": 1,
+    "estimated_calories_per_serving": 350,
+    "estimated_budget_thb": 45,
+    "equipment_tags": [
+      "กระทะ",
+      "เตาแก๊ส",
+      "ครก"
+    ],
+    "ingredients": [
+      {
+        "name": "ไข่ไก่",
+        "amount": 2,
+        "unit": "ฟอง",
+        "icon_key": null,
+        "icon_count": 0
+      },
+      {
+        "name": "หมูสับ",
+        "amount": 1,
+        "unit": "ฝ่ามือ (~60 ก.)",
+        "icon_key": "hand_palm",
+        "icon_count": 1
+      },
+      {
+        "name": "ใบกะเพรา",
+        "amount": 1,
+        "unit": "กำมือ (~20 ก.)",
+        "icon_key": "hand_fist",
+        "icon_count": 1
+      },
+      {
+        "name": "พริกและกระเทียมตำ",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~15 ก.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      },
+      {
+        "name": "น้ำปลา",
+        "amount": 0.5,
+        "unit": "ครึ่งช้อนกินข้าว (~7 มล.)",
+        "icon_key": "spoon_half",
+        "icon_count": 1
+      },
+      {
+        "name": "ซอสหอยนางรม",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~15 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      },
+      {
+        "name": "น้ำมันพืช",
+        "amount": 2,
+        "unit": "ช้อนกินข้าว (~30 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 2
+      }
+    ],
+    "steps": [
+      "1. โขลกพริกกับกระเทียมพอแหลก เตรียมไว้",
+      "2. ตอกไข่ไก่ใส่ชาม ใส่หมูสับ ปรุงรสด้วยน้ำปลาและซอสหอยนางรม ตีส่วนผสมให้เข้ากัน",
+      "3. ตั้งกระทะใส่น้ำมันใช้ไฟกลางจนร้อน เทไข่ที่ผสมหมูสับลงไปทอดจนสุกฟูเหลืองทั้งสองด้านแล้วตักขึ้นพักไว้",
+      "4. ใช้กระทะใบเดิมแบ่งน้ำมันออกเล็กน้อย ผัดพริกกระเทียมที่โขลกไว้จนหอม ใส่ใบกะเพราลงไปผัดเร็วๆ",
+      "5. นำไข่เจียวที่ทอดไว้ลงไปคลุกเคล้ากับเครื่องกะเพราให้ทั่ว ปิดไฟพร้อมเสิร์ฟ"
+    ],
+    "tips": "การทอดไข่เจียวให้ฟูกรอบควรใช้น้ำมันร้อนและไฟกลางค่อนไปทางแรง จะช่วยให้อมน้ำมันน้อยและไม่อมความชื้นเกินไป",
+    "tags": [
+      "เมนูไข่พื้นฐาน",
+      "กระทะ",
+      "เตาแก๊ส",
+      "ครก",
+      "เมนูไข่",
+      "ผัดกะเพรา",
+      "อาหารไทย",
+      "เด็กหอทำได้"
+    ],
+    "youtube_url": "https://www.youtube.com/watch?v=0yhE7VdQrAk",
+    "source_url": "https://www.youtube.com/watch?v=0yhE7VdQrAk",
+    "thumbnail_url": "https://i.ytimg.com/vi/0yhE7VdQrAk/hqdefault.jpg",
+    "source_video_title": "[แจกสูตร] ไข่เจียวกะเพราหมูสับ - ชีวิตติดครัว",
+    "video_duration_sec": 212
+  },
+  {
+    "title": "ข้าวไข่ข้นปลากระป๋องกะเพรากรอบ",
+    "normalized_title": "ข้าวไข่ข้นปลากระป๋องกะเพรากรอบ",
+    "source_type": "seed",
+    "category": "เมนูไข่พื้นฐาน",
+    "prep_time_min": 10,
+    "servings": 1,
+    "estimated_calories_per_serving": 450,
+    "estimated_budget_thb": 35,
+    "equipment_tags": [
+      "กระทะ",
+      "เตาแก๊ส",
+      "ครก"
+    ],
+    "ingredients": [
+      {
+        "name": "ไข่ไก่",
+        "amount": 2,
+        "unit": "ฟอง",
+        "icon_key": null,
+        "icon_count": 0
+      },
+      {
+        "name": "นมข้นจืด",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~15 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      },
+      {
+        "name": "ปลากระป๋อง",
+        "amount": 1,
+        "unit": "กระป๋อง",
+        "icon_key": null,
+        "icon_count": 0
+      },
+      {
+        "name": "พริกและกระเทียมโขลก",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~15 ก.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      },
+      {
+        "name": "ใบกะเพรา",
+        "amount": 1,
+        "unit": "กำมือ (~20 ก.)",
+        "icon_key": "hand_fist",
+        "icon_count": 1
+      },
+      {
+        "name": "น้ำปลา",
+        "amount": 0.5,
+        "unit": "ครึ่งช้อนกินข้าว (~7 มล.)",
+        "icon_key": "spoon_half",
+        "icon_count": 1
+      },
+      {
+        "name": "ซอสหอยนางรม",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~15 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      },
+      {
+        "name": "ข้าวสวย",
+        "amount": 1,
+        "unit": "จาน (~150 ก.)",
+        "icon_key": null,
+        "icon_count": 0
+      }
+    ],
+    "steps": [
+      "1. ตอกไข่ไก่ใส่ชาม ใส่นมข้นจืดและน้ำปลาเล็กน้อยตีให้เข้ากันเตรียมไว้",
+      "2. ตั้งกระทะใส่น้ำมันเล็กน้อย นำใบกะเพราครึ่งหนึ่งลงทอดให้กรอบแล้วตักขึ้นพักไว้ ส่วนใบกะเพราที่เหลือเก็บไว้ผัด",
+      "3. ใช้กระทะใบเดิมเจียวพริกกระเทียมให้หอม ใส่เนื้อปลากระป๋องและซอสหอยนางรม ผัดให้เข้ากันจนงวดเล็กน้อยแล้วตักพักไว้",
+      "4. ตั้งกระทะเทน้ำมันเล็กน้อย เทไข่ไก่ที่ตีไว้ลงไป รอให้ไข่เริ่มเซตัวแต่ยังมีความเยิ้มอยู่ ปิดไฟ",
+      "5. ตักไข่ข้นวางราดบนข้าวสวย ราดด้วยผัดปลากระป๋อง และโรยใบกะเพรากรอบด้านบนพร้อมเสิร์ฟ"
+    ],
+    "tips": "การใส่นมข้นจืดลงในไข่จะช่วยให้เนื้อไข่ข้นมีความนุ่มละมุนและมันอร่อยยิ่งขึ้น",
+    "tags": [
+      "เมนูไข่พื้นฐาน",
+      "กระทะ",
+      "เตาแก๊ส",
+      "ครก",
+      "เมนูไข่",
+      "ปลากระป๋อง",
+      "เด็กหอ",
+      "อาหารจานเดียว"
+    ],
+    "youtube_url": "https://www.youtube.com/watch?v=SzdSAar0m7Y",
+    "source_url": "https://www.youtube.com/watch?v=SzdSAar0m7Y",
+    "thumbnail_url": "https://i.ytimg.com/vi/SzdSAar0m7Y/hqdefault.jpg",
+    "source_video_title": "[แจกสูตร] ข้าวไข่ข้นปลากระป๋องมงกุฎทะเลกะเพรากรอบ - ชีวิตติดครัว",
+    "video_duration_sec": 220
+  },
+  {
+    "title": "แซนวิชกะเพราไก่ไข่ดาว",
+    "normalized_title": "แซนวิชกะเพราไก่ไข่ดาว",
+    "source_type": "seed",
+    "category": "เมนูไข่พื้นฐาน",
+    "prep_time_min": 10,
+    "servings": 1,
+    "estimated_calories_per_serving": 450,
+    "estimated_budget_thb": 40,
+    "equipment_tags": [
+      "กระทะ",
+      "เตาแก๊ส"
+    ],
+    "ingredients": [
+      {
+        "name": "ขนมปังแซนวิช",
+        "amount": 2,
+        "unit": "แผ่น",
+        "icon_key": null,
+        "icon_count": 0
+      },
+      {
+        "name": "ไก่สับ",
+        "amount": 1,
+        "unit": "ฝ่ามือ (~120 ก.)",
+        "icon_key": "hand_palm",
+        "icon_count": 1
+      },
+      {
+        "name": "ไข่ไก่",
+        "amount": 1,
+        "unit": "ฟอง",
+        "icon_key": null,
+        "icon_count": 0
+      },
+      {
+        "name": "พริกกระเทียมโขลก",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~15 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      },
+      {
+        "name": "ใบกะเพรา",
+        "amount": 1,
+        "unit": "กำมือ (~40 ก.)",
+        "icon_key": "hand_fist",
+        "icon_count": 1
+      },
+      {
+        "name": "ซอสหอยนางรมและน้ำปลา",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~15 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      },
+      {
+        "name": "น้ำมันพืช",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~15 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      }
+    ],
+    "steps": [
+      "1. ตั้งกระทะใส่น้ำมันเล็กน้อย ทอดไข่ดาวให้สุกตามชอบแล้วตักขึ้นพักไว้",
+      "2. ใช้กระทะใบเดิม เจียวพริกกระเทียมโขลกให้หอมด้วยไฟกลาง",
+      "3. ใส่ไก่สับลงไปผัดให้สุก ปรุงรสด้วยซอสหอยนางรมและน้ำปลา",
+      "4. เร่งไฟแรง ใส่ใบกะเพราลงไปผัดให้เข้ากันแล้วปิดไฟ",
+      "5. นำไก่กะเพราและไข่ดาวมาประกบลงบนขนมปังแซนวิช พร้อมเสิร์ฟหรือห่อพกพา"
+    ],
+    "tips": "สามารถใช้ขนมปังปิ้งให้กรอบก่อนนำมาประกอบร่าง จะช่วยเพิ่มรสสัมผัสให้อร่อยยิ่งขึ้น",
+    "tags": [
+      "เมนูไข่พื้นฐาน",
+      "กระทะ",
+      "เตาแก๊ส",
+      "เมนูไข่",
+      "แซนวิช",
+      "อาหารเช้า",
+      "เด็กหอ"
+    ],
+    "youtube_url": "https://www.youtube.com/watch?v=wGyFhT81aH8",
+    "source_url": "https://www.youtube.com/watch?v=wGyFhT81aH8",
+    "thumbnail_url": "https://i.ytimg.com/vi_webp/wGyFhT81aH8/maxresdefault.webp",
+    "source_video_title": "[แจกสูตร] แซนวิชกระเพาไก่ไข่ดาว - ชีวิตติดครัว",
+    "video_duration_sec": 188
+  },
+  {
+    "title": "หมึกทอดกระเทียม",
+    "normalized_title": "หมึกทอดกระเทียม",
+    "source_type": "seed",
+    "category": "ไก่ทอด/หมูทอดพื้นฐาน",
+    "prep_time_min": 35,
+    "servings": 1,
+    "estimated_calories_per_serving": 380,
+    "estimated_budget_thb": 60,
+    "equipment_tags": [
+      "กระทะ",
+      "เตาแก๊ส"
+    ],
+    "ingredients": [
+      {
+        "name": "ปลาหมึกหั่นชิ้น",
+        "amount": 1,
+        "unit": "ฝ่ามือ (~120 ก.)",
+        "icon_key": "hand_palm",
+        "icon_count": 1
+      },
+      {
+        "name": "กระเทียมไทยสับ",
+        "amount": 1,
+        "unit": "ช้อนกินข้าวพูน (~20 ก.)",
+        "icon_key": "spoon_heaped",
+        "icon_count": 1
+      },
+      {
+        "name": "น้ำมันหอย",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~15 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      },
+      {
+        "name": "ซอสปรุงรส",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~15 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      },
+      {
+        "name": "พริกไทยป่น",
+        "amount": 0.33,
+        "unit": "1/3 ช้อนกินข้าว (~5 ก.)",
+        "icon_key": "spoon_third",
+        "icon_count": 1
+      },
+      {
+        "name": "แป้งทอดกรอบ",
+        "amount": 2,
+        "unit": "ช้อนกินข้าว (~30 ก.)",
+        "icon_key": "spoon_full",
+        "icon_count": 2
+      },
+      {
+        "name": "น้ำมันพืชสำหรับทอด",
+        "amount": 3,
+        "unit": "ช้อนกินข้าว (~45 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 3
+      }
+    ],
+    "steps": [
+      "1. นำปลาหมึกใส่ถ้วยผสม ปรุงรสด้วยน้ำมันหอย ซอสปรุงรส และพริกไทยป่น คลุกเคล้าให้เข้ากันหมักทิ้งไว้ประมาณ 15-30 นาที",
+      "2. นำแป้งทอดกรอบใส่ลงในชามปลาหมึกที่หมักไว้ คลุกเคล้าให้แป้งเคลือบตัวปลาหมึกบางๆ",
+      "3. ตั้งกระทะเปิดไฟกลางใส่น้ำมันพืช รอจนน้ำมันร้อน นำกระเทียมสับครึ่งหนึ่งลงเจียวให้เหลืองกรอบแล้วตักขึ้นพักไว้",
+      "4. นำปลาหมึกที่คลุกแป้งลงทอดในน้ำมันร้อนด้วยไฟกลาง ทอดจนสุกเหลืองกรอบสวยงาม",
+      "5. ตักปลาหมึกทอดขึ้นมาพักให้สะเด็ดน้ำมัน จัดใส่จานแล้วโรยกระเทียมเจียวกรอบพร้อมเสิร์ฟ"
+    ],
+    "tips": "การหมักปลาหมึกกับเครื่องปรุงก่อนคลุกแป้งจะช่วยให้เนื้อปลาหมึกมีรสชาติกลมกล่อมและไม่จืดชืด",
+    "tags": [
+      "ไก่ทอด/หมูทอดพื้นฐาน",
+      "กระทะ",
+      "เตาแก๊ส",
+      "หมึกทอดกระเทียม",
+      "กับแกล้ม",
+      "เมนูง่ายๆ",
+      "เด็กหอทำได้"
+    ],
+    "youtube_url": "https://www.youtube.com/watch?v=6nTmJeNkTDk",
+    "source_url": "https://www.youtube.com/watch?v=6nTmJeNkTDk",
+    "thumbnail_url": "https://i.ytimg.com/vi/6nTmJeNkTDk/hqdefault.jpg",
+    "source_video_title": "[แจกสูตร] หมึกทอดกระเทียม - ชีวิตติดครัว",
+    "video_duration_sec": 78
+  },
+  {
+    "title": "ไก่ทอดซอสเผ็ดเกาหลี",
+    "normalized_title": "ไก่ทอดซอสเผ็ดเกาหลี",
+    "source_type": "seed",
+    "category": "ไก่ทอด/หมูทอดพื้นฐาน",
+    "prep_time_min": 20,
+    "servings": 1,
+    "estimated_calories_per_serving": 450,
+    "estimated_budget_thb": 60,
+    "equipment_tags": [
+      "กระทะ",
+      "เตาแก๊ส"
+    ],
+    "ingredients": [
+      {
+        "name": "ปีกไก่",
+        "amount": 1,
+        "unit": "ฝ่ามือ (~150 ก.)",
+        "icon_key": "hand_palm",
+        "icon_count": 1
+      },
+      {
+        "name": "แป้งทอดกรอบ",
+        "amount": 3,
+        "unit": "ช้อนกินข้าว (~45 ก.)",
+        "icon_key": "spoon_full",
+        "icon_count": 3
+      },
+      {
+        "name": "เกลือ",
+        "amount": 0.33,
+        "unit": "1/3 ช้อนกินข้าว (~5 ก.)",
+        "icon_key": "spoon_third",
+        "icon_count": 1
+      },
+      {
+        "name": "พริกไทย",
+        "amount": 0.33,
+        "unit": "1/3 ช้อนกินข้าว (~5 ก.)",
+        "icon_key": "spoon_third",
+        "icon_count": 1
+      },
+      {
+        "name": "ซอสพริกเกาหลี (โคชูจัง)",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~15 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      },
+      {
+        "name": "น้ำตาลทราย",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~15 ก.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      },
+      {
+        "name": "น้ำมันพืชสำหรับทอด",
+        "amount": 4,
+        "unit": "ช้อนกินข้าว (~60 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 4
+      }
+    ],
+    "steps": [
+      "1. หมักปีกไก่ด้วยเกลือและพริกไทย คลุกเคล้าให้เข้ากัน หมักทิ้งไว้ประมาณ 10 นาที",
+      "2. นำไก่ที่หมักมาคลุกกับแป้งทอดกรอบให้ทั่วทั้งชิ้น",
+      "3. ตั้งกระทะใส่น้ำมันใช้ไฟกลางค่อนไปทางอ่อน รอจนน้ำมันร้อน นำไก่ลงทอดจนสุกเหลืองกรอบ ตักขึ้นพักให้สะเด็ดน้ำมัน",
+      "4. ทำซอสโดยผสมโคชูจัง น้ำตาลทราย และน้ำเปล่าเล็กน้อยคนให้เข้ากัน ตั้งไฟอ่อนเคี่ยวให้พอเหนียว",
+      "5. นำไก่ทอดกรอบมาคลุกเคล้ากับซอสเผ็ดให้ทั่ว พร้อมจัดเสิร์ฟ"
+    ],
+    "tips": "หากไม่มีโคชูจัง สามารถใช้ซอสพริกไทยดำหรือซอสมะเขือเทศผสมพริกป่นแทนได้เพื่อความสะดวก",
+    "tags": [
+      "ไก่ทอด/หมูทอดพื้นฐาน",
+      "กระทะ",
+      "เตาแก๊ส",
+      "ไก่ทอด",
+      "อาหารเกาหลี",
+      "เมนูทานเล่น",
+      "เด็กหอ"
+    ],
+    "youtube_url": "https://www.youtube.com/watch?v=D6h7PxX9Hwk",
+    "source_url": "https://www.youtube.com/watch?v=D6h7PxX9Hwk",
+    "thumbnail_url": "https://i.ytimg.com/vi/D6h7PxX9Hwk/hqdefault.jpg",
+    "source_video_title": "[แจกสูตร] ไก่ทอดซอสเผ็ด - ชีวิตติดครัว",
+    "video_duration_sec": 200
+  },
+  {
+    "title": "ไก่ทอดพริกเกลือ",
+    "normalized_title": "ไก่ทอดพริกเกลือ",
+    "source_type": "seed",
+    "category": "ไก่ทอด/หมูทอดพื้นฐาน",
+    "prep_time_min": 15,
+    "servings": 1,
+    "estimated_calories_per_serving": 450,
+    "estimated_budget_thb": 50,
+    "equipment_tags": [
+      "กระทะ",
+      "เตาแก๊ส"
+    ],
+    "ingredients": [
+      {
+        "name": "ปีกไก่บน",
+        "amount": 1,
+        "unit": "ฝ่ามือ (~120 ก.)",
+        "icon_key": "hand_palm",
+        "icon_count": 1
+      },
+      {
+        "name": "เกลือ",
+        "amount": 0.33,
+        "unit": "1/3 ช้อนกินข้าว (~5 ก.)",
+        "icon_key": "spoon_third",
+        "icon_count": 1
+      },
+      {
+        "name": "พริกไทยป่น",
+        "amount": 0.33,
+        "unit": "1/3 ช้อนกินข้าว (~5 ก.)",
+        "icon_key": "spoon_third",
+        "icon_count": 1
+      },
+      {
+        "name": "แป้งทอดกรอบ",
+        "amount": 2,
+        "unit": "ช้อนกินข้าว (~15 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 2
+      },
+      {
+        "name": "กระเทียมสับและพริกแดงซอย",
+        "amount": 1,
+        "unit": "กำมือ (~40 ก.)",
+        "icon_key": "hand_fist",
+        "icon_count": 1
+      },
+      {
+        "name": "น้ำมันสำหรับทอด",
+        "amount": 4,
+        "unit": "ช้อนกินข้าว (~15 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 4
+      }
+    ],
+    "steps": [
+      "1. หมักปีกไก่ด้วยเกลือและพริกไทยป่น คลุกเคล้าให้เข้ากัน จากนั้นนำไปคลุกแป้งทอดกรอบบางๆ",
+      "2. ตั้งกระทะใส่น้ำมันใช้ไฟปานกลาง นำปีกไก่ลงทอดจนสุกเหลืองกรอบ ตักขึ้นมาพักไว้ให้สะเด็ดน้ำมัน",
+      "3. ลดไฟลงเล็กน้อย นำกระเทียมสับและพริกแดงซอยลงไปเจียวในน้ำมันจนหอมและเหลืองกรอบ ตักขึ้นพักไว้",
+      "4. จัดจานโดยวางไก่ทอดลงไป โรยด้วยกระเทียมและพริกทอดด้านบน พร้อมรับประทาน"
+    ],
+    "tips": "การทอดพริกและกระเทียมควรใช้ไฟอ่อนถึงปานกลางค่อนไปทางอ่อน เพื่อไม่ให้กระเทียมไหม้เร็วเกินไป",
+    "tags": [
+      "ไก่ทอด/หมูทอดพื้นฐาน",
+      "กระทะ",
+      "เตาแก๊ส",
+      "ไก่ทอด",
+      "เมนูทอด",
+      "อาหารเด็กหอ",
+      "กับแกล้ม"
+    ],
+    "youtube_url": "https://www.youtube.com/watch?v=Dh0kTo-1tqE",
+    "source_url": "https://www.youtube.com/watch?v=Dh0kTo-1tqE",
+    "thumbnail_url": "https://i.ytimg.com/vi/Dh0kTo-1tqE/hqdefault.jpg",
+    "source_video_title": "[แจกสูตร] ไก่ทอดพริกเกลือ -  ชีวิตติดครัว",
+    "video_duration_sec": 197
+  },
+  {
+    "title": "ปลานิลทอดกระเทียม",
+    "normalized_title": "ปลานิลทอดกระเทียม",
+    "source_type": "seed",
+    "category": "ไก่ทอด/หมูทอดพื้นฐาน",
+    "prep_time_min": 20,
+    "servings": 1,
+    "estimated_calories_per_serving": 420,
+    "estimated_budget_thb": 60,
+    "equipment_tags": [
+      "กระทะ",
+      "เตาแก๊ส",
+      "ครก"
+    ],
+    "ingredients": [
+      {
+        "name": "ปลานิลหั่นชิ้น",
+        "amount": 1,
+        "unit": "ฝ่ามือ (~150 ก.)",
+        "icon_key": "hand_palm",
+        "icon_count": 1
+      },
+      {
+        "name": "กระเทียมไทย",
+        "amount": 2,
+        "unit": "ช้อนกินข้าว (~30 ก.)",
+        "icon_key": "spoon_full",
+        "icon_count": 2
+      },
+      {
+        "name": "เกลือป่น",
+        "amount": 0.33,
+        "unit": "1/3 ช้อนกินข้าว (~5 ก.)",
+        "icon_key": "spoon_third",
+        "icon_count": 1
+      },
+      {
+        "name": "น้ำมันพืชสำหรับทอด",
+        "amount": 4,
+        "unit": "ช้อนกินข้าว (~60 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 4
+      },
+      {
+        "name": "น้ำปลา",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~15 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      },
+      {
+        "name": "น้ำมะนาว",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~15 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      },
+      {
+        "name": "พริกขี้หนูซอย",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~10 ก.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      }
+    ],
+    "steps": [
+      "1. โขลกกระเทียมไทยพอแตก ซับเนื้อปลานิลให้แห้งสนิท บั้งเบาๆ แล้วโรยเกลือถูให้ทั่วตัวปลา",
+      "2. ตั้งกระทะใส่น้ำมันใช้ไฟกลาง นำกระเทียมลงเจียวจนเหลืองกรอบ ตักขึ้นพักให้สะเด็ดน้ำมัน",
+      "3. ใช้กระทะเดิมเปิดไฟกลางให้น้ำมันร้อน นำปลานิลลงทอดจนสุกเหลืองกรอบทั้งสองด้าน ตักขึ้นพักสะเด็ดน้ำมัน",
+      "4. ทำน้ำปลาพริกโดยผสมน้ำปลา น้ำมะนาว และพริกขี้หนูซอยเข้าด้วยกัน",
+      "5. จัดปลานิลทอดใส่จาน โรยกระเทียมเจียวกรอบๆ เสิร์ฟพร้อมน้ำปลาพริกและข้าวสวยร้อนๆ"
+    ],
+    "tips": "การซับเนื้อปลาให้แห้งสนิทก่อนทอด จะช่วยลดการกระเด็นของน้ำมันและทำให้หนังปลาทอดกรอบน่ารับประทานยิ่งขึ้น",
+    "tags": [
+      "ไก่ทอด/หมูทอดพื้นฐาน",
+      "กระทะ",
+      "เตาแก๊ส",
+      "ครก",
+      "เมนูปลา",
+      "ทอดกระเทียม",
+      "อาหารไทย",
+      "เด็กหอทำได้"
+    ],
+    "youtube_url": "https://www.youtube.com/watch?v=FYdIO8q4Ncg",
+    "source_url": "https://www.youtube.com/watch?v=FYdIO8q4Ncg",
+    "thumbnail_url": "https://i.ytimg.com/vi/FYdIO8q4Ncg/hqdefault.jpg",
+    "source_video_title": "[แจกสูตร] ปลานิลทอดกระเทียม - ชีวิตติดครัว",
+    "video_duration_sec": 205
+  },
+  {
+    "title": "เอ็นไก่ทอดทรงเครื่อง",
+    "normalized_title": "เอ็นไก่ทอดทรงเครื่อง",
+    "source_type": "seed",
+    "category": "ไก่ทอด/หมูทอดพื้นฐาน",
+    "prep_time_min": 15,
+    "servings": 1,
+    "estimated_calories_per_serving": 450,
+    "estimated_budget_thb": 45,
+    "equipment_tags": [
+      "กระทะ",
+      "เตาแก๊ส"
+    ],
+    "ingredients": [
+      {
+        "name": "เอ็นข้อไก่",
+        "amount": 1,
+        "unit": "ฝ่ามือ (~120 ก.)",
+        "icon_key": "hand_palm",
+        "icon_count": 1
+      },
+      {
+        "name": "ซอสหอยนางรม",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~15 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      },
+      {
+        "name": "ซอสปรุงรส",
+        "amount": 0.5,
+        "unit": "ครึ่งช้อนกินข้าว (~7 มล.)",
+        "icon_key": "spoon_half",
+        "icon_count": 1
+      },
+      {
+        "name": "แป้งทอดกรอบ",
+        "amount": 3,
+        "unit": "ช้อนกินข้าวพูน (~60 ก.)",
+        "icon_key": "spoon_heaped",
+        "icon_count": 3
+      },
+      {
+        "name": "พริกไทยป่น",
+        "amount": 0.33,
+        "unit": "1/3 ช้อนกินข้าว (~5 ก.)",
+        "icon_key": "spoon_third",
+        "icon_count": 1
+      },
+      {
+        "name": "น้ำมันพืชสำหรับทอด",
+        "amount": 4,
+        "unit": "ช้อนกินข้าว (~60 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 4
+      }
+    ],
+    "steps": [
+      "1. ล้างทำความสะอาดเอ็นข้อไก่ให้เรียบร้อยแล้วสะเด็ดน้ำให้แห้ง",
+      "2. หมักเอ็นข้อไก่ด้วยซอสหอยนางรม ซอสปรุงรส และพริกไทยป่น คลุกเคล้าให้เข้ากัน",
+      "3. ใส่แป้งทอดกรอบลงไปคลุกเคล้ากับเอ็นไก่ให้ทั่วจนแป้งเคลือบผิว",
+      "4. ตั้งกระทะใส่น้ำมันใช้ไฟกลางรอน้ำมันร้อน นำเอ็นไก่ลงทอด",
+      "5. ทอดจนเอ็นไก่สุกเหลืองกรอบทั่วกัน ตักขึ้นพักให้สะเด็ดน้ำมัน พร้อมเสิร์ฟคู่กับน้ำจิ้ม"
+    ],
+    "tips": "ควรใช้น้ำมันท่วมและใช้ไฟกลางในการทอด เพื่อให้เอ็นไก่สุกกรอบนอกนุ่มในและไม่อมน้ำมัน",
+    "tags": [
+      "ไก่ทอด/หมูทอดพื้นฐาน",
+      "กระทะ",
+      "เตาแก๊ส",
+      "เอ็นไก่ทอด",
+      "ของทอด",
+      "กับแกล้ม",
+      "เมนูดัง",
+      "เด็กหอทำได้"
+    ],
+    "youtube_url": "https://www.youtube.com/watch?v=5mLU3Ml5hrY",
+    "source_url": "https://www.youtube.com/watch?v=5mLU3Ml5hrY",
+    "thumbnail_url": "https://i.ytimg.com/vi/5mLU3Ml5hrY/hqdefault.jpg",
+    "source_video_title": "[แจกสูตร] เอ็นไก่ทอดทรงเครื่อง - เอ็นไก่ทอดทรงเครื่อง",
+    "video_duration_sec": 207
+  },
+  {
+    "title": "สามชั้นคั่วพริกเกลือ",
+    "normalized_title": "สามชั้นคั่วพริกเกลือ",
+    "source_type": "seed",
+    "category": "กะเพรา/ผัดจานเดียวพื้นฐาน",
+    "prep_time_min": 15,
+    "servings": 1,
+    "estimated_calories_per_serving": 480,
+    "estimated_budget_thb": 55,
+    "equipment_tags": [
+      "กระทะ",
+      "เตาแก๊ส"
+    ],
+    "ingredients": [
+      {
+        "name": "หมูสามชั้นหั่นชิ้น",
+        "amount": 1,
+        "unit": "ฝ่ามือ (~120 ก.)",
+        "icon_key": "hand_palm",
+        "icon_count": 1
+      },
+      {
+        "name": "เกลือป่น",
+        "amount": 0.33,
+        "unit": "1/3 ช้อนกินข้าว (~5 ก.)",
+        "icon_key": "spoon_third",
+        "icon_count": 1
+      },
+      {
+        "name": "พริกจินดาแดงเขียวสับ",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~15 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      },
+      {
+        "name": "กระเทียมไทยสับ",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~15 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      },
+      {
+        "name": "รากผักชีสับ",
+        "amount": 0.5,
+        "unit": "ครึ่งช้อนกินข้าว (~7 มล.)",
+        "icon_key": "spoon_half",
+        "icon_count": 1
+      }
+    ],
+    "steps": [
+      "1. ตั้งกระทะเปิดไฟกลาง นำหมูสามชั้นลงคั่วโดยไม่ต้องใส่น้ำมัน ผัดจนหมูสุกเหลืองกรอบและน้ำมันหมูออก",
+      "2. เทน้ำมันส่วนเกินออกจากกระทะออกบางส่วน",
+      "3. เกลี่ยหมูไว้ข้างกระทะ ใส่กระเทียมสับ รากผักชีสับ และพริกสับลงไปในพื้นที่ว่าง ผัดให้หอม",
+      "4. ปรุงรสด้วยเกลือป่น คลุกเคล้าส่วนผสมทั้งหมดให้เข้ากันดีจนแห้งและหอม",
+      "5. ปิดไฟ ตักใส่จานเสิร์ฟร้อนๆ พร้อมทาน"
+    ],
+    "tips": "การคั่วหมูสามชั้นให้รีดน้ำมันออกก่อน จะทำให้หมูกรอบและไม่อมน้ำมัน ช่วยเพิ่มความอร่อยและลดความเลี่ยนได้ดี",
+    "tags": [
+      "กะเพรา/ผัดจานเดียวพื้นฐาน",
+      "กระทะ",
+      "เตาแก๊ส",
+      "ผัด",
+      "เมนูสามชั้น",
+      "คั่วพริกเกลือ",
+      "อาหารเด็หอ"
+    ],
+    "youtube_url": "https://www.youtube.com/watch?v=gE-fnIXWfbE",
+    "source_url": "https://www.youtube.com/watch?v=gE-fnIXWfbE",
+    "thumbnail_url": "https://i.ytimg.com/vi/gE-fnIXWfbE/hqdefault.jpg",
+    "source_video_title": "[แจกสูตร] สามชั้นคั่วพริกเกลือ - ชีวิตติดครัว",
+    "video_duration_sec": 92
+  },
+  {
+    "title": "ปูผัดผงกะหรี่",
+    "normalized_title": "ปูผัดผงกะหรี่",
+    "source_type": "seed",
+    "category": "กะเพรา/ผัดจานเดียวพื้นฐาน",
+    "prep_time_min": 15,
+    "servings": 1,
+    "estimated_calories_per_serving": 380,
+    "estimated_budget_thb": 80,
+    "equipment_tags": [
+      "กระทะ",
+      "หม้อ",
+      "เตาแกส"
+    ],
+    "ingredients": [
+      {
+        "name": "เนื้อปูแกะ",
+        "amount": 1,
+        "unit": "ฝ่ามือ (~100 ก.)",
+        "icon_key": "hand_palm",
+        "icon_count": 1
+      },
+      {
+        "name": "ไข่ไก่",
+        "amount": 1,
+        "unit": "ฟอง",
+        "icon_key": null,
+        "icon_count": 0
+      },
+      {
+        "name": "ผงกะหรี่",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~10 ก.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      },
+      {
+        "name": "น้ำพริกเผา",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~15 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      },
+      {
+        "name": "นมข้นจืด",
+        "amount": 3,
+        "unit": "ช้อนกินข้าว (~45 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 3
+      },
+      {
+        "name": "หอมใหญ่หั่นเต๋า",
+        "amount": 1,
+        "unit": "กำมือ (~40 ก.)",
+        "icon_key": "hand_fist",
+        "icon_count": 1
+      },
+      {
+        "name": "ขึ้นฉ่ายและต้นหอมหั่นท่อน",
+        "amount": 1,
+        "unit": "กำมือ (~30 ก.)",
+        "icon_key": "hand_fist",
+        "icon_count": 1
+      },
+      {
+        "name": "ซีอิ๊วขาว",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~15 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      },
+      {
+        "name": "น้ำมันพืช",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~15 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      }
+    ],
+    "steps": [
+      "1. ผสมไข่ไก่ นมข้นจืด น้ำพริกเผา ผงกะหรี่ ซีอิ๊วขาว และพริกไทยป่น คนให้เข้ากันในถ้วยเตรียมไว้",
+      "2. ตั้งกระทะใส่น้ำมันเล็กน้อย ผัดหอมใหญ่จนสุกใสและมีกลิ่นหอม",
+      "3. ใส่เนื้อปูลงไปผัดให้พอสุก จากนั้นเทส่วนผสมซอสไข่ที่ผสมไว้ลงในกระทะ",
+      "4. ผัดให้ส่วนผสมทั้งหมดเข้ากันและเริ่มข้นเป็นเนื้อครีม",
+      "5. ใส่ขึ้นฉ่ายและต้นหอม ผัดเร็วๆ อีกครั้งแล้วปิดไฟ พร้อมเสิร์ฟ"
+    ],
+    "tips": "สามารถใช้เนื้อปูก้อนสำเร็จรูปเพื่อความสะดวกรวดเร็วในการทำทานคนเดียวที่หอ",
+    "tags": [
+      "กะเพรา/ผัดจานเดียวพื้นฐาน",
+      "กระทะ",
+      "หม้อ",
+      "เตาแกส",
+      "ผัดผงกะหรี่",
+      "เมนูปู",
+      "อาหารจานเดียว",
+      "กับข้าว"
+    ],
+    "youtube_url": "https://www.youtube.com/watch?v=f-6QPQ8WowA",
+    "source_url": "https://www.youtube.com/watch?v=f-6QPQ8WowA",
+    "thumbnail_url": "https://i.ytimg.com/vi/f-6QPQ8WowA/hqdefault.jpg",
+    "source_video_title": "[แจกสูตร] ปูผัดผงกะหรี่ - ชีวิตติดครัว",
+    "video_duration_sec": 189
+  },
+  {
+    "title": "หมึกผัดผงกะหรี่",
+    "normalized_title": "หมึกผัดผงกะหรี่",
+    "source_type": "seed",
+    "category": "กะเพรา/ผัดจานเดียวพื้นฐาน",
+    "prep_time_min": 10,
+    "servings": 1,
+    "estimated_calories_per_serving": 350,
+    "estimated_budget_thb": 65,
+    "equipment_tags": [
+      "กระทะ",
+      "เตาแก๊ส"
+    ],
+    "ingredients": [
+      {
+        "name": "หมึกกระดองหั่นชิ้น",
+        "amount": 1,
+        "unit": "ฝ่ามือ (~120 ก.)",
+        "icon_key": "hand_palm",
+        "icon_count": 1
+      },
+      {
+        "name": "ไข่ไก่",
+        "amount": 1,
+        "unit": "ฟอง",
+        "icon_key": null,
+        "icon_count": 0
+      },
+      {
+        "name": "กระเทียมสับ",
+        "amount": 1,
+        "unit": "ครึ่งช้อนกินข้าว (~7 มล.)",
+        "icon_key": "spoon_half",
+        "icon_count": 1
+      },
+      {
+        "name": "ผงกะหรี่",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~15 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      },
+      {
+        "name": "น้ำมันหอย",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~15 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      },
+      {
+        "name": "น้ำตาลทราย",
+        "amount": 0.5,
+        "unit": "ครึ่งช้อนกินข้าว (~7 มล.)",
+        "icon_key": "spoon_half",
+        "icon_count": 1
+      },
+      {
+        "name": "นมข้นจืด",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~15 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      },
+      {
+        "name": "หอมหัวใหญ่หั่นเต๋า",
+        "amount": 1,
+        "unit": "กำมือ (~40 ก.)",
+        "icon_key": "hand_fist",
+        "icon_count": 1
+      },
+      {
+        "name": "ขึ้นฉ่ายและต้นหอม",
+        "amount": 1,
+        "unit": "กำมือ (~30 ก.)",
+        "icon_key": "hand_fist",
+        "icon_count": 1
+      }
+    ],
+    "steps": [
+      "1. ผสมไข่ไก่ น้ำมันหอย น้ำตาลทราย นมข้นจืด และผงกะหรี่เข้าด้วยกันในถ้วย เตรียมไว้",
+      "2. ตั้งกระทะใส่น้ำมันเล็กน้อย เจียวพริกและกระเทียมสับจนหอม",
+      "3. ใส่หมึกกระดองลงไปผัดพอสะดุ้งไฟจนเริ่มสุก",
+      "4. ใส่หอมหัวใหญ่ และเทส่วนผสมไข่ที่เตรียมไว้ลงในกระทะ",
+      "5. ผัดเร็วๆ ให้ไข่จับตัวกับเนื้อหมึก ใส่ขึ้นฉ่ายและต้นหอม ผัดต่อให้เข้ากันแล้วปิดไฟพร้อมเสิร์ฟ"
+    ],
+    "tips": "การใส่ไข่และนมข้นจืดช่วยให้ผงกะหรี่มีความนุ่มละมุน ไม่ควรผัดหมึกนานเกินไปเพื่อให้เนื้อหมึกกรอบเด้งไม่เหนียว",
+    "tags": [
+      "กะเพรา/ผัดจานเดียวพื้นฐาน",
+      "กระทะ",
+      "เตาแก๊ส",
+      "ผัดผงกะหรี่",
+      "เมนูปลาหมึก",
+      "อาหารจานเดียว",
+      "เด็กหอทำได้"
+    ],
+    "youtube_url": "https://www.youtube.com/watch?v=6n-_qWF5KN0",
+    "source_url": "https://www.youtube.com/watch?v=6n-_qWF5KN0",
+    "thumbnail_url": "https://i.ytimg.com/vi/6n-_qWF5KN0/hqdefault.jpg",
+    "source_video_title": "[แจกสูตร] หมึกกระดองผัดผงกะหรี่ - ชีวิตติดครัว",
+    "video_duration_sec": 99
+  },
+  {
+    "title": "สามชั้นผัดพริกเผา",
+    "normalized_title": "สามชั้นผัดพริกเผา",
+    "source_type": "seed",
+    "category": "กะเพรา/ผัดจานเดียวพื้นฐาน",
+    "prep_time_min": 15,
+    "servings": 1,
+    "estimated_calories_per_serving": 550,
+    "estimated_budget_thb": 60,
+    "equipment_tags": [
+      "กระทะ",
+      "เตาแก๊ส"
+    ],
+    "ingredients": [
+      {
+        "name": "หมูสามชั้น",
+        "amount": 1,
+        "unit": "ฝ่ามือ (~120 ก.)",
+        "icon_key": "hand_palm",
+        "icon_count": 1
+      },
+      {
+        "name": "น้ำพริกเผา",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~15 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      },
+      {
+        "name": "กระเทียมสับ",
+        "amount": 1,
+        "unit": "ครึ่งช้อนกินข้าว (~7 มล.)",
+        "icon_key": "spoon_half",
+        "icon_count": 1
+      },
+      {
+        "name": "น้ำมันหอย",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~15 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      },
+      {
+        "name": "น้ำปลา",
+        "amount": 0.5,
+        "unit": "ครึ่งช้อนกินข้าว (~7 มล.)",
+        "icon_key": "spoon_half",
+        "icon_count": 1
+      },
+      {
+        "name": "น้ำตาลทราย",
+        "amount": 0.33,
+        "unit": "1/3 ช้อนกินข้าว (~5 ก.)",
+        "icon_key": "spoon_third",
+        "icon_count": 1
+      },
+      {
+        "name": "หอมใหญ่",
+        "amount": 0.25,
+        "unit": "กำมือ (~40 ก.)",
+        "icon_key": "hand_fist",
+        "icon_count": 1
+      }
+    ],
+    "steps": [
+      "1. หั่นหมูสามชั้นเป็นชิ้นพอดีคำ และหอมใหญ่เตรียมไว้",
+      "2. ตั้งกระทะใส่น้ำมันเล็กน้อย ใช้ไฟกลาง เจียวกระเทียมสับจนหอม",
+      "3. ใส่หมูสามชั้นลงไปผัดต่อจนสุกและเริ่มเหลืองสวย",
+      "4. ปรุงรสด้วยน้ำพริกเผา น้ำมันหอย น้ำปลา และน้ำตาลทราย ผัดให้เข้ากัน",
+      "5. ใส่หอมใหญ่ลงไปผัดต่อจนสุกนิ่ม ปิดไฟแล้วตักเสิร์ฟ"
+    ],
+    "tips": "ควรใช้ไฟกลางค่อนอ่อนตอนผัดหมูสามชั้น เพื่อให้น้ำมันในหมูค่อยๆ ออกมาและเนื้อหมูมีความนุ่มไม่แห้งกระด้าง",
+    "tags": [
+      "กะเพรา/ผัดจานเดียวพื้นฐาน",
+      "กระทะ",
+      "เตาแก๊ส",
+      "ผัดพริกเผา",
+      "สามชั้น",
+      "เมนูจานเดียว",
+      "อาหารไทย"
+    ],
+    "youtube_url": "https://www.youtube.com/watch?v=IwxRFvwhh8U",
+    "source_url": "https://www.youtube.com/watch?v=IwxRFvwhh8U",
+    "thumbnail_url": "https://i.ytimg.com/vi/IwxRFvwhh8U/hqdefault.jpg",
+    "source_video_title": "[แจกสูตร] สามชั้นผัดพริกเผา - ชีวิตติดครัว",
+    "video_duration_sec": 186
+  },
+  {
+    "title": "ไก่ผัดเม็ดมะม่วงหิมพานต์",
+    "normalized_title": "ไก่ผัดเม็ดมะม่วงหิมพานต์",
+    "source_type": "seed",
+    "category": "กะเพรา/ผัดจานเดียวพื้นฐาน",
+    "prep_time_min": 15,
+    "servings": 1,
+    "estimated_calories_per_serving": 450,
+    "estimated_budget_thb": 60,
+    "equipment_tags": [
+      "กระทะ",
+      "เตาแก๊ส"
+    ],
+    "ingredients": [
+      {
+        "name": "เนื้ออกไก่",
+        "amount": 1,
+        "unit": "ฝ่ามือ (~120 ก.)",
+        "icon_key": "hand_palm",
+        "icon_count": 1
+      },
+      {
+        "name": "แป้งทอดกรอบ",
+        "amount": 2,
+        "unit": "ช้อนกินข้าว (~20 ก.)",
+        "icon_key": "spoon_full",
+        "icon_count": 2
+      },
+      {
+        "name": "เม็ดมะม่วงหิมพานต์ทอด",
+        "amount": 1,
+        "unit": "กำมือ (~30 ก.)",
+        "icon_key": "hand_fist",
+        "icon_count": 1
+      },
+      {
+        "name": "หอมใหญ่หั่นชิ้น",
+        "amount": 1,
+        "unit": "กำมือ (~40 ก.)",
+        "icon_key": "hand_fist",
+        "icon_count": 1
+      },
+      {
+        "name": "พริกแห้งทอด",
+        "amount": 3,
+        "unit": "เม็ด",
+        "icon_key": null,
+        "icon_count": 0
+      },
+      {
+        "name": "กระเทียมสับ",
+        "amount": 1,
+        "unit": "ครึ่งช้อนกินข้าว (~7 มล.)",
+        "icon_key": "spoon_half",
+        "icon_count": 1
+      },
+      {
+        "name": "น้ำพริกเผา",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~15 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      },
+      {
+        "name": "ซอสหอยนางรม",
+        "amount": 1,
+        "unit": "ช้อนกินข้าว (~15 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 1
+      },
+      {
+        "name": "ซีอิ๊วขาว",
+        "amount": 1,
+        "unit": "ครึ่งช้อนกินข้าว (~7 มล.)",
+        "icon_key": "spoon_half",
+        "icon_count": 1
+      },
+      {
+        "name": "น้ำตาลทราย",
+        "amount": 0.33,
+        "unit": "1/3 ช้อนกินข้าว (~5 ก.)",
+        "icon_key": "spoon_third",
+        "icon_count": 1
+      },
+      {
+        "name": "น้ำมันพืชสำหรับทอดและผัด",
+        "amount": 2,
+        "unit": "ช้อนกินข้าว (~30 มล.)",
+        "icon_key": "spoon_full",
+        "icon_count": 2
+      }
+    ],
+    "steps": [
+      "1. หั่นอกไก่เป็นชิ้นพอดีคำ นำไปคลุกแป้งทอดกรอบให้ทั่ว แล้วนำลงทอดในกระทะใส่น้ำมันปานกลางจนเหลืองกรอบ ตักขึ้นพักไว้",
+      "2. เทน้ำมันออกเหลือไว้เล็กน้อย เจียวกระเทียมสับให้หอม ใส่หอมใหญ่ลงไปผัดจนสุกใส",
+      "3. ใส่น้ำพริกเผา ซอสหอยนางรม ซีอิ๊วขาว น้ำตาลทราย และน้ำเปล่าเล็กน้อย ผัดให้เครื่องปรุงละลายเข้ากันดี",
+      "4. ใส่ไก่ทอด เม็ดมะม่วงหิมพานต์ และพริกแห้งลงไป เร่งไฟแรงแล้วคลุกเคล้าให้เข้ากันอย่างรวดเร็ว",
+      "5. ปิดไฟ ตักใส่จานพร้อมเสิร์ฟคู่ข้าวสวยร้อนๆ"
+    ],
+    "tips": "ควรใส่เม็ดมะม่วงหิมพานต์และพริกแห้งเป็นขั้นตอนสุดท้ายก่อนปิดไฟ เพื่อรักษาความกรอบไม่ให้เหนียว",
+    "tags": [
+      "กะเพรา/ผัดจานเดียวพื้นฐาน",
+      "กระทะ",
+      "เตาแก๊ส",
+      "ผัด",
+      "กับข้าว",
+      "เมนูไก่",
+      "อาหารไทย"
+    ],
+    "youtube_url": "https://www.youtube.com/watch?v=4SpwQ4gAaXw",
+    "source_url": "https://www.youtube.com/watch?v=4SpwQ4gAaXw",
+    "thumbnail_url": "https://i.ytimg.com/vi/4SpwQ4gAaXw/hqdefault.jpg",
+    "source_video_title": "[แจกสูตร] ไก่ผัดเม็ดมะม่วง - ชีวิตติดครัว",
+    "video_duration_sec": 225
+  }
+]
