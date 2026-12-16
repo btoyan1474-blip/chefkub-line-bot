@@ -13,6 +13,7 @@ import {
   answerCookingQuestion,
   detectIngredientsFromImage,
   generateRecipe,
+  respondChatOrGenerateRecipe,
 } from './services/ai.service';
 import { getAffiliateItemsByTags } from './services/affiliate.service';
 import {
@@ -176,19 +177,23 @@ const GREETING_OR_THANKS_PATTERN =
   /^(สวัสดี|หวัดดี|ดีครับ|ดีค่ะ|ดีจ้า|ฮัลโหล|hello|hi|ขอบคุณ|ขอบใจ|แต๊ง|thank|thanks|โอเค|เคครับ|เคค่ะ|รับทราบ|ได้เลย|เยี่ยม|สุดยอด|อร่อย|555+)[\s!?.ครับค่ะคะจ้านะ]*$/i;
 
 const COOKING_QA_PATTERNS: RegExp[] = [
+  /ไม่มี/,
+  /ไม่ชอบ/,
+  /ไม่กิน/,
+  /ไม่ใส่/,
+  /แพ้/,
+  /หาซื้อไม่ได้/,
+  /หาไม่ได้/,
   /ใช้อะไรแทน/,
   /ใช้.+แทน/,
-  /แทน.+ได้ไหม/,
-  /แทน.+ได้มั้ย/,
-  /แทนกันได้/,
-  /ไม่มี.+(ใช้|ใส่|ทำได้|แทน|จะ|ต้อง)/,
-  /ไม่ใส่.+ได้/,
-  /ไม่กิน.+(ใส่|ใช้|แทน)/,
-  /เปลี่ยน(จาก|เป็น).+ได้/,
-  /(ได้ไหม|ได้มั้ย|ได้รึเปล่า|ได้หรือเปล่า|จำเป็นต้อง|ต้องใส่.+ไหม|ต้อง.+ไหม)/,
-  /(แก้ยังไง|แก้ไขยังไง|เค็มไป|หวานไป|จืดไป|เผ็ดไป|เปรี้ยวไป|แฉะไป|ขมไป|คาว|ไม่สุก|ติดกระทะ)/,
+  /แทน/,
+  /เปลี่ยน(จาก|เป็น)/,
+  /(ได้ไหม|ได้มั้ย|ได้ปะ|ได้ป่ะ|ได้เปล่า|ได้รึเปล่า|ได้หรือเปล่า)/,
+  /(เป็นอะไรไหม|เป็นไรไหม|เป็นไรมั้ย|จำเป็นต้อง|ต้องใส่|ต้อง.+ไหม)/,
+  /(ไหม|มั้ย|เหรอ|หรอ|รึเปล่า|หรือเปล่า)[\s!?.ครับค่ะคะนะ]*$/,
+  /(แก้ยังไง|แก้ไขยังไง|เค็มไป|หวานไป|จืดไป|เผ็ดไป|เปรี้ยวไป|แฉะไป|ขมไป|ขมมาก|คาว|ไม่สุก|ติดกระทะ|มันไป|เลี่ยน)/,
   /(กี่นาที|นานแค่ไหน|กี่องศา|ไฟแรง|ไฟอ่อน|ไฟกลาง|เก็บได้กี่วัน|เก็บยังไง|อุ่นยังไง)/,
-  /(คืออะไร|ต่างกันยังไง|ยี่ห้อไหน|ซื้อที่ไหน|ทำไมต้อง|ทำยังไงไม่ให้|วิธีเลือก|วิธีล้าง|วิธีหั่น)/,
+  /(คืออะไร|ต่างกันยังไง|ยี่ห้อไหน|ซื้อที่ไหน|ทำไม|ทำยังไง|วิธีเลือก|วิธีล้าง|วิธีหั่น|กินกับอะไร)/,
   /\?$/,
 ];
 
@@ -576,12 +581,50 @@ async function handleTextMessage(event: MessageEvent): Promise<void> {
     }
   }
 
-  // Cache Miss หรือเป็นการพิมพ์ลิสต์วัตถุดิบ -> เรียก Gemini AI สร้างสูตรและบันทึกลง Cache
-  const generated = await generateRecipe(queryText, {
-    fromIngredients,
+  // Cache Miss -> ใช้ Smart Router ให้ Gemini แยกเองว่าเป็น "คุย/ถามต่อยอด" หรือ "ขอสูตรเมนูใหม่"
+  const lastRecipe = await getLastViewedRecipe(userId);
+  const smartResult = await respondChatOrGenerateRecipe(queryText, {
+    lastRecipe,
     equipmentNames,
   });
-  const savedRecipe = await saveCachedRecipe(generated);
+
+  if (smartResult.kind === 'chat') {
+    await logSearch({
+      lineUserId: userId,
+      inputType: 'text',
+      queryText,
+      matchedRecipeId: lastRecipe?.id ?? null,
+    });
+
+    const quickReplyItems: messagingApi.QuickReplyItem[] = [];
+    if (lastRecipe) {
+      quickReplyItems.push({
+        type: 'action',
+        action: {
+          type: 'postback',
+          label: '📖 ดูสูตรเดิม',
+          data: `action=select&recipeId=${lastRecipe.id}`,
+          displayText: `ดูสูตร ${lastRecipe.title}`,
+        },
+      });
+    }
+    quickReplyItems.push({
+      type: 'action',
+      action: {
+        type: 'postback',
+        label: '🎲 สุ่มเมนูอื่น',
+        data: 'action=random_challenge',
+        displayText: 'สุ่มเมนูอื่นให้หน่อย',
+      },
+    });
+
+    await replyText(event.replyToken, smartResult.reply, {
+      items: quickReplyItems,
+    });
+    return;
+  }
+
+  const savedRecipe = await saveCachedRecipe(smartResult.recipe);
   rememberLastViewedRecipe(userId, savedRecipe);
   const affiliateItems = await getAffiliateItemsByTags(savedRecipe.tags, 2);
 

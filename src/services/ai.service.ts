@@ -175,6 +175,189 @@ export async function answerCookingQuestion(
   return answer;
 }
 
+export type SmartIntentResult =
+  | { kind: 'chat'; reply: string }
+  | { kind: 'recipe'; recipe: GeneratedRecipe };
+
+const SMART_ROUTER_SYSTEM_PROMPT = `คุณคือ "เชฟครับ • ChefKub" ผู้ช่วยเชฟอาหารไทยใน LINE OA
+หน้าที่ของคุณคือดูข้อความจากผู้ใช้ (พร้อมบริบทเมนูที่ผู้ใช้เพิ่งดูล่าสุด) แล้วตัดสินใจก่อนว่าผู้ใช้ต้องการอะไร:
+
+1. ถ้าผู้ใช้กำลัง **พูดคุย / ถามคำถามต่อยอด / บอกว่าขาดวัตถุดิบ / ขอคำแนะนำ / ติชม / ถามวิธีแก้ปัญหา** (เช่น "ไม่มีมะระ", "มะนาวไม่มีเป็นอะไรไหม", "ไม่ชอบเผ็ด", "กินกับอะไรดี", "เค็มไป", "อุ่นยังไง", "แพงจัง", "ทำยากไหม")
+   → ตอบ mode = "chat" และเขียนคำตอบภาษาไทยที่เป็นกันเอง กระชับ (3–6 บรรทัด) อ้างอิงเมนูล่าสุดที่ผู้ใช้เพิ่งดู (ถ้ามี) ในฟิลด์ "reply" (พร้อมแนะนำของทดแทนและสัดส่วนช้อน/ฝ่ามือถ้าขาดวัตถุดิบ)
+
+2. ถ้าผู้ใช้กำลัง **ขอสูตรอาหารเมนูใหม่จริงๆ** (เช่น พิมพ์ชื่อเมนูอย่าง "ต้มข่าไก่", "พะแนงหมู", "ข้าวหมูแดง", "ยำวุ้นเส้นโบราณ")
+   → ตอบ mode = "recipe" และสร้าง JSON สูตรอาหารสำหรับ 1 ที่ (servings = 1) ในฟิลด์ "recipe" โดยใช้หน่วยตวงไม่ง้อตาชั่ง (ฝ่ามือ/กำมือ/ช้อนกินข้าว + (~กรัม)) และใส่ spoon_key ("1_full", "1_2", "1_3", "1_heap", "hand_palm", "hand_fist", หรือ null)
+
+กฎสำคัญ: หากลังเลระหว่าง "ถามคุยต่อยอด" กับ "ขอสูตรใหม่" ให้เลือก mode = "chat" เสมอ เพื่อไม่ส่งการ์ดสูตรอาหารรบกวนผู้ใช้`;
+
+export async function respondChatOrGenerateRecipe(
+  userText: string,
+  options?: {
+    lastRecipe?: RecipeRecord | null;
+    equipmentNames?: string[];
+  }
+): Promise<SmartIntentResult> {
+  const contextParts: string[] = [];
+
+  if (options?.lastRecipe) {
+    const r = options.lastRecipe;
+    const ingSummary = (r.ingredients || [])
+      .map((i) => `${i.name} ${i.amount} ${i.unit}`)
+      .join(', ');
+    contextParts.push(
+      `เมนูที่ผู้ใช้เพิ่งเปิดดูล่าสุด: "${r.title}"\nวัตถุดิบในสูตร: ${ingSummary}\nขั้นตอนหลัก: ${(r.steps || []).join(' ')}`
+    );
+  }
+
+  if (options?.equipmentNames && options.equipmentNames.length > 0) {
+    contextParts.push(`อุปกรณ์ที่ผู้ใช้มี: ${options.equipmentNames.join(', ')}`);
+  }
+
+  const prompt =
+    contextParts.length > 0
+      ? `${contextParts.join('\n')}\n\nข้อความจากผู้ใช้: "${userText}"`
+      : `ข้อความจากผู้ใช้: "${userText}"`;
+
+  const response = await generateWithRetry(() =>
+    ai.models.generateContent({
+      model: env.GEMINI_MODEL,
+      contents: prompt,
+      config: {
+        systemInstruction: SMART_ROUTER_SYSTEM_PROMPT,
+        responseMimeType: 'application/json',
+        responseSchema: {
+          type: Type.OBJECT,
+          properties: {
+            mode: { type: Type.STRING, enum: ['chat', 'recipe'] },
+            reply: { type: Type.STRING, nullable: true },
+            recipe: {
+              type: Type.OBJECT,
+              nullable: true,
+              properties: {
+                title: { type: Type.STRING },
+                prep_time_min: { type: Type.INTEGER },
+                servings: { type: Type.INTEGER },
+                estimated_calories_per_serving: { type: Type.INTEGER },
+                ingredients: {
+                  type: Type.ARRAY,
+                  items: {
+                    type: Type.OBJECT,
+                    properties: {
+                      name: { type: Type.STRING },
+                      amount: { type: Type.NUMBER },
+                      unit: { type: Type.STRING },
+                      spoon_key: { type: Type.STRING, nullable: true },
+                    },
+                    required: ['name', 'amount', 'unit'],
+                  },
+                },
+                steps: {
+                  type: Type.ARRAY,
+                  items: { type: Type.STRING },
+                },
+                tips: { type: Type.STRING },
+                tags: {
+                  type: Type.ARRAY,
+                  items: { type: Type.STRING },
+                },
+              },
+            },
+          },
+          required: ['mode'],
+        },
+        temperature: 0.35,
+      },
+    })
+  );
+
+  const rawText = response.text;
+  if (!rawText) {
+    return {
+      kind: 'chat',
+      reply: 'ขออภัยครับ เชฟคิดคำตอบไม่ทัน ลองพิมพ์มาใหม่อีกครั้งนะครับ 🙏',
+    };
+  }
+
+  const parsed = JSON.parse(extractJsonText(rawText)) as {
+    mode?: string;
+    reply?: string | null;
+    recipe?: Partial<GeneratedRecipe> | null;
+  };
+
+  if (parsed.mode === 'recipe' && parsed.recipe?.title) {
+    const r = parsed.recipe;
+    const ingredients: Ingredient[] = Array.isArray(r.ingredients)
+      ? r.ingredients
+          .filter(
+            (item): item is Ingredient =>
+              Boolean(item) &&
+              typeof item.name === 'string' &&
+              item.name.trim().length > 0 &&
+              typeof item.unit === 'string'
+          )
+          .map((item) => ({
+            name: item.name.trim(),
+            amount:
+              typeof item.amount === 'number' &&
+              Number.isFinite(item.amount) &&
+              item.amount > 0
+                ? item.amount
+                : 1,
+            unit: item.unit.trim() || 'ส่วน',
+            spoon_key:
+              typeof item.spoon_key === 'string' && item.spoon_key.trim().length > 0
+                ? item.spoon_key.trim()
+                : null,
+          }))
+      : [];
+
+    const steps: string[] = Array.isArray(r.steps)
+      ? r.steps
+          .filter((s): s is string => typeof s === 'string' && s.trim().length > 0)
+          .map((s) => s.trim())
+      : [];
+
+    const tags: string[] = Array.isArray(r.tags)
+      ? r.tags
+          .filter((t): t is string => typeof t === 'string' && t.trim().length > 0)
+          .map((t) => t.trim())
+      : [];
+
+    if (ingredients.length > 0 && steps.length > 0) {
+      return {
+        kind: 'recipe',
+        recipe: {
+          title: r.title!.trim(),
+          prep_time_min:
+            typeof r.prep_time_min === 'number' &&
+            Number.isFinite(r.prep_time_min) &&
+            r.prep_time_min > 0
+              ? Math.round(r.prep_time_min)
+              : 15,
+          servings: 1,
+          estimated_calories_per_serving:
+            typeof r.estimated_calories_per_serving === 'number' &&
+            Number.isFinite(r.estimated_calories_per_serving) &&
+            r.estimated_calories_per_serving > 0
+              ? Math.round(r.estimated_calories_per_serving)
+              : null,
+          ingredients,
+          steps,
+          tips: typeof r.tips === 'string' ? r.tips.trim() : '',
+          tags,
+        },
+      };
+    }
+  }
+
+  return {
+    kind: 'chat',
+    reply:
+      parsed.reply?.trim() ||
+      'ได้เลยครับ ถ้าอยากถามเพิ่มเติมเรื่องวัตถุดิบหรือขั้นตอนการทำ พิมพ์บอกเชฟได้เลยนะ 🍳',
+  };
+}
+
 export async function generateRecipe(
   query: string,
   options?: {
