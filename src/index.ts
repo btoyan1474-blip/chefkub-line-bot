@@ -27,12 +27,15 @@ import {
   clearPendingIngredients,
   findRandomRecipeByIngredients,
   formatEquipmentNames,
+  getHighProteinRecipes,
   getIngredientSession,
   getLastViewedRecipe,
+  getLowCalRecipes,
   getPendingIngredients,
   getQuickRecipes,
   getRandomRecipe,
   getRecipeById,
+  getTopEasyRecipes,
   getUserEquipment,
   incrementSearchCount,
   isAwaitingIngredients,
@@ -55,12 +58,14 @@ import {
   buildRecipeChoiceMessage,
 } from './templates/flexRecipe';
 import {
+  buildCalorieProteinCard,
   buildDormGearCard,
   buildEquipmentSettingsCard,
   buildFridgePromptMessage,
   buildHelpGuideCard,
   buildOnboardingCarousel,
   buildSpoonGuideCard,
+  buildTop10EasyCarousel,
 } from './templates/flexUiKit';
 
 const app = express();
@@ -393,6 +398,29 @@ async function handleTextMessage(event: MessageEvent): Promise<void> {
   if (queryText === 'เมนูประหยัด' || queryText === 'เมนูประหยัด 50฿' || queryText === 'เมนูประหยัด 50') {
     await setAwaitingIngredients(userId, false);
     await handleBudget50(event.replyToken, userId);
+    return;
+  }
+  if (
+    queryText === 'แคล & โปรตีน' ||
+    queryText === 'แคลและโปรตีน' ||
+    queryText === 'แคลอรี่' ||
+    queryText === 'ตารางแคล'
+  ) {
+    await setAwaitingIngredients(userId, false);
+    const lastRecipe = await getLastViewedRecipe(userId);
+    await replyMessages(event.replyToken, [buildCalorieProteinCard(lastRecipe)]);
+    return;
+  }
+  if (
+    queryText === 'เมนูง่ายๆ ท็อป 10' ||
+    queryText === 'เมนูง่ายๆ' ||
+    queryText === 'ท็อป 10' ||
+    queryText === 'เมนูยอดฮิต'
+  ) {
+    await setAwaitingIngredients(userId, false);
+    const equipment = await getUserEquipment(userId);
+    const topRecipes = await getTopEasyRecipes(equipment, 10);
+    await replyMessages(event.replyToken, [buildTop10EasyCarousel(topRecipes)]);
     return;
   }
   if (queryText === 'ต้อนรับ' || queryText === 'เริ่มต้น') {
@@ -747,6 +775,71 @@ async function handlePostback(event: PostbackEvent): Promise<void> {
 
   if (action === 'budget_50') {
     await handleBudget50(event.replyToken, userId);
+    return;
+  }
+
+  // Rich Menu v2: ปุ่ม "แคล & โปรตีน" + ตัวกรองแคลต่ำ / โปรตีนสูง
+  if (action === 'cal_protein') {
+    const lastRecipe = await getLastViewedRecipe(userId);
+    await logSearch({
+      lineUserId: userId,
+      inputType: 'postback',
+      queryText: 'action=cal_protein',
+    });
+    await replyMessages(event.replyToken, [buildCalorieProteinCard(lastRecipe)]);
+    return;
+  }
+
+  if (action === 'low_cal_recipes') {
+    const equipment = await getUserEquipment(userId);
+    const recipes = await getLowCalRecipes(350, equipment, 5);
+    await logSearch({
+      lineUserId: userId,
+      inputType: 'postback',
+      queryText: 'action=low_cal_recipes',
+    });
+    if (recipes.length > 0) {
+      await replyMessages(event.replyToken, [
+        buildRecipeChoiceMessage('เมนูแคลต่ำ (< 350 kcal)', recipes),
+      ]);
+      return;
+    }
+    await handleRandomChallenge(event.replyToken, userId);
+    return;
+  }
+
+  if (action === 'high_protein_recipes') {
+    const equipment = await getUserEquipment(userId);
+    const recipes = await getHighProteinRecipes(equipment, 5);
+    await logSearch({
+      lineUserId: userId,
+      inputType: 'postback',
+      queryText: 'action=high_protein_recipes',
+    });
+    if (recipes.length > 0) {
+      await replyMessages(event.replyToken, [
+        buildRecipeChoiceMessage('เมนูโปรตีนสูงทำง่าย', recipes),
+      ]);
+      return;
+    }
+    await handleRandomChallenge(event.replyToken, userId);
+    return;
+  }
+
+  // Rich Menu v3: ปุ่ม "เมนูง่ายๆ ท็อป 10"
+  if (action === 'top_10_easy') {
+    const equipment = await getUserEquipment(userId);
+    const topRecipes = await getTopEasyRecipes(equipment, 10);
+    await logSearch({
+      lineUserId: userId,
+      inputType: 'postback',
+      queryText: 'action=top_10_easy',
+    });
+    if (topRecipes.length > 0) {
+      await replyMessages(event.replyToken, [buildTop10EasyCarousel(topRecipes)]);
+      return;
+    }
+    await handleRandomChallenge(event.replyToken, userId);
     return;
   }
 

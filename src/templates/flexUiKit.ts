@@ -1,5 +1,10 @@
 import { messagingApi } from '@line/bot-sdk';
-import { AffiliateItem, EQUIPMENT_OPTIONS, EquipmentKey } from '../types/recipe';
+import {
+  AffiliateItem,
+  EQUIPMENT_OPTIONS,
+  EquipmentKey,
+  RecipeRecord,
+} from '../types/recipe';
 
 export function buildOnboardingCarousel(): messagingApi.FlexMessage {
   const carousel: messagingApi.FlexCarousel = {
@@ -795,6 +800,300 @@ export function buildDormGearCard(
     type: 'flex',
     altText: '🏠 แนะนำอุปกรณ์เด็กหอคู่ใจ และตั้งค่าเตาที่มีในห้อง',
     contents: bubble,
+  };
+}
+
+export function buildCalorieProteinCard(
+  lastRecipe?: RecipeRecord | null
+): messagingApi.FlexMessage {
+  const sampleRows: Array<{ name: string; kcal: string; protein: string }> = [
+    { name: '🥚 ไข่ตุ๋นกุ้งนึ่งมะนาว', kcal: '~180 kcal', protein: 'โปรตีน ~20g' },
+    { name: '🦑 ยำแซ่บหมึกกระดอง', kcal: '~180 kcal', protein: 'โปรตีน ~22g' },
+    { name: '🌶 กะเพราหมูสับ (สูตรแห้ง)', kcal: '~350 kcal', protein: 'โปรตีน ~25g' },
+    { name: '🍲 สุกี้แห้งกุ้งทำง่าย', kcal: '~380 kcal', protein: 'โปรตีน ~24g' },
+    { name: '🥩 หมูนุ่มผัดกระเทียม', kcal: '~420 kcal', protein: 'โปรตีน ~28g' },
+    { name: '🍳 หมูกระเทียมไข่ขยี้', kcal: '~480 kcal', protein: 'โปรตีน ~32g' },
+  ];
+
+  const bodyContents: messagingApi.FlexComponent[] = [];
+
+  if (lastRecipe && lastRecipe.estimated_calories_per_serving) {
+    bodyContents.push({
+      type: 'box',
+      layout: 'vertical',
+      backgroundColor: '#FEF3C7',
+      cornerRadius: '10px',
+      paddingAll: '10px',
+      contents: [
+        {
+          type: 'text',
+          text: `📌 เมนูล่าสุดของคุณ: ${lastRecipe.title}`,
+          size: 'xs',
+          weight: 'bold',
+          color: '#92400E',
+          wrap: true,
+        },
+        {
+          type: 'text',
+          text: `พลังงานประมาณ ~${lastRecipe.estimated_calories_per_serving} kcal / 1 จาน`,
+          size: 'xs',
+          color: '#B45309',
+          margin: 'xs',
+        },
+      ],
+    });
+  }
+
+  bodyContents.push({
+    type: 'text',
+    text: 'เทียบแคลอรี่ & โปรตีนเมนูยอดฮิต (ต่อ 1 จาน)',
+    size: 'xs',
+    weight: 'bold',
+    color: '#0F172A',
+    margin: 'sm',
+  });
+
+  for (const row of sampleRows) {
+    bodyContents.push({
+      type: 'box',
+      layout: 'horizontal',
+      spacing: 'sm',
+      contents: [
+        {
+          type: 'text',
+          text: row.name,
+          size: 'xs',
+          color: '#1E293B',
+          wrap: true,
+          flex: 6,
+        },
+        {
+          type: 'text',
+          text: `${row.kcal}\n${row.protein}`,
+          size: 'xxs',
+          color: '#059669',
+          weight: 'bold',
+          align: 'end',
+          wrap: true,
+          flex: 4,
+        },
+      ],
+    });
+    bodyContents.push({ type: 'separator', color: '#F1F5F9' });
+  }
+
+  bodyContents.push({
+    type: 'text',
+    text: '💡 เคล็ดลับคุมแคล: ลดน้ำมันผัด 1 ช้อน = ลดไป ~120 kcal และเลือกอกไก่/กุ้ง/ไข่/ปลาจะได้โปรตีนสูง',
+    size: 'xxs',
+    color: '#64748B',
+    wrap: true,
+    margin: 'sm',
+  });
+
+  const bubble: messagingApi.FlexBubble = {
+    type: 'bubble',
+    size: 'mega',
+    header: {
+      type: 'box',
+      layout: 'vertical',
+      backgroundColor: '#059669',
+      paddingAll: '16px',
+      contents: [
+        {
+          type: 'text',
+          text: '📊 แคล & โปรตีน (ต่อ 1 จาน)',
+          size: 'lg',
+          weight: 'bold',
+          color: '#FFFFFF',
+        },
+        {
+          type: 'text',
+          text: 'เลือกดูเมนูคลีนแคลต่ำ หรือเมนูโปรตีนสูงจากคลังได้เลยครับ',
+          size: 'xs',
+          color: '#D1FAE5',
+          wrap: true,
+          margin: 'xs',
+        },
+      ],
+    },
+    body: {
+      type: 'box',
+      layout: 'vertical',
+      spacing: 'sm',
+      paddingAll: '14px',
+      contents: bodyContents,
+    },
+    footer: {
+      type: 'box',
+      layout: 'vertical',
+      spacing: 'sm',
+      paddingAll: '12px',
+      contents: [
+        {
+          type: 'button',
+          style: 'primary',
+          color: '#059669',
+          height: 'sm',
+          action: {
+            type: 'postback',
+            label: '🥗 ดูเมนูแคลต่ำ (< 350 kcal)',
+            data: 'action=low_cal_recipes',
+            displayText: 'ขอเมนูแคลต่ำไม่เกิน 350 kcal',
+          },
+        },
+        {
+          type: 'button',
+          style: 'primary',
+          color: '#DF5200',
+          height: 'sm',
+          action: {
+            type: 'postback',
+            label: '💪 ดูเมนูโปรตีนสูงทำง่าย',
+            data: 'action=high_protein_recipes',
+            displayText: 'ขอเมนูโปรตีนสูงทำง่าย',
+          },
+        },
+      ],
+    },
+  };
+
+  return {
+    type: 'flex',
+    altText: '📊 ตารางแคลอรี่และโปรตีน พร้อมคัดเมนูแคลต่ำและโปรตีนสูง',
+    contents: bubble,
+  };
+}
+
+export function buildTop10EasyCarousel(
+  recipes: RecipeRecord[]
+): messagingApi.FlexMessage {
+  const firstHalf = recipes.slice(0, 5);
+  const secondHalf = recipes.slice(5, 10);
+
+  const buildPageBubble = (
+    pageRecipes: RecipeRecord[],
+    startRank: number,
+    pageLabel: string
+  ): messagingApi.FlexBubble => {
+    const rows: messagingApi.FlexComponent[] = pageRecipes.map((recipe, idx) => {
+      const rank = startRank + idx;
+      const kcalPart =
+        recipe.estimated_calories_per_serving && recipe.estimated_calories_per_serving > 0
+          ? ` • 🔥 ~${recipe.estimated_calories_per_serving} kcal`
+          : '';
+      const ingCount = Array.isArray(recipe.ingredients)
+        ? ` • 🧂 ${recipe.ingredients.length} อย่าง`
+        : '';
+
+      return {
+        type: 'box',
+        layout: 'vertical',
+        backgroundColor: '#FFF8F3',
+        cornerRadius: '10px',
+        paddingAll: '10px',
+        spacing: 'xs',
+        contents: [
+          {
+            type: 'text',
+            text: `${rank}. ${recipe.title}`,
+            size: 'sm',
+            weight: 'bold',
+            color: '#1E293B',
+            wrap: true,
+          },
+          {
+            type: 'text',
+            text: `⏱ ${recipe.prep_time_min} นาที${kcalPart}${ingCount}`,
+            size: 'xxs',
+            color: '#64748B',
+            wrap: true,
+          },
+          {
+            type: 'button',
+            style: 'primary',
+            color: '#DF5200',
+            height: 'sm',
+            margin: 'xs',
+            action: {
+              type: 'postback',
+              label: 'ดูสูตรนี้',
+              data: `action=select&recipeId=${recipe.id}`,
+              displayText: `ดูสูตร ${recipe.title}`,
+            },
+          },
+        ],
+      };
+    });
+
+    return {
+      type: 'bubble',
+      size: 'mega',
+      header: {
+        type: 'box',
+        layout: 'vertical',
+        backgroundColor: '#92400E',
+        paddingAll: '16px',
+        contents: [
+          {
+            type: 'text',
+            text: `🏆 เมนูง่ายๆ ท็อป 10 (${pageLabel})`,
+            size: 'md',
+            weight: 'bold',
+            color: '#FFFFFF',
+          },
+          {
+            type: 'text',
+            text: 'วัตถุดิบน้อย ทำไว มือใหม่ทำตามได้แน่นอน',
+            size: 'xs',
+            color: '#FEF3C7',
+            margin: 'xs',
+          },
+        ],
+      },
+      body: {
+        type: 'box',
+        layout: 'vertical',
+        spacing: 'sm',
+        paddingAll: '12px',
+        contents: rows,
+      },
+      footer: {
+        type: 'box',
+        layout: 'vertical',
+        paddingAll: '10px',
+        contents: [
+          {
+            type: 'text',
+            text:
+              startRank === 1 && secondHalf.length > 0
+                ? 'เลื่อนขวาเพื่อดูอันดับ 6–10 →'
+                : 'แตะ "ดูสูตรนี้" เพื่อเปิดวิธีทำพร้อมรูปตวงช้อนได้เลย!',
+            size: 'xs',
+            color: '#64748B',
+            align: 'center',
+            wrap: true,
+          },
+        ],
+      },
+    };
+  };
+
+  const bubbles: messagingApi.FlexBubble[] = [];
+  if (firstHalf.length > 0) {
+    bubbles.push(buildPageBubble(firstHalf, 1, 'อันดับ 1–5'));
+  }
+  if (secondHalf.length > 0) {
+    bubbles.push(buildPageBubble(secondHalf, 6, 'อันดับ 6–10'));
+  }
+
+  return {
+    type: 'flex',
+    altText: '🏆 เมนูง่ายๆ ท็อป 10 ยอดฮิต — แตะเลือกดูสูตรได้เลยครับ',
+    contents: {
+      type: 'carousel',
+      contents: bubbles,
+    },
   };
 }
 

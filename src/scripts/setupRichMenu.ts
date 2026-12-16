@@ -3,13 +3,14 @@ import path from 'path';
 import { messagingApi } from '@line/bot-sdk';
 import { lineBlobClient, lineClient } from '../services/line.service';
 
+// Rich Menu v3 (รวมอัปเดตทั้ง v2 "แคล & โปรตีน" และ v3 "เมนูง่ายๆ ท็อป 10")
 const RICH_MENU_SPEC: messagingApi.RichMenuRequest = {
   size: {
     width: 2500,
     height: 1686,
   },
   selected: true,
-  name: 'ChefKub Main Rich Menu v1',
+  name: 'ChefKub Main Rich Menu v3',
   chatBarText: 'เมนูเชฟครับ 🍳',
   areas: [
     {
@@ -28,8 +29,8 @@ const RICH_MENU_SPEC: messagingApi.RichMenuRequest = {
       bounds: { x: 1268, y: 550, width: 576, height: 470 },
       action: {
         type: 'postback',
-        data: 'action=quick_10min',
-        displayText: 'ขอเมนู 10 นาที',
+        data: 'action=cal_protein',
+        displayText: 'ดูแคล & โปรตีน',
       },
     },
     {
@@ -52,8 +53,8 @@ const RICH_MENU_SPEC: messagingApi.RichMenuRequest = {
       bounds: { x: 654, y: 1058, width: 576, height: 442 },
       action: {
         type: 'postback',
-        data: 'action=budget_50',
-        displayText: 'ขอเมนูประหยัดงบ 50฿',
+        data: 'action=top_10_easy',
+        displayText: 'ดูเมนูง่ายๆ ท็อป 10',
       },
     },
     {
@@ -76,14 +77,9 @@ const RICH_MENU_SPEC: messagingApi.RichMenuRequest = {
 };
 
 async function main(): Promise<void> {
-  const imageArg = process.argv[2];
-  if (!imageArg) {
-    throw new Error(
-      'Please provide the Rich Menu image path (2500x1686 PNG/JPEG), e.g.: npm run richmenu path/to/chefkub_rich_menu.png'
-    );
-  }
-
+  const imageArg = process.argv[2] || 'assets/richmenu_v3/chefkub_rich_menu.png';
   const imagePath = path.resolve(process.cwd(), imageArg);
+
   if (!fs.existsSync(imagePath)) {
     throw new Error(`Rich Menu image file not found: ${imagePath}`);
   }
@@ -91,11 +87,11 @@ async function main(): Promise<void> {
   const ext = path.extname(imagePath).toLowerCase();
   const mimeType = ext === '.jpg' || ext === '.jpeg' ? 'image/jpeg' : 'image/png';
 
-  console.log('1. Creating Rich Menu on LINE...');
+  console.log('1. Creating Rich Menu v3 on LINE...');
   const created = await lineClient.createRichMenu(RICH_MENU_SPEC);
   console.log('   Created richMenuId:', created.richMenuId);
 
-  console.log('2. Uploading Rich Menu image...');
+  console.log('2. Uploading Rich Menu image:', imagePath);
   const buffer = fs.readFileSync(imagePath);
   const blob = new Blob([buffer], { type: mimeType });
   await lineBlobClient.setRichMenuImage(created.richMenuId, blob);
@@ -103,7 +99,7 @@ async function main(): Promise<void> {
 
   console.log('3. Setting as default Rich Menu for all users...');
   await lineClient.setDefaultRichMenu(created.richMenuId);
-  console.log('Done! ChefKub Rich Menu is now live for all LINE OA users.');
+  console.log('Done! ChefKub Rich Menu v3 is now live for all LINE OA users.');
 }
 
 main().catch((err) => {

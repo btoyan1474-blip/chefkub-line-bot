@@ -681,6 +681,90 @@ export async function getQuickRecipes(
   return pool.slice(0, limit);
 }
 
+export async function getLowCalRecipes(
+  maxCalories = 350,
+  equipment: EquipmentKey[] = [],
+  limit = 5
+): Promise<RecipeRecord[]> {
+  const { data, error } = await supabase
+    .from('recipes')
+    .select('*')
+    .not('estimated_calories_per_serving', 'is', null)
+    .lte('estimated_calories_per_serving', maxCalories)
+    .order('estimated_calories_per_serving', { ascending: true })
+    .limit(60);
+
+  if (error || !data) return [];
+
+  const all = data as RecipeRecord[];
+  const filtered = all.filter((r) => matchesUserEquipment(r, equipment));
+  const pool = filtered.length > 0 ? filtered : all;
+  return pool.slice(0, limit);
+}
+
+export async function getHighProteinRecipes(
+  equipment: EquipmentKey[] = [],
+  limit = 5
+): Promise<RecipeRecord[]> {
+  const { data, error } = await supabase
+    .from('recipes')
+    .select('*')
+    .order('search_count', { ascending: false })
+    .limit(150);
+
+  if (error || !data) return [];
+
+  const proteinKeywords = /(อกไก่|สันใน|กุ้ง|ปลา|ไข่ตุ๋น|ไข่ต้ม|ไข่ข้น|เนื้อ|หมูสับ|ไก่ต้ม|ไก่นึ่ง)/;
+  const all = (data as RecipeRecord[]).filter((r) => {
+    const text = `${r.title} ${(r.tags || []).join(' ')}`;
+    return proteinKeywords.test(text);
+  });
+
+  const filtered = all.filter((r) => matchesUserEquipment(r, equipment));
+  const pool = filtered.length > 0 ? filtered : all;
+  // Sort by lower calories first among high-protein dishes for better protein/cal ratio
+  pool.sort(
+    (a, b) =>
+      (a.estimated_calories_per_serving ?? 450) -
+      (b.estimated_calories_per_serving ?? 450)
+  );
+  return pool.slice(0, limit);
+}
+
+export async function getTopEasyRecipes(
+  equipment: EquipmentKey[] = [],
+  limit = 10
+): Promise<RecipeRecord[]> {
+  const { data, error } = await supabase
+    .from('recipes')
+    .select('*')
+    .order('search_count', { ascending: false })
+    .limit(200);
+
+  if (error || !data) return [];
+
+  const all = data as RecipeRecord[];
+  const filtered = all.filter((r) => matchesUserEquipment(r, equipment));
+  const pool = filtered.length > 0 ? filtered : all;
+
+  // Score for "เมนูง่ายๆ ยอดฮิต": prefer seed, fewer ingredients, faster prep time, higher search_count
+  const scored = pool.map((recipe) => {
+    const ingCount = Array.isArray(recipe.ingredients) ? recipe.ingredients.length : 10;
+    const prep = recipe.prep_time_min || 20;
+    const seedBonus = recipe.source_type === 'seed' ? 15 : 0;
+    const ytBonus = recipe.source_url ? 8 : 0;
+    const searchBonus = Math.min(20, (recipe.search_count || 1) * 2);
+    const simplicityScore = Math.max(0, 14 - ingCount) * 3 + Math.max(0, 25 - prep);
+    return {
+      recipe,
+      score: seedBonus + ytBonus + searchBonus + simplicityScore,
+    };
+  });
+
+  scored.sort((a, b) => b.score - a.score);
+  return scored.slice(0, limit).map((s) => s.recipe);
+}
+
 const lastViewedRecipeCache = new Map<string, RecipeRecord>();
 
 export function rememberLastViewedRecipe(
