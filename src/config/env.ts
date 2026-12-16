@@ -18,6 +18,7 @@ export const env = {
   LINE_CHANNEL_SECRET: requireEnv('LINE_CHANNEL_SECRET'),
   GEMINI_API_KEY: requireEnv('GEMINI_API_KEY'),
   GEMINI_MODEL: process.env.GEMINI_MODEL?.trim() || 'gemini-3.5-flash-lite',
+  GEMINI_FALLBACK_MODEL: process.env.GEMINI_FALLBACK_MODEL?.trim() || 'gemini-3-flash-preview',
   SUPABASE_URL: supabaseUrl,
   SUPABASE_ANON_KEY: requireEnv('SUPABASE_ANON_KEY'),
   ICON_BASE_URL:

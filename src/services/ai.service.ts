@@ -4,19 +4,43 @@ import { GeneratedRecipe, Ingredient, RecipeRecord } from '../types/recipe';
 
 const ai = new GoogleGenAI({ apiKey: env.GEMINI_API_KEY });
 
-async function generateWithRetry<T>(fn: () => Promise<T>, maxRetries = 2): Promise<T> {
+function withTimeout<T>(promise: Promise<T>, ms: number, label: string): Promise<T> {
+  return Promise.race([
+    promise,
+    new Promise<never>((_, reject) =>
+      setTimeout(() => reject(new Error(`${label} timed out after ${ms}ms`)), ms)
+    ),
+  ]);
+}
+
+async function generateWithRetry<T>(
+  fn: (model: string) => Promise<T>,
+  maxRetries = 1
+): Promise<T> {
+  const models = Array.from(new Set([env.GEMINI_MODEL, env.GEMINI_FALLBACK_MODEL]));
   let lastError: unknown;
-  for (let attempt = 0; attempt <= maxRetries; attempt++) {
-    try {
-      return await fn();
-    } catch (error) {
-      lastError = error;
-      const msg = error instanceof Error ? error.message : String(error);
-      const isTransient = msg.includes('503') || msg.includes('429') || msg.includes('UNAVAILABLE');
-      if (!isTransient || attempt === maxRetries) {
-        throw error;
+
+  for (const model of models) {
+    for (let attempt = 0; attempt <= maxRetries; attempt++) {
+      try {
+        return await withTimeout(fn(model), 25000, `Gemini[${model}]`);
+      } catch (error) {
+        lastError = error;
+        const msg = error instanceof Error ? error.message : String(error);
+        const isTransient =
+          msg.includes('503') ||
+          msg.includes('429') ||
+          msg.includes('UNAVAILABLE') ||
+          msg.includes('RESOURCE_EXHAUSTED') ||
+          msg.includes('timed out') ||
+          msg.includes('404');
+        if (!isTransient) {
+          throw error;
+        }
+        if (attempt < maxRetries) {
+          await new Promise((resolve) => setTimeout(resolve, 1000 * (attempt + 1)));
+        }
       }
-      await new Promise((resolve) => setTimeout(resolve, 1200 * (attempt + 1)));
     }
   }
   throw lastError;
@@ -70,9 +94,9 @@ export async function detectIngredientsFromImage(
   imageBase64: string,
   mimeType: string
 ): Promise<string[]> {
-  const response = await generateWithRetry(() =>
+  const response = await generateWithRetry((model) =>
     ai.models.generateContent({
-      model: env.GEMINI_MODEL,
+      model,
       contents: [
         {
           inlineData: {
@@ -159,9 +183,9 @@ export async function answerCookingQuestion(
       ? `${contextParts.join('\n')}\n\nคำถามจากผู้ใช้: ${question}`
       : `คำถามจากผู้ใช้: ${question}`;
 
-  const response = await generateWithRetry(() =>
+  const response = await generateWithRetry((model) =>
     ai.models.generateContent({
-      model: env.GEMINI_MODEL,
+      model,
       contents: prompt,
       config: {
         systemInstruction: QA_SYSTEM_PROMPT,
@@ -221,9 +245,9 @@ export async function respondChatOrGenerateRecipe(
       ? `${contextParts.join('\n')}\n\nข้อความจากผู้ใช้: "${userText}"`
       : `ข้อความจากผู้ใช้: "${userText}"`;
 
-  const response = await generateWithRetry(() =>
+  const response = await generateWithRetry((model) =>
     ai.models.generateContent({
-      model: env.GEMINI_MODEL,
+      model,
       contents: prompt,
       config: {
         systemInstruction: SMART_ROUTER_SYSTEM_PROMPT,
@@ -383,9 +407,9 @@ export async function generateRecipe(
     ? `ผู้ใช้มีวัตถุดิบดังนี้: ${query}\nช่วยแนะนำและสร้างสูตรอาหารไทยที่อร่อย ทำง่าย และใช้ประโยชน์จากวัตถุดิบเหล่านี้ให้มากที่สุด 1 เมนู${equipmentNote}${excludeNote}`
     : `สร้างสูตรอาหารไทยสำหรับคำขอนี้: ${query}${equipmentNote}${excludeNote}`;
 
-  const response = await generateWithRetry(() =>
+  const response = await generateWithRetry((model) =>
     ai.models.generateContent({
-      model: env.GEMINI_MODEL,
+      model,
       contents: userPrompt,
       config: {
         systemInstruction: RECIPE_SYSTEM_PROMPT,

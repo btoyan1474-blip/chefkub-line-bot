@@ -15,6 +15,8 @@
     "import:yt": "tsx src/scripts/importYtRecipes.ts",
     "import:yt:batch2": "tsx src/scripts/importYtRecipes.ts --mode protein --per-category 5 --flat-limit 800 --exclude-from supabase/recipes_batch_1.json --exclude-from supabase/recipes_seed.json --out supabase/recipes_batch_2.json",
     "import:yt:batch3": "tsx src/scripts/importYtRecipes.ts --mode basic --per-category 5 --flat-limit 1500 --exclude-from supabase/recipes_batch_1.json --exclude-from supabase/recipes_batch_2.json --exclude-from supabase/recipes_seed.json --out supabase/recipes_batch_3.json",
+    "import:yt:batch4": "tsx src/scripts/importYtSearchBatch.ts --upsert",
+    "import:yt:batch5": "tsx src/scripts/importYtVariationsBatch.ts --upsert",
     "import:yt:upsert": "tsx src/scripts/importYtRecipes.ts --upsert-only",
     "typecheck": "tsc --noEmit"
   },
