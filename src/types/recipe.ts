@@ -1,8 +1,18 @@
+export type IconKey =
+  | 'spoon_third'
+  | 'spoon_half'
+  | 'spoon_full'
+  | 'spoon_heaped'
+  | 'hand_palm'
+  | 'hand_fist';
+
 export interface Ingredient {
   name: string;
   amount: number;
   unit: string;
   spoon_key?: string | null;
+  icon_key?: IconKey | null;
+  icon_count?: number | null;
 }
 
 export interface GeneratedRecipe {
@@ -14,6 +24,9 @@ export interface GeneratedRecipe {
   tips: string;
   tags: string[];
   source_url?: string | null;
+  thumbnail_url?: string | null;
+  category?: string | null;
+  estimated_budget_thb?: number | null;
   estimated_calories_per_serving?: number | null;
   equipment_tags?: string[];
 }
@@ -24,6 +37,9 @@ export interface RecipeRecord {
   normalized_title: string;
   source_type: 'seed' | 'ai_cached';
   source_url?: string | null;
+  thumbnail_url?: string | null;
+  category?: string | null;
+  estimated_budget_thb?: number | null;
   prep_time_min: number;
   servings: number;
   estimated_calories_per_serving?: number | null;

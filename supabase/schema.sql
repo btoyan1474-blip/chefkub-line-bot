@@ -24,6 +24,9 @@ CREATE TABLE IF NOT EXISTS recipes (
   tips TEXT,
   tags JSONB DEFAULT '[]'::jsonb, -- ["กระทะ", "ผัด", "ซอสกะเพรา"]
   source_url TEXT,
+  thumbnail_url TEXT,
+  category TEXT,
+  estimated_budget_thb INT,
   estimated_calories_per_serving INT,
   equipment_tags JSONB DEFAULT '[]'::jsonb,
   search_count INT DEFAULT 1,

@@ -11,6 +11,7 @@ interface IconSpec {
 }
 
 const SPOON_KEY_ICON_FILES: Record<string, IconSpec> = {
+  // Legacy spoon_key aliases
   '1_full': {
     file: 'spoon_full.png',
     aspectRatio: '3:1',
@@ -30,6 +31,31 @@ const SPOON_KEY_ICON_FILES: Record<string, IconSpec> = {
     label: '🥄 ตวง 1/3 ช้อน (ปลายช้อน)',
   },
   '1_heap': {
+    file: 'spoon_heaped.png',
+    aspectRatio: '3:1',
+    size: 'xs',
+    label: '🥄 ตวงช้อนกินข้าวพูน',
+  },
+  // Direct icon_key names
+  spoon_full: {
+    file: 'spoon_full.png',
+    aspectRatio: '3:1',
+    size: 'xs',
+    label: '🥄 ตวงเต็มช้อนกินข้าว',
+  },
+  spoon_half: {
+    file: 'spoon_half.png',
+    aspectRatio: '3:1',
+    size: 'xs',
+    label: '🥄 ตวงครึ่งช้อนกินข้าว',
+  },
+  spoon_third: {
+    file: 'spoon_third.png',
+    aspectRatio: '3:1',
+    size: 'xs',
+    label: '🥄 ตวง 1/3 ช้อน (ปลายช้อน)',
+  },
+  spoon_heaped: {
     file: 'spoon_heaped.png',
     aspectRatio: '3:1',
     size: 'xs',
@@ -65,6 +91,10 @@ function isValidHttpsUrl(url: string | null | undefined): url is string {
 }
 
 function inferSpoonKey(item: Ingredient): string | null {
+  if (item.icon_key && SPOON_KEY_ICON_FILES[item.icon_key]) {
+    return item.icon_key;
+  }
+
   if (item.spoon_key && SPOON_KEY_ICON_FILES[item.spoon_key]) {
     // Re-evaluate spoon icon if amount was scaled down to a fraction (e.g. 1 -> 0.5)
     if (
@@ -148,12 +178,21 @@ function buildSpoonVisualRow(
     const isRepeatable =
       resolvedKey === '1_full' ||
       resolvedKey === '1_heap' ||
+      resolvedKey === 'spoon_full' ||
+      resolvedKey === 'spoon_heaped' ||
       resolvedKey === 'hand_palm' ||
       resolvedKey === 'hand_fist';
 
-    const iconCount = isRepeatable
-      ? Math.max(1, Math.min(4, Math.round(item.amount >= 50 ? item.amount / 150 : item.amount)))
-      : 1;
+    const explicitCount =
+      typeof item.icon_count === 'number' && Number.isFinite(item.icon_count) && item.icon_count > 0
+        ? Math.max(1, Math.min(4, Math.round(item.icon_count)))
+        : null;
+
+    const iconCount =
+      explicitCount ??
+      (isRepeatable
+        ? Math.max(1, Math.min(4, Math.round(item.amount >= 50 ? item.amount / 150 : item.amount)))
+        : 1);
 
     const icons: messagingApi.FlexComponent[] = Array.from(
       { length: iconCount },
