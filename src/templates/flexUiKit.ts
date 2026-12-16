@@ -803,165 +803,511 @@ export function buildDormGearCard(
   };
 }
 
-export function buildCalorieProteinCard(
-  lastRecipe?: RecipeRecord | null
-): messagingApi.FlexMessage {
-  const sampleRows: Array<{ name: string; kcal: string; protein: string }> = [
-    { name: '🥚 ไข่ตุ๋นกุ้งนึ่งมะนาว', kcal: '~180 kcal', protein: 'โปรตีน ~20g' },
-    { name: '🦑 ยำแซ่บหมึกกระดอง', kcal: '~180 kcal', protein: 'โปรตีน ~22g' },
-    { name: '🌶 กะเพราหมูสับ (สูตรแห้ง)', kcal: '~350 kcal', protein: 'โปรตีน ~25g' },
-    { name: '🍲 สุกี้แห้งกุ้งทำง่าย', kcal: '~380 kcal', protein: 'โปรตีน ~24g' },
-    { name: '🥩 หมูนุ่มผัดกระเทียม', kcal: '~420 kcal', protein: 'โปรตีน ~28g' },
-    { name: '🍳 หมูกระเทียมไข่ขยี้', kcal: '~480 kcal', protein: 'โปรตีน ~32g' },
-  ];
-
-  const bodyContents: messagingApi.FlexComponent[] = [];
-
-  if (lastRecipe && lastRecipe.estimated_calories_per_serving) {
-    bodyContents.push({
-      type: 'box',
-      layout: 'vertical',
-      backgroundColor: '#FEF3C7',
-      cornerRadius: '10px',
-      paddingAll: '10px',
-      contents: [
-        {
-          type: 'text',
-          text: `📌 เมนูล่าสุดของคุณ: ${lastRecipe.title}`,
-          size: 'xs',
-          weight: 'bold',
-          color: '#92400E',
-          wrap: true,
-        },
-        {
-          type: 'text',
-          text: `พลังงานประมาณ ~${lastRecipe.estimated_calories_per_serving} kcal / 1 จาน`,
-          size: 'xs',
-          color: '#B45309',
-          margin: 'xs',
-        },
-      ],
-    });
-  }
-
-  bodyContents.push({
-    type: 'text',
-    text: 'เทียบแคลอรี่ & โปรตีนเมนูยอดฮิต (ต่อ 1 จาน)',
-    size: 'xs',
-    weight: 'bold',
-    color: '#0F172A',
-    margin: 'sm',
-  });
-
-  for (const row of sampleRows) {
-    bodyContents.push({
-      type: 'box',
-      layout: 'horizontal',
-      spacing: 'sm',
-      contents: [
-        {
-          type: 'text',
-          text: row.name,
-          size: 'xs',
-          color: '#1E293B',
-          wrap: true,
-          flex: 6,
-        },
-        {
-          type: 'text',
-          text: `${row.kcal}\n${row.protein}`,
-          size: 'xxs',
-          color: '#059669',
-          weight: 'bold',
-          align: 'end',
-          wrap: true,
-          flex: 4,
-        },
-      ],
-    });
-    bodyContents.push({ type: 'separator', color: '#F1F5F9' });
-  }
-
-  bodyContents.push({
-    type: 'text',
-    text: '💡 เคล็ดลับคุมแคล: ลดน้ำมันผัด 1 ช้อน = ลดไป ~120 kcal และเลือกอกไก่/กุ้ง/ไข่/ปลาจะได้โปรตีนสูง',
-    size: 'xxs',
-    color: '#64748B',
-    wrap: true,
-    margin: 'sm',
-  });
-
-  const bubble: messagingApi.FlexBubble = {
-    type: 'bubble',
-    size: 'mega',
-    header: {
-      type: 'box',
-      layout: 'vertical',
-      backgroundColor: '#059669',
-      paddingAll: '16px',
-      contents: [
-        {
-          type: 'text',
-          text: '📊 แคล & โปรตีน (ต่อ 1 จาน)',
-          size: 'lg',
-          weight: 'bold',
-          color: '#FFFFFF',
-        },
-        {
-          type: 'text',
-          text: 'เลือกดูเมนูคลีนแคลต่ำ หรือเมนูโปรตีนสูงจากคลังได้เลยครับ',
-          size: 'xs',
-          color: '#D1FAE5',
-          wrap: true,
-          margin: 'xs',
-        },
-      ],
-    },
-    body: {
-      type: 'box',
-      layout: 'vertical',
-      spacing: 'sm',
-      paddingAll: '14px',
-      contents: bodyContents,
-    },
-    footer: {
-      type: 'box',
-      layout: 'vertical',
-      spacing: 'sm',
-      paddingAll: '12px',
-      contents: [
-        {
-          type: 'button',
-          style: 'primary',
-          color: '#059669',
-          height: 'sm',
-          action: {
-            type: 'postback',
-            label: '🥗 ดูเมนูแคลต่ำ (< 350 kcal)',
-            data: 'action=low_cal_recipes',
-            displayText: 'ขอเมนูแคลต่ำไม่เกิน 350 kcal',
-          },
-        },
-        {
-          type: 'button',
-          style: 'primary',
-          color: '#DF5200',
-          height: 'sm',
-          action: {
-            type: 'postback',
-            label: '💪 ดูเมนูโปรตีนสูงทำง่าย',
-            data: 'action=high_protein_recipes',
-            displayText: 'ขอเมนูโปรตีนสูงทำง่าย',
-          },
-        },
-      ],
-    },
-  };
-
+export function buildCalorieProteinCard(): messagingApi.FlexMessage {
   return {
     type: 'flex',
-    altText: '📊 ตารางแคลอรี่และโปรตีน พร้อมคัดเมนูแคลต่ำและโปรตีนสูง',
-    contents: bubble,
+    altText: 'ตารางแคล & โปรตีน — เชฟครับ',
+    contents: {
+      type: 'carousel',
+      contents: [
+        {
+          type: 'bubble',
+          size: 'mega',
+          header: {
+            type: 'box',
+            layout: 'vertical',
+            backgroundColor: '#D97706',
+            paddingAll: '16px',
+            contents: [
+              {
+                type: 'text',
+                text: 'การ์ด 1/3 • โปรตีนหลัก',
+                size: 'xs',
+                color: '#FEF3C7',
+                weight: 'bold',
+              },
+              {
+                type: 'text',
+                text: 'เนื้อสัตว์ & ไข่ (ชั่งดิบ)',
+                size: 'lg',
+                color: '#FFFFFF',
+                weight: 'bold',
+                margin: 'xs',
+              },
+            ],
+          },
+          body: {
+            type: 'box',
+            layout: 'vertical',
+            spacing: 'md',
+            paddingAll: '16px',
+            contents: [
+              {
+                type: 'box',
+                layout: 'vertical',
+                backgroundColor: '#FFFBEB',
+                cornerRadius: '10px',
+                paddingAll: '10px',
+                contents: [
+                  {
+                    type: 'text',
+                    text: 'อกไก่ดิบ 100 ก. (~ 1 ฝ่ามือ)',
+                    weight: 'bold',
+                    size: 'sm',
+                    color: '#1F2937',
+                  },
+                  {
+                    type: 'text',
+                    text: '110–120 kcal  |  โปรตีน 22–23 ก.',
+                    size: 'xs',
+                    color: '#B45309',
+                    weight: 'bold',
+                    margin: 'xs',
+                  },
+                  {
+                    type: 'text',
+                    text: '*ถ้าต้ม/ย่างสุก 100 ก. ~ 165 kcal / โปรตีน 31 ก.',
+                    size: 'xxs',
+                    color: '#6B7280',
+                    margin: 'xs',
+                    wrap: true,
+                  },
+                ],
+              },
+              {
+                type: 'box',
+                layout: 'vertical',
+                backgroundColor: '#F9FAFB',
+                cornerRadius: '10px',
+                paddingAll: '10px',
+                contents: [
+                  {
+                    type: 'text',
+                    text: 'หมูสันในดิบ 100 ก. (~ 1 ฝ่ามือ)',
+                    weight: 'bold',
+                    size: 'sm',
+                    color: '#1F2937',
+                  },
+                  {
+                    type: 'text',
+                    text: '120–125 kcal  |  โปรตีน ~21 ก.',
+                    size: 'xs',
+                    color: '#374151',
+                    margin: 'xs',
+                  },
+                ],
+              },
+              {
+                type: 'box',
+                layout: 'vertical',
+                backgroundColor: '#FEF2F2',
+                cornerRadius: '10px',
+                paddingAll: '10px',
+                contents: [
+                  {
+                    type: 'text',
+                    text: 'หมูสามชั้นดิบ 100 ก. (~ 1 ฝ่ามือ)',
+                    weight: 'bold',
+                    size: 'sm',
+                    color: '#1F2937',
+                  },
+                  {
+                    type: 'text',
+                    text: '~518 kcal  |  โปรตีน ~9 ก.  |  ไขมัน ~53 ก.',
+                    size: 'xs',
+                    color: '#DC2626',
+                    weight: 'bold',
+                    margin: 'xs',
+                  },
+                ],
+              },
+              {
+                type: 'box',
+                layout: 'vertical',
+                backgroundColor: '#F9FAFB',
+                cornerRadius: '10px',
+                paddingAll: '10px',
+                contents: [
+                  {
+                    type: 'text',
+                    text: 'ไข่ไก่ 1 ฟอง (สุก)',
+                    weight: 'bold',
+                    size: 'sm',
+                    color: '#1F2937',
+                  },
+                  {
+                    type: 'text',
+                    text: '~72 kcal  |  โปรตีน ~6.3 ก.',
+                    size: 'xs',
+                    color: '#374151',
+                    margin: 'xs',
+                  },
+                ],
+              },
+              {
+                type: 'box',
+                layout: 'vertical',
+                backgroundColor: '#F9FAFB',
+                cornerRadius: '10px',
+                paddingAll: '10px',
+                contents: [
+                  {
+                    type: 'text',
+                    text: 'เต้าหู้ไข่ 1 หลอด (120 ก.)',
+                    weight: 'bold',
+                    size: 'sm',
+                    color: '#1F2937',
+                  },
+                  {
+                    type: 'text',
+                    text: '~60–70 kcal  |  โปรตีน ~13 ก.',
+                    size: 'xs',
+                    color: '#374151',
+                    margin: 'xs',
+                  },
+                ],
+              },
+            ],
+          },
+          footer: {
+            type: 'box',
+            layout: 'vertical',
+            paddingAll: '12px',
+            contents: [
+              {
+                type: 'button',
+                style: 'primary',
+                color: '#EA580C',
+                height: 'sm',
+                action: {
+                  type: 'message',
+                  label: 'ดูวิธีเทียบ 1 ฝ่ามือ / ช้อน',
+                  text: 'วิธีตวงช้อน',
+                },
+              },
+            ],
+          },
+        },
+        {
+          type: 'bubble',
+          size: 'mega',
+          header: {
+            type: 'box',
+            layout: 'vertical',
+            backgroundColor: '#059669',
+            paddingAll: '16px',
+            contents: [
+              {
+                type: 'text',
+                text: 'การ์ด 2/3 • แป้ง & เส้น',
+                size: 'xs',
+                color: '#D1FAE5',
+                weight: 'bold',
+              },
+              {
+                type: 'text',
+                text: 'ข้าว & เส้น (พลังงานหลัก)',
+                size: 'lg',
+                color: '#FFFFFF',
+                weight: 'bold',
+                margin: 'xs',
+              },
+            ],
+          },
+          body: {
+            type: 'box',
+            layout: 'vertical',
+            spacing: 'md',
+            paddingAll: '16px',
+            contents: [
+              {
+                type: 'box',
+                layout: 'vertical',
+                backgroundColor: '#ECFDF5',
+                cornerRadius: '10px',
+                paddingAll: '10px',
+                contents: [
+                  {
+                    type: 'text',
+                    text: 'ข้าวสวย 100 ก. (~ 1 ทัพพีพูน)',
+                    weight: 'bold',
+                    size: 'sm',
+                    color: '#1F2937',
+                  },
+                  {
+                    type: 'text',
+                    text: '130 kcal  |  คาร์บ 28 ก.  |  โปรตีน 2.7 ก.',
+                    size: 'xs',
+                    color: '#047857',
+                    weight: 'bold',
+                    margin: 'xs',
+                  },
+                ],
+              },
+              {
+                type: 'box',
+                layout: 'vertical',
+                backgroundColor: '#F9FAFB',
+                cornerRadius: '10px',
+                paddingAll: '10px',
+                contents: [
+                  {
+                    type: 'text',
+                    text: 'ข้าวเหนียวนึ่ง 100 ก. (~ 1 กำมือ)',
+                    weight: 'bold',
+                    size: 'sm',
+                    color: '#1F2937',
+                  },
+                  {
+                    type: 'text',
+                    text: '97 kcal  |  คาร์บ 21 ก.  |  โปรตีน 2 ก.',
+                    size: 'xs',
+                    color: '#374151',
+                    margin: 'xs',
+                  },
+                ],
+              },
+              {
+                type: 'box',
+                layout: 'vertical',
+                backgroundColor: '#F9FAFB',
+                cornerRadius: '10px',
+                paddingAll: '10px',
+                contents: [
+                  {
+                    type: 'text',
+                    text: 'วุ้นเส้นลวกสุก 100 ก. (~ 2 กำมือ)',
+                    weight: 'bold',
+                    size: 'sm',
+                    color: '#1F2937',
+                  },
+                  {
+                    type: 'text',
+                    text: '84 kcal  |  คาร์บ 20.7 ก.  |  โปรตีน 0 ก.',
+                    size: 'xs',
+                    color: '#374151',
+                    margin: 'xs',
+                  },
+                  {
+                    type: 'text',
+                    text: '*ระวัง! วุ้นเส้นแห้ง 100 ก. = 351 kcal',
+                    size: 'xxs',
+                    color: '#6B7280',
+                    margin: 'xs',
+                    wrap: true,
+                  },
+                ],
+              },
+              {
+                type: 'box',
+                layout: 'vertical',
+                backgroundColor: '#FEF2F2',
+                cornerRadius: '10px',
+                paddingAll: '10px',
+                contents: [
+                  {
+                    type: 'text',
+                    text: 'มาม่า / บะหมี่กึ่งฯ 1 ซอง (60 ก.)',
+                    weight: 'bold',
+                    size: 'sm',
+                    color: '#1F2937',
+                  },
+                  {
+                    type: 'text',
+                    text: '270 kcal  |  คาร์บ 35 ก.  |  โปรตีน 7 ก.',
+                    size: 'xs',
+                    color: '#DC2626',
+                    weight: 'bold',
+                    margin: 'xs',
+                  },
+                  {
+                    type: 'text',
+                    text: 'โซเดียม ~1,640 มก. (เกินครึ่งของทั้งวัน)',
+                    size: 'xxs',
+                    color: '#B91C1C',
+                    margin: 'xs',
+                    wrap: true,
+                  },
+                ],
+              },
+            ],
+          },
+          footer: {
+            type: 'box',
+            layout: 'vertical',
+            paddingAll: '12px',
+            contents: [
+              {
+                type: 'button',
+                style: 'primary',
+                color: '#059669',
+                height: 'sm',
+                action: {
+                  type: 'message',
+                  label: 'สุ่มเมนูไม่ใส่ข้าว / เส้น',
+                  text: 'สุ่มเมนูไม่ใส่ข้าวไม่ใส่เส้น',
+                },
+              },
+            ],
+          },
+        },
+        {
+          type: 'bubble',
+          size: 'mega',
+          header: {
+            type: 'box',
+            layout: 'vertical',
+            backgroundColor: '#DC2626',
+            paddingAll: '16px',
+            contents: [
+              {
+                type: 'text',
+                text: 'การ์ด 3/3 • ตัวแสบซ่อนแคล',
+                size: 'xs',
+                color: '#FEE2E2',
+                weight: 'bold',
+              },
+              {
+                type: 'text',
+                text: 'น้ำมัน & เครื่องปรุง (ช้อนกินข้าว)',
+                size: 'lg',
+                color: '#FFFFFF',
+                weight: 'bold',
+                margin: 'xs',
+              },
+            ],
+          },
+          body: {
+            type: 'box',
+            layout: 'vertical',
+            spacing: 'md',
+            paddingAll: '16px',
+            contents: [
+              {
+                type: 'box',
+                layout: 'vertical',
+                backgroundColor: '#FEF2F2',
+                cornerRadius: '10px',
+                paddingAll: '10px',
+                contents: [
+                  {
+                    type: 'text',
+                    text: 'น้ำมันพืช 1 ช้อนเต็ม (~14 ก.)',
+                    weight: 'bold',
+                    size: 'sm',
+                    color: '#1F2937',
+                  },
+                  {
+                    type: 'text',
+                    text: '120 kcal  |  ไขมัน 14 ก. (เกือบเท่าข้าว 1 ทัพพี!)',
+                    size: 'xs',
+                    color: '#DC2626',
+                    weight: 'bold',
+                    margin: 'xs',
+                  },
+                ],
+              },
+              {
+                type: 'box',
+                layout: 'vertical',
+                backgroundColor: '#F9FAFB',
+                cornerRadius: '10px',
+                paddingAll: '10px',
+                contents: [
+                  {
+                    type: 'text',
+                    text: 'น้ำตาลทราย 1/3 ช้อน (~5 ก.)',
+                    weight: 'bold',
+                    size: 'sm',
+                    color: '#1F2937',
+                  },
+                  {
+                    type: 'text',
+                    text: '~19–20 kcal  |  คาร์บ 5 ก.',
+                    size: 'xs',
+                    color: '#374151',
+                    margin: 'xs',
+                  },
+                ],
+              },
+              {
+                type: 'box',
+                layout: 'vertical',
+                backgroundColor: '#F9FAFB',
+                cornerRadius: '10px',
+                paddingAll: '10px',
+                contents: [
+                  {
+                    type: 'text',
+                    text: 'ซอสหอยนางรม 1 ช้อนเต็ม (~15–18 ก.)',
+                    weight: 'bold',
+                    size: 'sm',
+                    color: '#1F2937',
+                  },
+                  {
+                    type: 'text',
+                    text: '~8–9 kcal  |  โซเดียม ~410–492 มก.',
+                    size: 'xs',
+                    color: '#374151',
+                    margin: 'xs',
+                  },
+                ],
+              },
+              {
+                type: 'box',
+                layout: 'vertical',
+                backgroundColor: '#FFFBEB',
+                cornerRadius: '10px',
+                paddingAll: '10px',
+                contents: [
+                  {
+                    type: 'text',
+                    text: 'น้ำปลา 1 ช้อนเต็ม (~15–18 ก.)',
+                    weight: 'bold',
+                    size: 'sm',
+                    color: '#1F2937',
+                  },
+                  {
+                    type: 'text',
+                    text: '~5–6 kcal  |  โซเดียม ~1,178 มก.',
+                    size: 'xs',
+                    color: '#B45309',
+                    weight: 'bold',
+                    margin: 'xs',
+                  },
+                  {
+                    type: 'text',
+                    text: '*ค่าทั้งหมดเป็นค่าประมาณมาตรฐาน USDA/ฉลากไทย',
+                    size: 'xxs',
+                    color: '#6B7280',
+                    margin: 'xs',
+                    wrap: true,
+                  },
+                ],
+              },
+            ],
+          },
+          footer: {
+            type: 'box',
+            layout: 'vertical',
+            paddingAll: '12px',
+            contents: [
+              {
+                type: 'button',
+                style: 'primary',
+                color: '#DC2626',
+                height: 'sm',
+                action: {
+                  type: 'message',
+                  label: 'สุ่มเมนูปรุงน้อย ไม่ใช้น้ำมัน',
+                  text: 'สุ่มเมนูปรุงน้อย ไม่ใช้น้ำมัน',
+                },
+              },
+            ],
+          },
+        },
+      ],
+    },
   };
 }
 

@@ -731,6 +731,42 @@ export async function getHighProteinRecipes(
   return pool.slice(0, limit);
 }
 
+export async function getRandomFilteredRecipe(
+  filter: 'no_carb' | 'no_oil',
+  equipment: EquipmentKey[] = []
+): Promise<RecipeRecord | null> {
+  const { data, error } = await supabase
+    .from('recipes')
+    .select('*')
+    .limit(200);
+
+  if (error || !data || data.length === 0) return null;
+
+  const all = (data as RecipeRecord[]).filter((r) =>
+    matchesUserEquipment(r, equipment)
+  );
+  const poolBase = all.length > 0 ? all : (data as RecipeRecord[]);
+
+  let matched: RecipeRecord[];
+  if (filter === 'no_carb') {
+    const carbPattern = /(ข้าว|เส้น|มาม่า|วุ้นเส้น|บะหมี่|ก๋วยเตี๋ยว|ผัดไทย|ราดหน้า|ผัดซีอิ๊ว|โจ๊ก|แซนวิช)/;
+    matched = poolBase.filter((r) => !carbPattern.test(r.title));
+  } else {
+    const oilFreePattern = /(สูตรแห้ง|ไม่อมน้ำมัน|ต้ม|นึ่ง|ยำ|ลาบ|ตุ๋น|ตำ|ลวก|อบ|คลีน)/;
+    const friedPattern = /(ทอด|ไข่เจียว|ผัดน้ำมัน|หมูกรอบ)/;
+    matched = poolBase.filter((r) => {
+      const text = `${r.title} ${(r.tags || []).join(' ')}`;
+      const hasOilIngredient = (r.ingredients || []).some((i) =>
+        i.name.includes('น้ำมันพืช')
+      );
+      return oilFreePattern.test(text) && !friedPattern.test(r.title) && !hasOilIngredient;
+    });
+  }
+
+  if (matched.length === 0) return null;
+  return matched[Math.floor(Math.random() * matched.length)] ?? null;
+}
+
 export async function getTopEasyRecipes(
   equipment: EquipmentKey[] = [],
   limit = 10

@@ -33,6 +33,7 @@ import {
   getLowCalRecipes,
   getPendingIngredients,
   getQuickRecipes,
+  getRandomFilteredRecipe,
   getRandomRecipe,
   getRecipeById,
   getTopEasyRecipes,
@@ -401,14 +402,68 @@ async function handleTextMessage(event: MessageEvent): Promise<void> {
     return;
   }
   if (
+    queryText === 'ดูแคล & โปรตีน' ||
     queryText === 'แคล & โปรตีน' ||
     queryText === 'แคลและโปรตีน' ||
     queryText === 'แคลอรี่' ||
     queryText === 'ตารางแคล'
   ) {
     await setAwaitingIngredients(userId, false);
-    const lastRecipe = await getLastViewedRecipe(userId);
-    await replyMessages(event.replyToken, [buildCalorieProteinCard(lastRecipe)]);
+    await replyMessages(event.replyToken, [buildCalorieProteinCard()]);
+    return;
+  }
+  if (
+    queryText === 'สุ่มเมนูไม่ใส่ข้าวไม่ใส่เส้น' ||
+    queryText === 'สุ่มเมนูไม่ใส่ข้าว / เส้น'
+  ) {
+    await setAwaitingIngredients(userId, false);
+    const equipment = await getUserEquipment(userId);
+    let recipe = await getRandomFilteredRecipe('no_carb', equipment);
+    if (!recipe) {
+      const generated = await generateRecipe(
+        'สุ่มเมนูอาหารไทยกับข้าวไม่ใส่ข้าวไม่ใส่เส้น โปรตีนดี ทำง่าย 1 เมนู',
+        { fromIngredients: false, equipmentNames: formatEquipmentNames(equipment) }
+      );
+      recipe = await saveCachedRecipe(generated);
+    } else {
+      await incrementSearchCount(recipe.id, recipe.search_count);
+    }
+    rememberLastViewedRecipe(userId, recipe);
+    const affiliateItems = await getAffiliateItemsByTags(recipe.tags, 2);
+    await logSearch({
+      lineUserId: userId,
+      inputType: 'text',
+      queryText,
+      matchedRecipeId: recipe.id,
+    });
+    await replyMessages(event.replyToken, [buildRecipeCarousel(recipe, affiliateItems)]);
+    return;
+  }
+  if (
+    queryText === 'สุ่มเมนูปรุงน้อย ไม่ใช้น้ำมัน' ||
+    queryText === 'สุ่มเมนูปรุงน้อยไม่ใช้น้ำมัน'
+  ) {
+    await setAwaitingIngredients(userId, false);
+    const equipment = await getUserEquipment(userId);
+    let recipe = await getRandomFilteredRecipe('no_oil', equipment);
+    if (!recipe) {
+      const generated = await generateRecipe(
+        'สุ่มเมนูอาหารไทยคลีน ปรุงน้อย ไม่ใช้น้ำมันในการผัดหรือทอด ทำง่าย 1 เมนู',
+        { fromIngredients: false, equipmentNames: formatEquipmentNames(equipment) }
+      );
+      recipe = await saveCachedRecipe(generated);
+    } else {
+      await incrementSearchCount(recipe.id, recipe.search_count);
+    }
+    rememberLastViewedRecipe(userId, recipe);
+    const affiliateItems = await getAffiliateItemsByTags(recipe.tags, 2);
+    await logSearch({
+      lineUserId: userId,
+      inputType: 'text',
+      queryText,
+      matchedRecipeId: recipe.id,
+    });
+    await replyMessages(event.replyToken, [buildRecipeCarousel(recipe, affiliateItems)]);
     return;
   }
   if (
@@ -780,13 +835,12 @@ async function handlePostback(event: PostbackEvent): Promise<void> {
 
   // Rich Menu v2: ปุ่ม "แคล & โปรตีน" + ตัวกรองแคลต่ำ / โปรตีนสูง
   if (action === 'cal_protein') {
-    const lastRecipe = await getLastViewedRecipe(userId);
     await logSearch({
       lineUserId: userId,
       inputType: 'postback',
       queryText: 'action=cal_protein',
     });
-    await replyMessages(event.replyToken, [buildCalorieProteinCard(lastRecipe)]);
+    await replyMessages(event.replyToken, [buildCalorieProteinCard()]);
     return;
   }
 

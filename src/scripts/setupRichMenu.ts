@@ -28,9 +28,8 @@ const RICH_MENU_SPEC: messagingApi.RichMenuRequest = {
     {
       bounds: { x: 1268, y: 550, width: 576, height: 470 },
       action: {
-        type: 'postback',
-        data: 'action=cal_protein',
-        displayText: 'ดูแคล & โปรตีน',
+        type: 'message',
+        text: 'ดูแคล & โปรตีน',
       },
     },
     {
@@ -46,15 +45,14 @@ const RICH_MENU_SPEC: messagingApi.RichMenuRequest = {
       action: {
         type: 'postback',
         data: 'action=dorm_gear',
-        displayText: 'แนะนำอุปกรณ์เด็กหอ',
+        displayText: 'แนะนำอุปกรณ์ทำครัว',
       },
     },
     {
       bounds: { x: 654, y: 1058, width: 576, height: 442 },
       action: {
-        type: 'postback',
-        data: 'action=top_10_easy',
-        displayText: 'ดูเมนูง่ายๆ ท็อป 10',
+        type: 'message',
+        text: 'เมนูง่ายๆ ท็อป 10',
       },
     },
     {
