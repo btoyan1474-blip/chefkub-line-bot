@@ -34,7 +34,7 @@ import {
   getPendingIngredients,
   getQuickRecipes,
   getRandomFilteredRecipe,
-  getRandomRecipe,
+  getRandomRecipes,
   getRecipeById,
   getTopEasyRecipes,
   getUserEquipment,
@@ -65,6 +65,7 @@ import {
   buildFridgePromptMessage,
   buildHelpGuideCard,
   buildOnboardingCarousel,
+  buildRandomChoiceCard,
   buildSpoonGuideCard,
   buildTop10EasyCarousel,
 } from './templates/flexUiKit';
@@ -84,30 +85,37 @@ async function handleRandomChallenge(
   userId: string
 ): Promise<void> {
   const equipment = await getUserEquipment(userId);
-  let recipe = await getRandomRecipe(equipment);
+  const recipes = await getRandomRecipes(equipment, 3);
 
-  if (!recipe) {
-    const equipmentNames = formatEquipmentNames(equipment);
-    const generated = await generateRecipe('สุ่มเมนูอาหารไทยจานเดียวทำง่าย 1 เมนู', {
-      fromIngredients: false,
-      equipmentNames,
+  if (recipes.length > 0) {
+    await logSearch({
+      lineUserId: userId,
+      inputType: 'postback',
+      queryText: 'action=random_challenge',
     });
-    recipe = await saveCachedRecipe(generated);
-  } else {
-    await incrementSearchCount(recipe.id, recipe.search_count);
+
+    await replyMessages(replyToken, [buildRandomChoiceCard(recipes)]);
+    return;
   }
 
-  rememberLastViewedRecipe(userId, recipe);
-  const affiliateItems = await getAffiliateItemsByTags(recipe.tags, 2);
+  // Fallback หากคลังว่างจริงๆ -> ให้ Gemini สร้าง 1 เมนู
+  const equipmentNames = formatEquipmentNames(equipment);
+  const generated = await generateRecipe('สุ่มเมนูอาหารไทยจานเดียวทำง่าย 1 เมนู', {
+    fromIngredients: false,
+    equipmentNames,
+  });
+  const saved = await saveCachedRecipe(generated);
+  rememberLastViewedRecipe(userId, saved);
+  const affiliateItems = await getAffiliateItemsByTags(saved.tags, 2);
+
   await logSearch({
     lineUserId: userId,
     inputType: 'postback',
     queryText: 'action=random_challenge',
-    matchedRecipeId: recipe.id,
+    matchedRecipeId: saved.id,
   });
 
-  const flexMessage = buildRecipeCarousel(recipe, affiliateItems);
-  await replyMessages(replyToken, [flexMessage]);
+  await replyMessages(replyToken, [buildRecipeCarousel(saved, affiliateItems)]);
 }
 
 async function handleQuick10Min(

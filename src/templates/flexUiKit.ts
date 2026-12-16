@@ -1443,6 +1443,140 @@ export function buildTop10EasyCarousel(
   };
 }
 
+export function buildRandomChoiceCard(
+  recipes: RecipeRecord[]
+): messagingApi.FlexMessage {
+  const optionCards: messagingApi.FlexComponent[] = recipes
+    .slice(0, 3)
+    .map((recipe, index) => {
+      const metaParts = [`⏱ ${recipe.prep_time_min} นาที`];
+      if (
+        recipe.estimated_calories_per_serving &&
+        recipe.estimated_calories_per_serving > 0
+      ) {
+        metaParts.push(`🔥 ~${recipe.estimated_calories_per_serving} kcal`);
+      }
+      if (recipe.source_url && recipe.source_url.startsWith('http')) {
+        metaParts.push('▶ คลิป YouTube');
+      }
+
+      return {
+        type: 'box',
+        layout: 'vertical',
+        backgroundColor: '#FFF8F3',
+        cornerRadius: '10px',
+        paddingAll: '12px',
+        spacing: 'xs',
+        contents: [
+          {
+            type: 'text',
+            text: `${index + 1}. ${recipe.title}`,
+            size: 'md',
+            weight: 'bold',
+            color: '#1E293B',
+            wrap: true,
+          },
+          {
+            type: 'text',
+            text: metaParts.join(' • '),
+            size: 'xs',
+            color: '#64748B',
+            wrap: true,
+          },
+          {
+            type: 'button',
+            style: 'primary',
+            color: '#DF5200',
+            height: 'sm',
+            margin: 'sm',
+            action: {
+              type: 'postback',
+              label: 'ดูสูตรนี้',
+              data: `action=select&recipeId=${recipe.id}`,
+              displayText: `ดูสูตร ${recipe.title}`,
+            },
+          },
+        ],
+      };
+    });
+
+  const bubble: messagingApi.FlexBubble = {
+    type: 'bubble',
+    size: 'mega',
+    header: {
+      type: 'box',
+      layout: 'vertical',
+      backgroundColor: '#DF5200',
+      paddingAll: '16px',
+      contents: [
+        {
+          type: 'text',
+          text: '🎲 กินอะไรดี? เลือกเลย 3 เมนู!',
+          size: 'lg',
+          weight: 'bold',
+          color: '#FFFFFF',
+          wrap: true,
+        },
+        {
+          type: 'text',
+          text: 'เชฟคัดมาให้ 3 ตัวเลือก แตะดูสูตรเมนูที่อยากทานได้เลยครับ',
+          size: 'xs',
+          color: '#FFF7ED',
+          wrap: true,
+          margin: 'xs',
+        },
+      ],
+    },
+    body: {
+      type: 'box',
+      layout: 'vertical',
+      spacing: 'md',
+      paddingAll: '14px',
+      contents: optionCards,
+    },
+    footer: {
+      type: 'box',
+      layout: 'vertical',
+      spacing: 'sm',
+      paddingAll: '12px',
+      contents: [
+        {
+          type: 'button',
+          style: 'secondary',
+          color: '#FEF3C7',
+          height: 'sm',
+          action: {
+            type: 'postback',
+            label: '🔄 สุ่มใหม่อีก 3 เมนู',
+            data: 'action=random_challenge',
+            displayText: 'สุ่มใหม่อีก 3 เมนู',
+          },
+        },
+        {
+          type: 'button',
+          style: 'secondary',
+          color: '#F1F5F9',
+          height: 'sm',
+          action: {
+            type: 'message',
+            label: '🍳 สุ่มเมนูจากสิ่งที่คุณมี',
+            text: 'สุ่มเมนูจากสิ่งที่คุณมี',
+          },
+        },
+      ],
+    },
+  };
+
+  return {
+    type: 'flex',
+    altText: `🎲 กินอะไรดี? เลือกเลย 3 เมนู: ${recipes.map((r) => r.title).join(', ')}`.slice(
+      0,
+      390
+    ),
+    contents: bubble,
+  };
+}
+
 export function buildFridgePromptMessage(): messagingApi.TextMessage {
   return {
     type: 'text',

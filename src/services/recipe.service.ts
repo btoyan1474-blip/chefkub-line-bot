@@ -590,20 +590,53 @@ export function matchesUserEquipment(
 export async function getRandomRecipe(
   equipment: EquipmentKey[] = []
 ): Promise<RecipeRecord | null> {
+  const picks = await getRandomRecipes(equipment, 1);
+  return picks[0] ?? null;
+}
+
+export async function getRandomRecipes(
+  equipment: EquipmentKey[] = [],
+  count = 3
+): Promise<RecipeRecord[]> {
   const { data, error } = await supabase
     .from('recipes')
     .select('*')
     .limit(200);
 
   if (error || !data || data.length === 0) {
-    return null;
+    return [];
   }
 
   const all = data as RecipeRecord[];
   const filtered = all.filter((r) => matchesUserEquipment(r, equipment));
-  const pool = filtered.length > 0 ? filtered : all;
-  const randomIndex = Math.floor(Math.random() * pool.length);
-  return pool[randomIndex] ?? null;
+  const pool = [...(filtered.length >= count ? filtered : all)];
+
+  // Fisher-Yates shuffle
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+
+  // Prefer picking recipes from distinct categories first for variety
+  const picked: RecipeRecord[] = [];
+  const usedCategories = new Set<string>();
+
+  for (const recipe of pool) {
+    if (picked.length >= count) break;
+    const cat = recipe.category?.trim() || '';
+    if (cat && usedCategories.has(cat)) continue;
+    picked.push(recipe);
+    if (cat) usedCategories.add(cat);
+  }
+
+  // Fill remaining slots if fewer distinct categories were available
+  for (const recipe of pool) {
+    if (picked.length >= count) break;
+    if (picked.some((p) => p.id === recipe.id)) continue;
+    picked.push(recipe);
+  }
+
+  return picked;
 }
 
 export async function findRandomRecipeByIngredients(
