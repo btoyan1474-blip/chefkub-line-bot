@@ -134,7 +134,7 @@ function withTimeout<T>(promise: Promise<T>, ms: number, label: string): Promise
 
 async function generateWithRetry<T>(
   fn: (model: string) => Promise<T>,
-  maxRetries = 1
+  maxRetries = 3
 ): Promise<T> {
   const models = Array.from(new Set([env.GEMINI_MODEL, env.GEMINI_FALLBACK_MODEL]));
   let lastError: unknown;
@@ -145,20 +145,24 @@ async function generateWithRetry<T>(
       } catch (error) {
         lastError = error;
         const msg = error instanceof Error ? error.message : String(error);
+        const isQuota = msg.includes('429') || msg.includes('RESOURCE_EXHAUSTED');
         const isTransient =
+          isQuota ||
           msg.includes('503') ||
-          msg.includes('429') ||
           msg.includes('UNAVAILABLE') ||
-          msg.includes('RESOURCE_EXHAUSTED') ||
           msg.includes('timed out') ||
           msg.includes('fetch failed');
         if (!isTransient) throw error;
+        if (isQuota) {
+          console.warn(`      ! Quota 429 on [${model}], switching model...`);
+          break;
+        }
         if (attempt < maxRetries) {
-          const backoffMs = 1500 * (attempt + 1);
-          console.warn(`      ! Gemini [${model}] retry (${msg.slice(0, 70)}) in ${backoffMs}ms...`);
+          const backoffMs = 2000 * Math.pow(2, attempt);
+          console.warn(`      ! Gemini [${model}] retry ${attempt + 1}/${maxRetries} in ${backoffMs}ms...`);
           await sleep(backoffMs);
         } else {
-          console.warn(`      ! Switching fallback model after [${model}] (${msg.slice(0, 70)})...`);
+          console.warn(`      ! Switching fallback model after [${model}]...`);
         }
       }
     }
@@ -514,7 +518,7 @@ async function main(): Promise<void> {
           error instanceof Error ? error.message : String(error)
         );
       }
-      await sleep(300);
+      await sleep(1200);
     }
   }
 
