@@ -691,8 +691,20 @@ function buildTipsAndAffiliateBubble(
     footer: {
       type: 'box',
       layout: 'vertical',
+      spacing: 'sm',
       paddingAll: '12px',
       contents: [
+        {
+          type: 'button',
+          style: 'secondary',
+          color: '#FEF3C7',
+          height: 'sm',
+          action: {
+            type: 'message',
+            label: '🍳 สุ่มเมนูจากสิ่งที่คุณมี',
+            text: 'สุ่มเมนูจากสิ่งที่คุณมี',
+          },
+        },
         {
           type: 'button',
           style: 'primary',

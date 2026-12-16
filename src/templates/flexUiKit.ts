@@ -801,15 +801,36 @@ export function buildDormGearCard(
 export function buildFridgePromptMessage(): messagingApi.TextMessage {
   return {
     type: 'text',
-    text: 'ส่งรูปวัตถุดิบในตู้เย็นมาได้เลย 📸 หรือพิมพ์ของที่มี (เช่น "มีหมู ไข่ กระเทียม") เดี๋ยวเชฟช่วยคิดสูตรอร่อยๆ ให้ครับ!',
+    text: `ถ่ายรูปวัตถุดิบที่คุณมีในตู้เย็นส่งมาได้เลยครับ 📸 หรือพิมพ์มาบอกเชฟก็ได้ เช่น
+• มีไข่ไก่ หมูสับ ใบกะเพรา
+• มีอกไก่ 1 ชิ้น กับมาม่า
+• มีหมูสามชั้น กับกระเทียม
+
+เดี๋ยวเชฟช่วยคิดเมนูพร้อมวิธีตวงแบบช้อน-ฝ่ามือให้เลยครับ!`,
     quickReply: {
       items: [
         {
           type: 'action',
           action: {
             type: 'message',
-            label: 'ลองพิมพ์: มีหมู ไข่ กระเทียม',
-            text: 'มีหมู ไข่ กระเทียม',
+            label: 'มีหมูสับ ไข่ ใบกะเพรา',
+            text: 'มีหมูสับ ไข่ ใบกะเพรา',
+          },
+        },
+        {
+          type: 'action',
+          action: {
+            type: 'message',
+            label: 'มีอกไก่ มาม่า',
+            text: 'มีอกไก่ มาม่า',
+          },
+        },
+        {
+          type: 'action',
+          action: {
+            type: 'message',
+            label: 'มีหมูสามชั้น กระเทียม',
+            text: 'มีหมูสามชั้น กับกระเทียม',
           },
         },
         {
@@ -819,24 +840,6 @@ export function buildFridgePromptMessage(): messagingApi.TextMessage {
             label: '🎲 สุ่มเมนูเลย',
             data: 'action=random_challenge',
             displayText: 'สุ่มเมนูให้หน่อย',
-          },
-        },
-        {
-          type: 'action',
-          action: {
-            type: 'postback',
-            label: '⏱ เมนู 10 นาที',
-            data: 'action=quick_10min',
-            displayText: 'ขอเมนู 10 นาที',
-          },
-        },
-        {
-          type: 'action',
-          action: {
-            type: 'postback',
-            label: '⚙️ ตั้งค่าเตา',
-            data: 'action=open_equipment',
-            displayText: 'ตั้งค่าเตา',
           },
         },
       ],

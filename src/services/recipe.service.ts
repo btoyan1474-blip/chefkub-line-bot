@@ -149,7 +149,7 @@ export async function searchCachedRecipes(
 
 export function isIngredientListQuery(text: string): boolean {
   const trimmed = text.trim();
-  if (/(ทำไรดี|ทำอะไรดี|มีวัตถุดิบ|ในตู้เย็นมี|เหลือ|มี\s+)/.test(trimmed)) {
+  if (/(ทำไรดี|ทำอะไรดี|มีวัตถุดิบ|ในตู้เย็นมี|เหลือ|มี\s+|^มี[ก-๛])/.test(trimmed)) {
     return true;
   }
   if (/[,、\n]/.test(trimmed)) {
@@ -295,6 +295,9 @@ export function scaleRecipe(
   };
 }
 
+const AWAITING_INGREDIENTS_SENTINEL = '__AWAITING_INGREDIENTS__';
+const awaitingMemoryFallback = new Set<string>();
+
 export async function getPendingIngredients(lineUserId: string): Promise<string[]> {
   const { data, error } = await supabase
     .from('users')
@@ -309,13 +312,55 @@ export async function getPendingIngredients(lineUserId: string): Promise<string[
 
   const raw = data?.pending_ingredients;
   if (!Array.isArray(raw)) return [];
-  return raw.filter((item): item is string => typeof item === 'string' && item.trim().length > 0);
+  return raw.filter(
+    (item): item is string =>
+      typeof item === 'string' &&
+      item.trim().length > 0 &&
+      item !== AWAITING_INGREDIENTS_SENTINEL
+  );
+}
+
+export async function isAwaitingIngredients(lineUserId: string): Promise<boolean> {
+  if (awaitingMemoryFallback.has(lineUserId)) {
+    return true;
+  }
+
+  const { data, error } = await supabase
+    .from('users')
+    .select('pending_ingredients')
+    .eq('line_user_id', lineUserId)
+    .maybeSingle();
+
+  if (error) {
+    console.error('Error checking awaiting_ingredients:', error);
+    return false;
+  }
+
+  const raw = data?.pending_ingredients;
+  return Array.isArray(raw) && raw.includes(AWAITING_INGREDIENTS_SENTINEL);
+}
+
+export async function setAwaitingIngredients(
+  lineUserId: string,
+  awaiting: boolean
+): Promise<void> {
+  if (awaiting) {
+    awaitingMemoryFallback.add(lineUserId);
+    await setPendingIngredients(lineUserId, [AWAITING_INGREDIENTS_SENTINEL]);
+  } else {
+    awaitingMemoryFallback.delete(lineUserId);
+    await setPendingIngredients(lineUserId, []);
+  }
 }
 
 export async function setPendingIngredients(
   lineUserId: string,
   ingredients: string[]
 ): Promise<void> {
+  if (!ingredients.includes(AWAITING_INGREDIENTS_SENTINEL)) {
+    awaitingMemoryFallback.delete(lineUserId);
+  }
+
   const { error } = await supabase
     .from('users')
     .upsert(
@@ -332,6 +377,7 @@ export async function setPendingIngredients(
 }
 
 export async function clearPendingIngredients(lineUserId: string): Promise<void> {
+  awaitingMemoryFallback.delete(lineUserId);
   await setPendingIngredients(lineUserId, []);
 }
 
@@ -442,6 +488,46 @@ export async function getRandomRecipe(
   const pool = filtered.length > 0 ? filtered : all;
   const randomIndex = Math.floor(Math.random() * pool.length);
   return pool[randomIndex] ?? null;
+}
+
+export async function findRandomRecipeByIngredients(
+  ingredientsText: string,
+  equipment: EquipmentKey[] = []
+): Promise<RecipeRecord | null> {
+  const stopWords = new Set(['มี', 'กับ', 'และ', 'แล้ว', 'ก็', 'ด้วย', 'อยู่', 'ชิ้น', 'ฟอง', 'ห่อ', 'ถุง', 'ทำไรดี', 'ทำอะไรดี']);
+  const tokens = segmentThaiKeywords(ingredientsText).filter(
+    (t) => !stopWords.has(t) && t.length >= 2
+  );
+  if (tokens.length === 0) return null;
+
+  const { data, error } = await supabase
+    .from('recipes')
+    .select('*')
+    .limit(300);
+
+  if (error || !data || data.length === 0) {
+    return null;
+  }
+
+  const all = data as RecipeRecord[];
+  const matched = all.filter((recipe) => {
+    if (!matchesUserEquipment(recipe, equipment)) return false;
+
+    const ingredientText = Array.isArray(recipe.ingredients)
+      ? recipe.ingredients.map((i) => i.name).join(' ')
+      : '';
+    const tagsText = Array.isArray(recipe.tags) ? recipe.tags.join(' ') : '';
+    const searchable = normalizeTitle(`${recipe.title} ${ingredientText} ${tagsText}`);
+
+    return tokens.every((token) => searchable.includes(token));
+  });
+
+  if (matched.length === 0) {
+    return null;
+  }
+
+  const randomIndex = Math.floor(Math.random() * matched.length);
+  return matched[randomIndex] ?? null;
 }
 
 export async function getQuickRecipes(

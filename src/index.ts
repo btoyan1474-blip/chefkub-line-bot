@@ -21,6 +21,7 @@ import {
 } from './services/line.service';
 import {
   clearPendingIngredients,
+  findRandomRecipeByIngredients,
   formatEquipmentNames,
   getPendingIngredients,
   getQuickRecipes,
@@ -28,12 +29,14 @@ import {
   getRecipeById,
   getUserEquipment,
   incrementSearchCount,
+  isAwaitingIngredients,
   isEquipmentKey,
   isIngredientListQuery,
   logSearch,
   saveCachedRecipe,
   scaleRecipe,
   searchCachedRecipes,
+  setAwaitingIngredients,
   setPendingIngredients,
   setUserEquipment,
   toggleUserEquipment,
@@ -154,6 +157,12 @@ async function handleBudget50(
   await replyMessages(replyToken, [buildRecipeCarousel(saved, affiliateItems)]);
 }
 
+const FRIDGE_TRIGGER_TEXTS = new Set([
+  'คิดเมนู',
+  'คิดเมนูจากของในตู้เย็น',
+  'คิดเมนูจากตู้เย็น',
+]);
+
 async function handleTextMessage(event: MessageEvent): Promise<void> {
   if (event.message.type !== 'text') return;
 
@@ -165,50 +174,114 @@ async function handleTextMessage(event: MessageEvent): Promise<void> {
     return;
   }
 
-  // คำสั่งลัดจาก Rich Menu และคำสั่งใช้งานทั่วไป
-  if (queryText === 'คิดเมนูจากของในตู้เย็น') {
+  // ดักปุ่ม "คิดเมนูจากของในตู้เย็น" บน Rich Menu — ตอบกลับทันทีโดยไม่เรียก Gemini/ค้นหาสูตร
+  if (FRIDGE_TRIGGER_TEXTS.has(queryText)) {
     await clearPendingIngredients(userId);
     await replyMessages(event.replyToken, [buildFridgePromptMessage()]);
     return;
   }
+
+  // Flow สนทนา 2 ขั้นตอน (ขั้นที่ 1): กดปุ่ม "🍳 สุ่มเมนูจากสิ่งที่คุณมี"
+  if (
+    queryText === 'สุ่มเมนูจากสิ่งที่คุณมี' ||
+    queryText === '🍳 สุ่มเมนูจากสิ่งที่คุณมี'
+  ) {
+    await setAwaitingIngredients(userId, true);
+    await replyText(
+      event.replyToken,
+      'คุณมีวัตถุดิบอะไรบ้างครับ? พิมพ์บอกเชฟมาได้เลย เช่น หมู ไก่ เนื้อ ไข่ ผักกาด (หรือส่งรูปวัตถุดิบมาก็ได้นะ)'
+    );
+    return;
+  }
+
+  // คำสั่งลัดจาก Rich Menu และคำสั่งใช้งานทั่วไป (เคลียร์สถานะ awaiting หากสลับไปเมนูอื่น)
   if (queryText === 'วิธีใช้งาน' || queryText === 'ช่วยเหลือ') {
+    await setAwaitingIngredients(userId, false);
     await replyMessages(event.replyToken, [buildHelpGuideCard()]);
     return;
   }
   if (queryText === 'วิธีตวงช้อน' || queryText === 'วิธีตวง') {
+    await setAwaitingIngredients(userId, false);
     await replyMessages(event.replyToken, [buildSpoonGuideCard()]);
     return;
   }
   if (queryText === 'ตั้งค่าเตา' || queryText === 'ตั้งค่าอุปกรณ์') {
+    await setAwaitingIngredients(userId, false);
     const equipment = await getUserEquipment(userId);
     await replyMessages(event.replyToken, [buildEquipmentSettingsCard(equipment)]);
     return;
   }
   if (queryText === 'อุปกรณ์เด็กหอ') {
+    await setAwaitingIngredients(userId, false);
     const gearAffiliate = await getAffiliateItemsByTags(['กระทะ', 'หม้อทอด', 'general'], 2);
     await replyMessages(event.replyToken, [buildDormGearCard(gearAffiliate)]);
     return;
   }
   if (queryText === 'สุ่มเมนู' || queryText === 'กินอะไรดี' || queryText === 'กินอะไรดี?') {
+    await setAwaitingIngredients(userId, false);
     await handleRandomChallenge(event.replyToken, userId);
     return;
   }
   if (queryText === 'เมนู 10 นาที' || queryText === 'เมนู10นาที') {
+    await setAwaitingIngredients(userId, false);
     await handleQuick10Min(event.replyToken, userId);
     return;
   }
   if (queryText === 'เมนูประหยัด' || queryText === 'เมนูประหยัด 50฿' || queryText === 'เมนูประหยัด 50') {
+    await setAwaitingIngredients(userId, false);
     await handleBudget50(event.replyToken, userId);
     return;
   }
   if (queryText === 'ต้อนรับ' || queryText === 'เริ่มต้น') {
+    await setAwaitingIngredients(userId, false);
     await replyMessages(event.replyToken, [buildOnboardingCarousel()]);
     return;
   }
 
-  const pendingIngredients = await getPendingIngredients(userId);
+  const awaitingIngredients = await isAwaitingIngredients(userId);
   const userEquipment = await getUserEquipment(userId);
   const equipmentNames = formatEquipmentNames(userEquipment);
+
+  // Flow สนทนา 2 ขั้นตอน (ขั้นที่ 2): ผู้ใช้พิมพ์วัตถุดิบตอบกลับมาหลังกด "สุ่มเมนูจากสิ่งที่คุณมี"
+  if (awaitingIngredients) {
+    await setAwaitingIngredients(userId, false);
+
+    if (queryText === 'ยกเลิก') {
+      await replyText(
+        event.replyToken,
+        'ยกเลิกแล้วครับ พิมพ์ชื่อเมนูหรือกดปุ่มบนเมนูด้านล่างได้เลย!'
+      );
+      return;
+    }
+
+    // ลองสุ่มเมนูในคลังที่มีวัตถุดิบตรงตามที่ผู้ใช้พิมพ์ + ตรงเตาของ user ก่อน (0 AI cost)
+    let recipe = await findRandomRecipeByIngredients(queryText, userEquipment);
+
+    if (recipe) {
+      await incrementSearchCount(recipe.id, recipe.search_count);
+    } else {
+      // ถ้าไม่เจอในคลังที่ตรงครบทุกวัตถุดิบ -> ให้ Gemini คิดสูตรจากวัตถุดิบ + เตาของ user
+      const generated = await generateRecipe(queryText, {
+        fromIngredients: true,
+        equipmentNames,
+      });
+      recipe = await saveCachedRecipe(generated);
+    }
+
+    const affiliateItems = await getAffiliateItemsByTags(recipe.tags, 2);
+    await logSearch({
+      lineUserId: userId,
+      inputType: 'text',
+      queryText,
+      matchedRecipeId: recipe.id,
+    });
+
+    const flexMessage = buildRecipeCarousel(recipe, affiliateItems);
+    await replyMessages(event.replyToken, [flexMessage]);
+    return;
+  }
+
+  const pendingIngredients = await getPendingIngredients(userId);
 
   // Flow A.1: ผู้ใช้อยู่ในโหมดรอยืนยันวัตถุดิบจากรูปตู้เย็น
   if (pendingIngredients.length > 0) {
@@ -366,7 +439,18 @@ async function handlePostback(event: PostbackEvent): Promise<void> {
   const params = new URLSearchParams(rawData);
   const action = params.get('action');
 
+  // ถ้าผู้ใช้กดปุ่ม Postback อื่นระหว่างรอพิมพ์วัตถุดิบ ให้เคลียร์สถานะ awaiting ออกเพื่อไม่ให้ค้าง
+  if (action && (await isAwaitingIngredients(userId))) {
+    await setAwaitingIngredients(userId, false);
+  }
+
   // Rich Menu actions (UI Kit)
+  if (action === 'cook_from_fridge') {
+    await clearPendingIngredients(userId);
+    await replyMessages(event.replyToken, [buildFridgePromptMessage()]);
+    return;
+  }
+
   if (action === 'random_challenge') {
     await handleRandomChallenge(event.replyToken, userId);
     return;
