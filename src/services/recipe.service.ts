@@ -296,7 +296,24 @@ export function scaleRecipe(
 }
 
 const AWAITING_INGREDIENTS_SENTINEL = '__AWAITING_INGREDIENTS__';
+const INGREDIENT_SESSION_PREFIX = '__SESSION__:';
+const INGREDIENT_MEMORY_TTL_MS = 2 * 60 * 60 * 1000; // 2 hours
+
+export interface IngredientSession {
+  ingredients: string;
+  expiresAt: number;
+  excludedTitles: string[];
+}
+
 const awaitingMemoryFallback = new Set<string>();
+const sessionMemoryCache = new Map<string, IngredientSession>();
+
+function isInternalMarker(item: string): boolean {
+  return (
+    item === AWAITING_INGREDIENTS_SENTINEL ||
+    item.startsWith(INGREDIENT_SESSION_PREFIX)
+  );
+}
 
 export async function getPendingIngredients(lineUserId: string): Promise<string[]> {
   const { data, error } = await supabase
@@ -316,8 +333,98 @@ export async function getPendingIngredients(lineUserId: string): Promise<string[
     (item): item is string =>
       typeof item === 'string' &&
       item.trim().length > 0 &&
-      item !== AWAITING_INGREDIENTS_SENTINEL
+      !isInternalMarker(item)
   );
+}
+
+export async function getIngredientSession(
+  lineUserId: string
+): Promise<IngredientSession | null> {
+  const now = Date.now();
+  const cached = sessionMemoryCache.get(lineUserId);
+  if (cached) {
+    if (cached.expiresAt > now) {
+      return cached;
+    }
+    sessionMemoryCache.delete(lineUserId);
+  }
+
+  const { data, error } = await supabase
+    .from('users')
+    .select('pending_ingredients')
+    .eq('line_user_id', lineUserId)
+    .maybeSingle();
+
+  if (error) {
+    console.error('Error getting ingredient session:', error);
+    return null;
+  }
+
+  const raw = data?.pending_ingredients;
+  if (!Array.isArray(raw)) return null;
+
+  const marker = raw.find(
+    (item): item is string =>
+      typeof item === 'string' && item.startsWith(INGREDIENT_SESSION_PREFIX)
+  );
+  if (!marker) return null;
+
+  try {
+    const parsed = JSON.parse(
+      marker.slice(INGREDIENT_SESSION_PREFIX.length)
+    ) as Partial<IngredientSession>;
+    if (
+      typeof parsed.ingredients === 'string' &&
+      parsed.ingredients.trim().length > 0 &&
+      typeof parsed.expiresAt === 'number' &&
+      parsed.expiresAt > now
+    ) {
+      const session: IngredientSession = {
+        ingredients: parsed.ingredients.trim(),
+        expiresAt: parsed.expiresAt,
+        excludedTitles: Array.isArray(parsed.excludedTitles)
+          ? parsed.excludedTitles.filter((t): t is string => typeof t === 'string')
+          : [],
+      };
+      sessionMemoryCache.set(lineUserId, session);
+      return session;
+    }
+  } catch {
+    // Ignore malformed session marker
+  }
+
+  return null;
+}
+
+export async function saveIngredientSession(
+  lineUserId: string,
+  ingredients: string,
+  excludedTitles: string[] = []
+): Promise<IngredientSession> {
+  const uniqueExcluded = Array.from(
+    new Set(excludedTitles.map((t) => t.trim()).filter(Boolean))
+  ).slice(-15);
+
+  const session: IngredientSession = {
+    ingredients: ingredients.trim(),
+    expiresAt: Date.now() + INGREDIENT_MEMORY_TTL_MS,
+    excludedTitles: uniqueExcluded,
+  };
+
+  awaitingMemoryFallback.delete(lineUserId);
+  sessionMemoryCache.set(lineUserId, session);
+
+  await setPendingIngredients(lineUserId, [
+    `${INGREDIENT_SESSION_PREFIX}${JSON.stringify(session)}`,
+  ]);
+
+  return session;
+}
+
+export async function clearIngredientSession(lineUserId: string): Promise<void> {
+  sessionMemoryCache.delete(lineUserId);
+  awaitingMemoryFallback.delete(lineUserId);
+  await setPendingIngredients(lineUserId, []);
 }
 
 export async function isAwaitingIngredients(lineUserId: string): Promise<boolean> {
@@ -345,11 +452,16 @@ export async function setAwaitingIngredients(
   awaiting: boolean
 ): Promise<void> {
   if (awaiting) {
+    sessionMemoryCache.delete(lineUserId);
     awaitingMemoryFallback.add(lineUserId);
     await setPendingIngredients(lineUserId, [AWAITING_INGREDIENTS_SENTINEL]);
   } else {
     awaitingMemoryFallback.delete(lineUserId);
-    await setPendingIngredients(lineUserId, []);
+    // Preserve active 2-hour session if present; only clear if currently awaiting
+    const existing = await isAwaitingIngredients(lineUserId);
+    if (existing) {
+      await setPendingIngredients(lineUserId, []);
+    }
   }
 }
 
@@ -359,6 +471,9 @@ export async function setPendingIngredients(
 ): Promise<void> {
   if (!ingredients.includes(AWAITING_INGREDIENTS_SENTINEL)) {
     awaitingMemoryFallback.delete(lineUserId);
+  }
+  if (!ingredients.some((i) => i.startsWith(INGREDIENT_SESSION_PREFIX))) {
+    sessionMemoryCache.delete(lineUserId);
   }
 
   const { error } = await supabase
@@ -378,6 +493,7 @@ export async function setPendingIngredients(
 
 export async function clearPendingIngredients(lineUserId: string): Promise<void> {
   awaitingMemoryFallback.delete(lineUserId);
+  sessionMemoryCache.delete(lineUserId);
   await setPendingIngredients(lineUserId, []);
 }
 
@@ -492,13 +608,18 @@ export async function getRandomRecipe(
 
 export async function findRandomRecipeByIngredients(
   ingredientsText: string,
-  equipment: EquipmentKey[] = []
+  equipment: EquipmentKey[] = [],
+  excludeTitles: string[] = []
 ): Promise<RecipeRecord | null> {
   const stopWords = new Set(['มี', 'กับ', 'และ', 'แล้ว', 'ก็', 'ด้วย', 'อยู่', 'ชิ้น', 'ฟอง', 'ห่อ', 'ถุง', 'ทำไรดี', 'ทำอะไรดี']);
   const tokens = segmentThaiKeywords(ingredientsText).filter(
     (t) => !stopWords.has(t) && t.length >= 2
   );
   if (tokens.length === 0) return null;
+
+  const excludedNorm = new Set(
+    excludeTitles.map((t) => normalizeTitle(t)).filter(Boolean)
+  );
 
   const { data, error } = await supabase
     .from('recipes')
@@ -512,6 +633,14 @@ export async function findRandomRecipeByIngredients(
   const all = data as RecipeRecord[];
   const matched = all.filter((recipe) => {
     if (!matchesUserEquipment(recipe, equipment)) return false;
+
+    const recipeNorm = normalizeTitle(recipe.title);
+    if (
+      excludedNorm.has(recipeNorm) ||
+      excludedNorm.has(normalizeTitle(recipe.normalized_title))
+    ) {
+      return false;
+    }
 
     const ingredientText = Array.isArray(recipe.ingredients)
       ? recipe.ingredients.map((i) => i.name).join(' ')

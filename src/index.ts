@@ -20,9 +20,11 @@ import {
   replyText,
 } from './services/line.service';
 import {
+  clearIngredientSession,
   clearPendingIngredients,
   findRandomRecipeByIngredients,
   formatEquipmentNames,
+  getIngredientSession,
   getPendingIngredients,
   getQuickRecipes,
   getRandomRecipe,
@@ -34,6 +36,7 @@ import {
   isIngredientListQuery,
   logSearch,
   saveCachedRecipe,
+  saveIngredientSession,
   scaleRecipe,
   searchCachedRecipes,
   setAwaitingIngredients,
@@ -163,6 +166,88 @@ const FRIDGE_TRIGGER_TEXTS = new Set([
   'คิดเมนูจากตู้เย็น',
 ]);
 
+async function recommendFromIngredientsAndReply(
+  replyToken: string,
+  userId: string,
+  ingredientsText: string,
+  options?: {
+    excludedTitles?: string[];
+    fromRememberedSession?: boolean;
+    inputType?: 'text' | 'postback';
+  }
+): Promise<void> {
+  const userEquipment = await getUserEquipment(userId);
+  const equipmentNames = formatEquipmentNames(userEquipment);
+  const excludedTitles = options?.excludedTitles ?? [];
+
+  let recipe = await findRandomRecipeByIngredients(
+    ingredientsText,
+    userEquipment,
+    excludedTitles
+  );
+
+  if (recipe) {
+    await incrementSearchCount(recipe.id, recipe.search_count);
+  } else {
+    const generated = await generateRecipe(ingredientsText, {
+      fromIngredients: true,
+      equipmentNames,
+      excludeTitles: excludedTitles,
+    });
+    recipe = await saveCachedRecipe(generated);
+  }
+
+  // จดจำวัตถุดิบเดิมไว้ 2 ชั่วโมง พร้อมบันทึกเมนูที่เพิ่งแนะนำเพื่อไม่ให้ซ้ำรอบถัดไป
+  await saveIngredientSession(userId, ingredientsText, [
+    ...excludedTitles,
+    recipe.title,
+  ]);
+
+  const affiliateItems = await getAffiliateItemsByTags(recipe.tags, 2);
+  await logSearch({
+    lineUserId: userId,
+    inputType: options?.inputType ?? 'text',
+    queryText: ingredientsText,
+    matchedRecipeId: recipe.id,
+  });
+
+  const flexMessage = buildRecipeCarousel(recipe, affiliateItems);
+  flexMessage.quickReply = {
+    items: [
+      {
+        type: 'action',
+        action: {
+          type: 'message',
+          label: '🍳 เมนูอื่นของเดิม',
+          text: 'สุ่มเมนูจากสิ่งที่คุณมี',
+        },
+      },
+      {
+        type: 'action',
+        action: {
+          type: 'postback',
+          label: '🔄 เปลี่ยนวัตถุดิบ',
+          data: 'action=change_ingredients',
+          displayText: 'เปลี่ยนวัตถุดิบใหม่',
+        },
+      },
+    ],
+  };
+
+  if (options?.fromRememberedSession) {
+    await replyMessages(replyToken, [
+      {
+        type: 'text',
+        text: `🍳 แนะนำเมนูใหม่จากวัตถุดิบเดิมที่จำไว้: "${ingredientsText}" (จำไว้ให้ 2 ชม.)`,
+      },
+      flexMessage,
+    ]);
+    return;
+  }
+
+  await replyMessages(replyToken, [flexMessage]);
+}
+
 async function handleTextMessage(event: MessageEvent): Promise<void> {
   if (event.message.type !== 'text') return;
 
@@ -181,11 +266,38 @@ async function handleTextMessage(event: MessageEvent): Promise<void> {
     return;
   }
 
-  // Flow สนทนา 2 ขั้นตอน (ขั้นที่ 1): กดปุ่ม "🍳 สุ่มเมนูจากสิ่งที่คุณมี"
+  // ปุ่มเปลี่ยนวัตถุดิบใหม่ -> ล้างวัตถุดิบที่จำไว้และถามใหม่
+  if (queryText === 'เปลี่ยนวัตถุดิบใหม่' || queryText === '🔄 เปลี่ยนวัตถุดิบใหม่') {
+    await setAwaitingIngredients(userId, true);
+    await replyText(
+      event.replyToken,
+      'ได้เลยครับ! คุณมีวัตถุดิบอะไรบ้างครับ? พิมพ์บอกเชฟมาได้เลย เช่น หมู ไก่ เนื้อ ไข่ ผักกาด (หรือส่งรูปวัตถุดิบมาก็ได้นะ)'
+    );
+    return;
+  }
+
+  // Flow สนทนา 2 ขั้นตอน: กดปุ่ม "🍳 สุ่มเมนูจากสิ่งที่คุณมี"
+  // ถ้ามีวัตถุดิบเดิมจำไว้ภายใน 2 ชั่วโมง -> แนะนำเมนูใหม่ที่ไม่ซ้ำเดิมทันทีโดยไม่ต้องถามซ้ำ
   if (
     queryText === 'สุ่มเมนูจากสิ่งที่คุณมี' ||
-    queryText === '🍳 สุ่มเมนูจากสิ่งที่คุณมี'
+    queryText === '🍳 สุ่มเมนูจากสิ่งที่คุณมี' ||
+    queryText === 'แนะนำเมนูอื่นจากวัตถุดิบเดิม'
   ) {
+    const activeSession = await getIngredientSession(userId);
+    if (activeSession) {
+      await recommendFromIngredientsAndReply(
+        event.replyToken,
+        userId,
+        activeSession.ingredients,
+        {
+          excludedTitles: activeSession.excludedTitles,
+          fromRememberedSession: true,
+          inputType: 'text',
+        }
+      );
+      return;
+    }
+
     await setAwaitingIngredients(userId, true);
     await replyText(
       event.replyToken,
@@ -247,6 +359,7 @@ async function handleTextMessage(event: MessageEvent): Promise<void> {
     await setAwaitingIngredients(userId, false);
 
     if (queryText === 'ยกเลิก') {
+      await clearIngredientSession(userId);
       await replyText(
         event.replyToken,
         'ยกเลิกแล้วครับ พิมพ์ชื่อเมนูหรือกดปุ่มบนเมนูด้านล่างได้เลย!'
@@ -254,30 +367,11 @@ async function handleTextMessage(event: MessageEvent): Promise<void> {
       return;
     }
 
-    // ลองสุ่มเมนูในคลังที่มีวัตถุดิบตรงตามที่ผู้ใช้พิมพ์ + ตรงเตาของ user ก่อน (0 AI cost)
-    let recipe = await findRandomRecipeByIngredients(queryText, userEquipment);
-
-    if (recipe) {
-      await incrementSearchCount(recipe.id, recipe.search_count);
-    } else {
-      // ถ้าไม่เจอในคลังที่ตรงครบทุกวัตถุดิบ -> ให้ Gemini คิดสูตรจากวัตถุดิบ + เตาของ user
-      const generated = await generateRecipe(queryText, {
-        fromIngredients: true,
-        equipmentNames,
-      });
-      recipe = await saveCachedRecipe(generated);
-    }
-
-    const affiliateItems = await getAffiliateItemsByTags(recipe.tags, 2);
-    await logSearch({
-      lineUserId: userId,
+    await recommendFromIngredientsAndReply(event.replyToken, userId, queryText, {
+      excludedTitles: [],
+      fromRememberedSession: false,
       inputType: 'text',
-      queryText,
-      matchedRecipeId: recipe.id,
     });
-
-    const flexMessage = buildRecipeCarousel(recipe, affiliateItems);
-    await replyMessages(event.replyToken, [flexMessage]);
     return;
   }
 
@@ -299,13 +393,15 @@ async function handleTextMessage(event: MessageEvent): Promise<void> {
       ? pendingIngredients
       : [...pendingIngredients, queryText];
 
+    const combinedText = combinedIngredients.join(', ');
     await clearPendingIngredients(userId);
 
-    const generated = await generateRecipe(combinedIngredients.join(', '), {
+    const generated = await generateRecipe(combinedText, {
       fromIngredients: true,
       equipmentNames,
     });
     const savedRecipe = await saveCachedRecipe(generated);
+    await saveIngredientSession(userId, combinedText, [savedRecipe.title]);
     const affiliateItems = await getAffiliateItemsByTags(savedRecipe.tags, 2);
 
     await logSearch({
@@ -317,12 +413,42 @@ async function handleTextMessage(event: MessageEvent): Promise<void> {
     });
 
     const flexMessage = buildRecipeCarousel(savedRecipe, affiliateItems);
+    flexMessage.quickReply = {
+      items: [
+        {
+          type: 'action',
+          action: {
+            type: 'message',
+            label: '🍳 แนะนำเมนูอื่นจากวัตถุดิบเดิม',
+            text: 'สุ่มเมนูจากสิ่งที่คุณมี',
+          },
+        },
+        {
+          type: 'action',
+          action: {
+            type: 'postback',
+            label: '🔄 เปลี่ยนวัตถุดิบใหม่',
+            data: 'action=change_ingredients',
+            displayText: 'เปลี่ยนวัตถุดิบใหม่',
+          },
+        },
+      ],
+    };
     await replyMessages(event.replyToken, [flexMessage]);
     return;
   }
 
   // Flow A.2: การค้นหาปกติ — ตรวจสอบ Cache ใน Supabase ก่อน (รองรับคำคล้าย/หลายสูตร)
   const fromIngredients = isIngredientListQuery(queryText);
+
+  if (fromIngredients) {
+    await recommendFromIngredientsAndReply(event.replyToken, userId, queryText, {
+      excludedTitles: [],
+      fromRememberedSession: false,
+      inputType: 'text',
+    });
+    return;
+  }
 
   if (!fromIngredients) {
     const { exactMatch, matches } = await searchCachedRecipes(queryText, 5);
@@ -448,6 +574,15 @@ async function handlePostback(event: PostbackEvent): Promise<void> {
   if (action === 'cook_from_fridge') {
     await clearPendingIngredients(userId);
     await replyMessages(event.replyToken, [buildFridgePromptMessage()]);
+    return;
+  }
+
+  if (action === 'change_ingredients') {
+    await setAwaitingIngredients(userId, true);
+    await replyText(
+      event.replyToken,
+      'ได้เลยครับ! คุณมีวัตถุดิบอะไรบ้างครับ? พิมพ์บอกเชฟมาได้เลย เช่น หมู ไก่ เนื้อ ไข่ ผักกาด (หรือส่งรูปวัตถุดิบมาก็ได้นะ)'
+    );
     return;
   }
 

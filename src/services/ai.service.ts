@@ -123,16 +123,25 @@ export async function detectIngredientsFromImage(
 
 export async function generateRecipe(
   query: string,
-  options?: { fromIngredients?: boolean; equipmentNames?: string[] }
+  options?: {
+    fromIngredients?: boolean;
+    equipmentNames?: string[];
+    excludeTitles?: string[];
+  }
 ): Promise<GeneratedRecipe> {
   const equipmentNote =
     options?.equipmentNames && options.equipmentNames.length > 0
       ? `\nข้อจำกัดเครื่องครัว: ผู้ใช้มีเฉพาะอุปกรณ์ต่อไปนี้ (${options.equipmentNames.join(', ')}) กรุณาเลือกเมนูและขั้นตอนที่ทำได้จริงด้วยอุปกรณ์เหล่านี้เท่านั้น`
       : '';
 
+  const excludeNote =
+    options?.excludeTitles && options.excludeTitles.length > 0
+      ? `\nห้ามซ้ำเมนูเหล่านี้ที่เคยแนะนำไปแล้ว: ${options.excludeTitles.join(', ')} — กรุณาคิดเมนูใหม่ที่แตกต่างออกไปจากวัตถุดิบเดียวกัน`
+      : '';
+
   const userPrompt = options?.fromIngredients
-    ? `ผู้ใช้มีวัตถุดิบดังนี้: ${query}\nช่วยแนะนำและสร้างสูตรอาหารไทยที่อร่อย ทำง่าย และใช้ประโยชน์จากวัตถุดิบเหล่านี้ให้มากที่สุด 1 เมนู${equipmentNote}`
-    : `สร้างสูตรอาหารไทยสำหรับคำขอนี้: ${query}${equipmentNote}`;
+    ? `ผู้ใช้มีวัตถุดิบดังนี้: ${query}\nช่วยแนะนำและสร้างสูตรอาหารไทยที่อร่อย ทำง่าย และใช้ประโยชน์จากวัตถุดิบเหล่านี้ให้มากที่สุด 1 เมนู${equipmentNote}${excludeNote}`
+    : `สร้างสูตรอาหารไทยสำหรับคำขอนี้: ${query}${equipmentNote}${excludeNote}`;
 
   const response = await generateWithRetry(() =>
     ai.models.generateContent({

@@ -813,7 +813,7 @@ export function buildFridgePromptMessage(): messagingApi.TextMessage {
           type: 'action',
           action: {
             type: 'message',
-            label: 'มีหมูสับ ไข่ ใบกะเพรา',
+            label: 'หมูสับ ไข่ กะเพรา',
             text: 'มีหมูสับ ไข่ ใบกะเพรา',
           },
         },
@@ -829,7 +829,7 @@ export function buildFridgePromptMessage(): messagingApi.TextMessage {
           type: 'action',
           action: {
             type: 'message',
-            label: 'มีหมูสามชั้น กระเทียม',
+            label: 'หมูสามชั้น กระเทียม',
             text: 'มีหมูสามชั้น กับกระเทียม',
           },
         },
