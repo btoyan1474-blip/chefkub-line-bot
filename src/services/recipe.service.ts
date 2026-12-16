@@ -681,6 +681,41 @@ export async function getQuickRecipes(
   return pool.slice(0, limit);
 }
 
+const lastViewedRecipeCache = new Map<string, RecipeRecord>();
+
+export function rememberLastViewedRecipe(
+  lineUserId: string,
+  recipe: RecipeRecord
+): void {
+  lastViewedRecipeCache.set(lineUserId, recipe);
+}
+
+export async function getLastViewedRecipe(
+  lineUserId: string
+): Promise<RecipeRecord | null> {
+  const cached = lastViewedRecipeCache.get(lineUserId);
+  if (cached) return cached;
+
+  const { data: logRow, error } = await supabase
+    .from('search_logs')
+    .select('matched_recipe_id')
+    .eq('line_user_id', lineUserId)
+    .not('matched_recipe_id', 'is', null)
+    .order('created_at', { ascending: false })
+    .limit(1)
+    .maybeSingle();
+
+  if (error || !logRow?.matched_recipe_id) {
+    return null;
+  }
+
+  const recipe = await getRecipeById(logRow.matched_recipe_id);
+  if (recipe) {
+    lastViewedRecipeCache.set(lineUserId, recipe);
+  }
+  return recipe;
+}
+
 export async function logSearch(input: SearchLogInput): Promise<void> {
   const { error } = await supabase.from('search_logs').insert({
     line_user_id: input.lineUserId,

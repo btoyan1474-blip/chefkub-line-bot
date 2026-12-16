@@ -1,6 +1,6 @@
 import { GoogleGenAI, Type } from '@google/genai';
 import { env } from '../config/env';
-import { GeneratedRecipe, Ingredient } from '../types/recipe';
+import { GeneratedRecipe, Ingredient, RecipeRecord } from '../types/recipe';
 
 const ai = new GoogleGenAI({ apiKey: env.GEMINI_API_KEY });
 
@@ -119,6 +119,60 @@ export async function detectIngredientsFromImage(
     console.error('Failed to parse Gemini vision JSON:', rawText, error);
     return [];
   }
+}
+
+const QA_SYSTEM_PROMPT = `คุณคือ "เชฟครับ • ChefKub" ผู้ช่วยเชฟอาหารไทยใจดี เป็นกันเอง ที่ตอบคำถามเรื่องการทำอาหารให้เข้าใจง่ายที่สุดสำหรับคนทั่วไปและเด็กหอ
+
+กฎการตอบคำถาม:
+- ตอบตรงประเด็น กระชับ อ่านง่ายบนหน้าจอมือถือ LINE (ยาวประมาณ 3–6 บรรทัด ไม่เยิ่นเย้อ)
+- หากผู้ใช้ถามเรื่อง "ไม่มีวัตถุดิบ/เครื่องปรุง ใช้อะไรแทนได้" ให้แนะนำตัวแทนที่หาง่ายในครัวหรือร้านสะดวกซื้อ พร้อมเทียบสัดส่วนเป็นช้อนกินข้าว/ฝ่ามือ และอธิบายรสชาติที่ต่างกันสั้นๆ
+- หากมีบริบทของสูตรอาหารที่ผู้ใช้เพิ่งดูล่าสุด ให้อ้างอิงเมนูนั้นในการตอบอย่างเป็นธรรมชาติ
+- ตอบเป็นข้อความธรรมดาภาษาไทย (ห้ามตอบเป็น JSON หรือใช้ Markdown หนักๆ อย่างตาราง/หัวข้อ ###)`;
+
+export async function answerCookingQuestion(
+  question: string,
+  options?: {
+    lastRecipe?: RecipeRecord | null;
+    equipmentNames?: string[];
+  }
+): Promise<string> {
+  const contextParts: string[] = [];
+
+  if (options?.lastRecipe) {
+    const r = options.lastRecipe;
+    const ingSummary = (r.ingredients || [])
+      .map((i) => `${i.name} ${i.amount} ${i.unit}`)
+      .join(', ');
+    contextParts.push(
+      `เมนูที่ผู้ใช้เพิ่งเปิดดูล่าสุด: "${r.title}"\nวัตถุดิบในสูตร: ${ingSummary}\nขั้นตอนหลัก: ${(r.steps || []).join(' ')}`
+    );
+  }
+
+  if (options?.equipmentNames && options.equipmentNames.length > 0) {
+    contextParts.push(`อุปกรณ์ที่ผู้ใช้มี: ${options.equipmentNames.join(', ')}`);
+  }
+
+  const prompt =
+    contextParts.length > 0
+      ? `${contextParts.join('\n')}\n\nคำถามจากผู้ใช้: ${question}`
+      : `คำถามจากผู้ใช้: ${question}`;
+
+  const response = await generateWithRetry(() =>
+    ai.models.generateContent({
+      model: env.GEMINI_MODEL,
+      contents: prompt,
+      config: {
+        systemInstruction: QA_SYSTEM_PROMPT,
+        temperature: 0.4,
+      },
+    })
+  );
+
+  const answer = response.text?.trim();
+  if (!answer) {
+    return 'ขออภัยครับ เชฟคิดคำตอบไม่ทัน ลองพิมพ์ถามใหม่อีกครั้งนะครับ 🙏';
+  }
+  return answer;
 }
 
 export async function generateRecipe(

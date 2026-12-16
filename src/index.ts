@@ -2,6 +2,7 @@ import express, { NextFunction, Request, Response } from 'express';
 import {
   JSONParseError,
   MessageEvent,
+  messagingApi,
   middleware,
   PostbackEvent,
   SignatureValidationFailed,
@@ -9,6 +10,7 @@ import {
 } from '@line/bot-sdk';
 import { env } from './config/env';
 import {
+  answerCookingQuestion,
   detectIngredientsFromImage,
   generateRecipe,
 } from './services/ai.service';
@@ -25,6 +27,7 @@ import {
   findRandomRecipeByIngredients,
   formatEquipmentNames,
   getIngredientSession,
+  getLastViewedRecipe,
   getPendingIngredients,
   getQuickRecipes,
   getRandomRecipe,
@@ -35,6 +38,7 @@ import {
   isEquipmentKey,
   isIngredientListQuery,
   logSearch,
+  rememberLastViewedRecipe,
   saveCachedRecipe,
   saveIngredientSession,
   scaleRecipe,
@@ -86,6 +90,7 @@ async function handleRandomChallenge(
     await incrementSearchCount(recipe.id, recipe.search_count);
   }
 
+  rememberLastViewedRecipe(userId, recipe);
   const affiliateItems = await getAffiliateItemsByTags(recipe.tags, 2);
   await logSearch({
     lineUserId: userId,
@@ -148,6 +153,7 @@ async function handleBudget50(
     }
   );
   const saved = await saveCachedRecipe(generated);
+  rememberLastViewedRecipe(userId, saved);
   const affiliateItems = await getAffiliateItemsByTags(saved.tags, 2);
 
   await logSearch({
@@ -165,6 +171,45 @@ const FRIDGE_TRIGGER_TEXTS = new Set([
   'คิดเมนูจากของในตู้เย็น',
   'คิดเมนูจากตู้เย็น',
 ]);
+
+const GREETING_OR_THANKS_PATTERN =
+  /^(สวัสดี|หวัดดี|ดีครับ|ดีค่ะ|ดีจ้า|ฮัลโหล|hello|hi|ขอบคุณ|ขอบใจ|แต๊ง|thank|thanks|โอเค|เคครับ|เคค่ะ|รับทราบ|ได้เลย|เยี่ยม|สุดยอด|อร่อย|555+)[\s!?.ครับค่ะคะจ้านะ]*$/i;
+
+const COOKING_QA_PATTERNS: RegExp[] = [
+  /ใช้อะไรแทน/,
+  /ใช้.+แทน/,
+  /แทน.+ได้ไหม/,
+  /แทน.+ได้มั้ย/,
+  /แทนกันได้/,
+  /ไม่มี.+(ใช้|ใส่|ทำได้|แทน|จะ|ต้อง)/,
+  /ไม่ใส่.+ได้/,
+  /ไม่กิน.+(ใส่|ใช้|แทน)/,
+  /เปลี่ยน(จาก|เป็น).+ได้/,
+  /(ได้ไหม|ได้มั้ย|ได้รึเปล่า|ได้หรือเปล่า|จำเป็นต้อง|ต้องใส่.+ไหม|ต้อง.+ไหม)/,
+  /(แก้ยังไง|แก้ไขยังไง|เค็มไป|หวานไป|จืดไป|เผ็ดไป|เปรี้ยวไป|แฉะไป|ขมไป|คาว|ไม่สุก|ติดกระทะ)/,
+  /(กี่นาที|นานแค่ไหน|กี่องศา|ไฟแรง|ไฟอ่อน|ไฟกลาง|เก็บได้กี่วัน|เก็บยังไง|อุ่นยังไง)/,
+  /(คืออะไร|ต่างกันยังไง|ยี่ห้อไหน|ซื้อที่ไหน|ทำไมต้อง|ทำยังไงไม่ให้|วิธีเลือก|วิธีล้าง|วิธีหั่น)/,
+  /\?$/,
+];
+
+function isCookingQuestion(text: string): boolean {
+  const trimmed = text.trim();
+  // อย่าดักคำถามที่ผู้ใช้กำลังขอคิดเมนูจากวัตถุดิบ เช่น "มีไข่ หมูสับ ทำไรดี?"
+  if (/(ทำไรดี|ทำอะไรดี|กินอะไรดี|กินไรดี|ขอสูตร|วิธีทำ)/.test(trimmed)) {
+    return false;
+  }
+  return COOKING_QA_PATTERNS.some((pattern) => pattern.test(trimmed));
+}
+
+function getFriendlyCasualReply(text: string): string {
+  if (/(ขอบคุณ|ขอบใจ|แต๊ง|thank)/i.test(text)) {
+    return 'ยินดีเลยครับ! ขอให้อร่อยกับมื้อนี้นะครับ 🍳 ถ้าติดขั้นตอนไหนหรืออยากหาเมนูใหม่ ทักเชฟมาได้ตลอดเลย!';
+  }
+  if (/(สวัสดี|หวัดดี|ดีครับ|ดีค่ะ|ดีจ้า|ฮัลโหล|hello|hi)/i.test(text)) {
+    return 'สวัสดีครับ! เชฟครับพร้อมช่วยแล้ว 🍳 อยากทำเมนูไหน พิมพ์ชื่อเมนู วัตถุดิบที่มี หรือส่งรูปตู้เย็นมาได้เลยครับ!';
+  }
+  return 'ได้เลยครับ! ถ้าสงสัยขั้นตอนไหน วัตถุดิบขาดอะไร หรืออยากให้ช่วยคิดเมนูใหม่ ทักมาถามเชฟได้เลยนะครับ 🍳';
+}
 
 async function recommendFromIngredientsAndReply(
   replyToken: string,
@@ -198,6 +243,7 @@ async function recommendFromIngredientsAndReply(
   }
 
   // จดจำวัตถุดิบเดิมไว้ 2 ชั่วโมง พร้อมบันทึกเมนูที่เพิ่งแนะนำเพื่อไม่ให้ซ้ำรอบถัดไป
+  rememberLastViewedRecipe(userId, recipe);
   await saveIngredientSession(userId, ingredientsText, [
     ...excludedTitles,
     recipe.title,
@@ -401,6 +447,7 @@ async function handleTextMessage(event: MessageEvent): Promise<void> {
       equipmentNames,
     });
     const savedRecipe = await saveCachedRecipe(generated);
+    rememberLastViewedRecipe(userId, savedRecipe);
     await saveIngredientSession(userId, combinedText, [savedRecipe.title]);
     const affiliateItems = await getAffiliateItemsByTags(savedRecipe.tags, 2);
 
@@ -438,7 +485,53 @@ async function handleTextMessage(event: MessageEvent): Promise<void> {
     return;
   }
 
-  // Flow A.2: การค้นหาปกติ — ตรวจสอบ Cache ใน Supabase ก่อน (รองรับคำคล้าย/หลายสูตร)
+  // Flow A.2: ตรวจจับคำทักทาย/ขอบคุณ และคำถามต่อยอดเรื่องการทำอาหาร (Q&A)
+  if (GREETING_OR_THANKS_PATTERN.test(queryText)) {
+    await replyText(event.replyToken, getFriendlyCasualReply(queryText));
+    return;
+  }
+
+  if (isCookingQuestion(queryText)) {
+    const lastRecipe = await getLastViewedRecipe(userId);
+    const answer = await answerCookingQuestion(queryText, {
+      lastRecipe,
+      equipmentNames,
+    });
+
+    await logSearch({
+      lineUserId: userId,
+      inputType: 'text',
+      queryText,
+      matchedRecipeId: lastRecipe?.id ?? null,
+    });
+
+    const quickReplyItems: messagingApi.QuickReplyItem[] = [];
+    if (lastRecipe) {
+      quickReplyItems.push({
+        type: 'action',
+        action: {
+          type: 'postback',
+          label: '📖 ดูสูตรเดิม',
+          data: `action=select&recipeId=${lastRecipe.id}`,
+          displayText: `ดูสูตร ${lastRecipe.title}`,
+        },
+      });
+    }
+    quickReplyItems.push({
+      type: 'action',
+      action: {
+        type: 'postback',
+        label: '🎲 สุ่มเมนูอื่น',
+        data: 'action=random_challenge',
+        displayText: 'สุ่มเมนูอื่นให้หน่อย',
+      },
+    });
+
+    await replyText(event.replyToken, answer, { items: quickReplyItems });
+    return;
+  }
+
+  // Flow A.3: การค้นหาปกติ — ตรวจสอบ Cache ใน Supabase ก่อน (รองรับคำคล้าย/หลายสูตร)
   const fromIngredients = isIngredientListQuery(queryText);
 
   if (fromIngredients) {
@@ -466,6 +559,7 @@ async function handleTextMessage(event: MessageEvent): Promise<void> {
     }
 
     if (exactMatch) {
+      rememberLastViewedRecipe(userId, exactMatch);
       await incrementSearchCount(exactMatch.id, exactMatch.search_count);
       const affiliateItems = await getAffiliateItemsByTags(exactMatch.tags, 2);
 
@@ -488,6 +582,7 @@ async function handleTextMessage(event: MessageEvent): Promise<void> {
     equipmentNames,
   });
   const savedRecipe = await saveCachedRecipe(generated);
+  rememberLastViewedRecipe(userId, savedRecipe);
   const affiliateItems = await getAffiliateItemsByTags(savedRecipe.tags, 2);
 
   await logSearch({
@@ -637,6 +732,7 @@ async function handlePostback(event: PostbackEvent): Promise<void> {
       return;
     }
 
+    rememberLastViewedRecipe(userId, recipe);
     await incrementSearchCount(recipe.id, recipe.search_count);
     const affiliateItems = await getAffiliateItemsByTags(recipe.tags, 2);
 
