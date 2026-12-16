@@ -187,7 +187,7 @@ export function buildOnboardingCarousel(): messagingApi.FlexMessage {
           contents: [
             {
               type: 'text',
-              text: '4 มาตรวัดคู่ใจเด็กหอ',
+              text: '4 มาตรวัดคู่ใจในครัว',
               size: 'sm',
               weight: 'bold',
               color: '#B45309',
@@ -295,7 +295,7 @@ export function buildOnboardingCarousel(): messagingApi.FlexMessage {
           contents: [
             {
               type: 'text',
-              text: 'ในห้องคุณมีเครื่องครัวอะไรบ้าง?',
+              text: 'ในครัวคุณมีอุปกรณ์อะไรบ้าง?',
               size: 'xs',
               weight: 'bold',
               color: '#B45309',
@@ -387,7 +387,7 @@ export function buildEquipmentSettingsCard(
   const statusText =
     selected.length > 0
       ? `เลือกแล้ว ${selected.length} อย่าง — กดซ้ำเพื่อยกเลิก หรือกด "บันทึก"`
-      : 'แตะเลือกอุปกรณ์ที่มีในห้อง (เลือกได้หลายอย่าง)';
+      : 'แตะเลือกเครื่องครัวที่มี (เลือกได้หลายอย่าง)';
 
   const bubble: messagingApi.FlexBubble = {
     type: 'bubble',
@@ -468,7 +468,7 @@ export function buildEquipmentSettingsCard(
 
   return {
     type: 'flex',
-    altText: '⚙️ ตั้งค่าเครื่องครัวที่มี — เลือกอุปกรณ์ที่มีในห้องได้เลยครับ',
+    altText: '⚙️ ตั้งค่าเครื่องครัวที่มี — เลือกอุปกรณ์ที่มีได้เลยครับ',
     contents: bubble,
   };
 }
@@ -522,7 +522,7 @@ export function buildHelpGuideCard(): messagingApi.FlexMessage {
         },
         {
           type: 'text',
-          text: '4. ตั้งค่าเตาที่มี: กด ตั้งค่าเตา เพื่อเลือกเครื่องครัวในห้อง ระบบจะจำไว้และส่งแต่เมนูที่ทำได้จริง',
+          text: '4. ตั้งค่าเตาที่มี: กด ตั้งค่าเตา เพื่อเลือกเครื่องครัวที่มี ระบบจะจำไว้และส่งแต่เมนูที่ทำได้จริง',
           size: 'xs',
           wrap: true,
           color: '#1E293B',
@@ -700,7 +700,7 @@ export function buildDormGearCard(
   const gearRows: messagingApi.FlexComponent[] = [
     {
       type: 'text',
-      text: '🍳 กระทะไฟฟ้า / กระทะเทฟลอน 24-28 ซม.\nทำได้ทั้งผัด ทอด ต้ม ใบเดียวจบในหอ',
+      text: '🍳 กระทะไฟฟ้า / กระทะเทฟลอน 24-28 ซม.\nทำได้ทั้งผัด ทอด ต้ม ใบเดียวจบใช้งานสะดวก',
       size: 'xs',
       color: '#1E293B',
       wrap: true,
@@ -714,7 +714,7 @@ export function buildDormGearCard(
     },
     {
       type: 'text',
-      text: '💨 หม้อทอดไร้น้ำมัน 3.5-4.5 ลิตร\nไร้ควัน ไม่เหม็นห้อง ทำไก่ทอด/หมูกรอบง่ายมาก',
+      text: '💨 หม้อทอดไร้น้ำมัน 3.5-4.5 ลิตร\nไร้ควัน ไม่เหม็นกลิ่นน้ำมัน ทำไก่ทอด/หมูกรอบง่ายมาก',
       size: 'xs',
       color: '#1E293B',
       wrap: true,
@@ -751,7 +751,7 @@ export function buildDormGearCard(
       contents: [
         {
           type: 'text',
-          text: '🏠 อุปกรณ์เด็กหอคู่ใจ',
+          text: '🏠 อุปกรณ์ทำครัวคู่ใจ',
           size: 'md',
           weight: 'bold',
           color: '#FFFFFF',
@@ -787,7 +787,7 @@ export function buildDormGearCard(
           height: 'sm',
           action: {
             type: 'postback',
-            label: '⚙️ ตั้งค่าเตาที่มีในห้อง',
+            label: '⚙️ ตั้งค่าเตาและเครื่องครัวที่มี',
             data: 'action=open_equipment',
             displayText: 'ตั้งค่าเตา',
           },
@@ -798,7 +798,7 @@ export function buildDormGearCard(
 
   return {
     type: 'flex',
-    altText: '🏠 แนะนำอุปกรณ์เด็กหอคู่ใจ และตั้งค่าเตาที่มีในห้อง',
+    altText: '🏠 แนะนำอุปกรณ์ทำครัวคู่ใจ และตั้งค่าเตาที่มี',
     contents: bubble,
   };
 }

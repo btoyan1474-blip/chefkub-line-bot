@@ -152,7 +152,7 @@ async function handleBudget50(
   const equipment = await getUserEquipment(userId);
   const equipmentNames = formatEquipmentNames(equipment);
   const generated = await generateRecipe(
-    'เมนูอาหารไทยประหยัดงบไม่เกิน 50 บาท ทำง่าย อิ่มอร่อยสไตล์เด็กหอ',
+    'เมนูอาหารไทยประหยัดงบไม่เกิน 50 บาท ทำง่าย อิ่มอร่อยสำหรับทุกคน',
     {
       fromIngredients: false,
       equipmentNames,
@@ -379,7 +379,7 @@ async function handleTextMessage(event: MessageEvent): Promise<void> {
     await replyMessages(event.replyToken, [buildEquipmentSettingsCard(equipment)]);
     return;
   }
-  if (queryText === 'อุปกรณ์เด็กหอ') {
+  if (queryText === 'อุปกรณ์เด็กหอ' || queryText === 'อุปกรณ์ทำครัว') {
     await setAwaitingIngredients(userId, false);
     const gearAffiliate = await getAffiliateItemsByTags(['กระทะ', 'หม้อทอด', 'general'], 2);
     await replyMessages(event.replyToken, [buildDormGearCard(gearAffiliate)]);
